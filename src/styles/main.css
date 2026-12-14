@@ -878,6 +878,38 @@ a:hover {
   font-size: 0.85rem;
 }
 
+/* A small "$ fortune" line: one true homelab anecdote per visit. */
+.footer__fortune {
+  max-width: 46rem;
+  margin: 0 auto var(--space-3);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  line-height: 1.6;
+  text-align: left;
+}
+
+.footer__prompt {
+  color: var(--color-accent);
+  margin-right: 0.75ch;
+  white-space: nowrap;
+}
+
+.footer__fortune-next {
+  margin-left: 1ch;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--color-text-secondary);
+  font: inherit;
+  text-decoration: underline dotted;
+  cursor: pointer;
+}
+
+.footer__fortune-next:hover,
+.footer__fortune-next:focus-visible {
+  color: var(--color-accent);
+}
+
 /* =========================================================================
    Setup — a two-column ledger of tools and gear
    ========================================================================= */

@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import type { I18n, Language, Profile } from "../types";
+import type { FortuneData, I18n, Language, Profile } from "../types";
+import { pickFortune } from "../utils/fortune";
 import { getDataUrl } from "../utils/path";
 
 interface HeaderProps {
@@ -103,12 +104,55 @@ export const Header = ({ lang, i18n, onLanguageSwitch, onThemeToggle, theme }: H
 };
 
 interface FooterProps {
+  lang: Language;
   i18n: I18n;
 }
 
-export const Footer = ({ i18n }: FooterProps) => {
+export const Footer = ({ lang, i18n }: FooterProps) => {
+  const [fortunes, setFortunes] = useState<FortuneData["fortunes"]>([]);
+  const [index, setIndex] = useState<number | null>(null);
+
+  useEffect(() => {
+    const load = async () => {
+      try {
+        const response = await fetch(getDataUrl("fortunes.json"));
+        if (!response.ok) throw new Error(`Failed to load fortunes: ${response.status}`);
+        const data = (await response.json()) as FortuneData;
+        const list = Array.isArray(data.fortunes) ? data.fortunes : [];
+        setFortunes(list);
+        setIndex(pickFortune(list.length, null));
+      } catch (error) {
+        console.error("Failed to load fortunes:", error);
+      }
+    };
+    void load();
+  }, []);
+
+  const fortune = index === null ? undefined : fortunes[index];
+  const showNext = () => setIndex((previous) => pickFortune(fortunes.length, previous));
+
   return (
     <footer className="footer">
+      {fortune && (
+        <p className="footer__fortune">
+          <span className="footer__prompt" aria-hidden="true">
+            $ fortune
+          </span>
+          <span className="footer__fortune-text" aria-live="polite">
+            {lang === "ja" ? fortune.ja : fortune.en}
+          </span>
+          {fortunes.length > 1 && (
+            <button
+              type="button"
+              className="footer__fortune-next"
+              onClick={showNext}
+              aria-label={i18n.footer.fortuneNextLabel}
+            >
+              {i18n.footer.fortuneNext}
+            </button>
+          )}
+        </p>
+      )}
       <p>{i18n.footer.copyright}</p>
     </footer>
   );
@@ -145,7 +189,7 @@ export const Layout = ({
         theme={theme}
       />
       <main className="main">{children}</main>
-      <Footer i18n={i18n} />
+      <Footer lang={lang} i18n={i18n} />
     </div>
   );
 };

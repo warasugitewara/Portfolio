@@ -97,6 +97,16 @@ export interface GitHubRepo {
   pinned: boolean;
 }
 
+/** One footer "fortune": a short, true homelab anecdote. */
+export interface Fortune {
+  ja: string;
+  en: string;
+}
+
+export interface FortuneData {
+  fortunes: Fortune[];
+}
+
 export interface SetupGroup {
   label: string;
   label_en?: string;

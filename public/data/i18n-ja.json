@@ -50,7 +50,9 @@
     "discord": "Discord"
   },
   "footer": {
-    "copyright": "© 2026 warasugi. All rights reserved."
+    "copyright": "© 2026 warasugi. All rights reserved.",
+    "fortuneNext": "もうひとつ",
+    "fortuneNextLabel": "もうひとつ表示"
   },
   "infrastructure": {
     "title": "自作鯖構成",
