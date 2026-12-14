@@ -57,11 +57,23 @@ app.use('/*', serveStatic({ root: './dist' }))
 // SPA fallback
 const CLIENT_ROUTES = new Set(['/', '/infrastructure'])
 
+// A missing page (no file extension, outside /assets and /data) still gets the
+// SPA shell so the client can render its 404 page — but with a real 404 status.
+const isPageLikePath = (path: string): boolean =>
+  !path.startsWith('/assets/') &&
+  !path.startsWith('/data/') &&
+  !/\.[^/]*$/.test(path)
+
 app.notFound(async (c) => {
   const path = c.req.path.length > 1 ? c.req.path.replace(/\/$/, '') : c.req.path
-  if ((c.req.method === 'GET' || c.req.method === 'HEAD') && CLIENT_ROUTES.has(path)) {
+  const isRead = c.req.method === 'GET' || c.req.method === 'HEAD'
+  if (isRead && CLIENT_ROUTES.has(path)) {
     const html = await readFile('./dist/index.html', 'utf-8')
     return c.html(html)
+  }
+  if (isRead && isPageLikePath(path)) {
+    const html = await readFile('./dist/index.html', 'utf-8')
+    return c.html(html, 404)
   }
   return c.text('Not Found', 404)
 })

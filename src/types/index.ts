@@ -9,6 +9,8 @@ export interface I18n {
   philosophy: Record<string, string>;
   contact: Record<string, string>;
   footer: Record<string, string>;
+  /** 404 page labels. Optional so an older locale file cannot crash the page. */
+  notFound?: Record<string, string>;
   /** Infrastructure page labels. Optional since keys may be sparse across locales. */
   infrastructure?: I18nInfrastructure;
 }

@@ -54,6 +54,13 @@
     "fortuneNext": "もうひとつ",
     "fortuneNextLabel": "もうひとつ表示"
   },
+  "notFound": {
+    "title": "ページが見つかりません",
+    "hint": "URL が変わったか、まだ作っていないページかもしれません。",
+    "linksLabel": "移動先",
+    "home": "トップへ戻る",
+    "infrastructure": "自作鯖構成を見る"
+  },
   "infrastructure": {
     "title": "自作鯖構成",
     "designPhilosophy": "設計思想",
