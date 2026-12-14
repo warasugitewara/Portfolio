@@ -60,6 +60,40 @@
       "link_internal": false
     },
     {
+      "id": "tango",
+      "title": "Tango",
+      "title_ja": "Tango（単語暗記）",
+      "tagline": "A spaced-repetition flashcard web app on FSRS, running as a pre-release on my homelab",
+      "tagline_ja": "FSRS で出題を組む間隔反復の単語暗記 Web アプリ。自宅鯖でプレリリース運用中",
+      "background": "A Japanese-language flashcard app that schedules reviews with FSRS-6, with the study day rolling over at 04:00 JST. You can start as a guest with no sign-up, and later log in with Google or GitHub and keep your progress. It is a Bun monorepo (Hono API, React SPA, Drizzle + PostgreSQL) running in Docker on a Proxmox container.",
+      "background_ja": "FSRS-6 で復習の時期を決める日本語 UI の単語帳アプリ。学習日は 04:00 JST で切り替わる。登録なしのゲストですぐ始められ、あとから Google / GitHub でログインすると学習データを引き継げる。Bun のモノレポ（Hono の API・React の SPA・Drizzle + PostgreSQL）を、Proxmox の CT 上の Docker で動かしている。",
+      "points": [
+        "Guests and signed-in users share one identity model, so merging a guest into an account is idempotent and moves every row in one place",
+        "Decks and cards with a 30-day trash, JSON / CSV bulk import and export, and keyboard-only study (Space to reveal, 1–4 to grade, Ctrl+Z to undo)",
+        "Database dumps are taken daily and right before each deploy, and any copy sent off the server is encrypted with a public key first"
+      ],
+      "points_ja": [
+        "ゲストもログイン済みも同じ「利用者 ID」で扱い、ゲストからアカウントへの統合は再送しても同じ結果になるようにしている",
+        "単語帳とカード（30日戻せるゴミ箱付き）、JSON / CSV の一括取り込みと書き出し、キーボードだけで回せる学習画面（Space で答え、1〜4 で評価、Ctrl+Z で取り消し）",
+        "DB のダンプは日ごととデプロイ直前に取り、サーバーの外へ退避する分は公開鍵で暗号化してから送る"
+      ],
+      "tech": [
+        "TypeScript",
+        "React 19",
+        "Hono",
+        "Bun",
+        "PostgreSQL",
+        "Drizzle ORM",
+        "Better Auth",
+        "Docker"
+      ],
+      "link": "https://github.com/warasugitewara/tango-web",
+      "link_internal": false,
+      "demo": "https://tango.warasugi.com",
+      "demo_label": "Try it",
+      "demo_label_ja": "使ってみる"
+    },
+    {
       "id": "underground-factory",
       "title": "Underground Factory",
       "title_ja": "地下工場クリッカー",

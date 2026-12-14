@@ -39,6 +39,8 @@
         "React",
         "Vite+",
         "Hono",
+        "PostgreSQL (Drizzle ORM)",
+        "Better Auth (OAuth)",
         "Bun",
         "Vitest",
         "Svelte 5",
