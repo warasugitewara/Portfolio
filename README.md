@@ -92,6 +92,7 @@ bun run dev      # 開発開始
 
 ## 🗒 変更履歴
 
+- **2026-12-15**: 掲載情報を更新 — 身内向け Minecraft 鯖（HP-2 CT300、別拠点の Velocity から WireGuard 経由）と VOICEVOX の CPU 版予備エンジン（HP-1 CT602）を追加、開発機 W-dev-pc の別拠点への移設と WireGuard の端末別アクセス制御を反映。作品に「地下工場クリッカー」を追加し、Paper プラグイン（Wara's Elevators の Folia 対応・Modrinth / CurseForge 自動公開）・スキル・使っているもの（音楽制作）を更新
 - **2026-10-24**: インフラ情報を更新 — MeTube（CT302）・media-server（CT701）を HP-1 へ移設、隔離した検証用 VM とログ集約 CT を追加、mc-backup（CT100）を停止中として再掲、拠点間 VPN ルーターの L2TP 廃止を反映。公開経路から Caddy を外した
 - **2026-10-14**: インフラ情報を更新 — Minecraft 一式（ベアメタル鯖・Velocity CT301・mc-backup CT100）を撤去し、ベアメタル機を Arch Linux 開発機 W-dev-pc として掲載。homepage ダッシュボード（CT110）・UPS（NUT）・VPN（WireGuard / IPsec）を追加。開放ポート数の記載をやめ、Hero のスタッツを差し替え
 - **2026-09-21**: デザイン刷新 — 配色を銅アクセントの「図面と計器盤」へ変更、タイポスケール導入、アイコンを絵文字から Nerd Font グリフへ統一、ヒーローを写真からクラスター盤面へ置換（起動アニメーションは廃止）、`使っているもの` 節を新設

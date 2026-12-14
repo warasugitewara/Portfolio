@@ -12,12 +12,15 @@
       ]
     },
     {
-      "category": "Minecraft / Paper Plugin",
+      "category": "Minecraft (Paper / NeoForge)",
       "items": [
         "Paper / Bukkit API",
         "Javalin WebUI",
         "SQLite",
-        "OpenAPI"
+        "OpenAPI",
+        "Folia",
+        "NeoForge MOD (Kotlin)",
+        "Modrinth / CurseForge 自動公開"
       ]
     },
     {
@@ -37,7 +40,10 @@
         "Vite+",
         "Hono",
         "Bun",
-        "Vitest"
+        "Vitest",
+        "Svelte 5",
+        "PixiJS",
+        "Playwright"
       ]
     },
     {

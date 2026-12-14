@@ -60,6 +60,38 @@
       "link_internal": false
     },
     {
+      "id": "underground-factory",
+      "title": "Underground Factory",
+      "title_ja": "地下工場クリッカー",
+      "tagline": "A clicker / idle game about digging down and building a factory underground",
+      "tagline_ja": "地面を掘り進めて地下に工場を広げる、ブラウザのクリッカー＆放置ゲーム",
+      "background": "A browser game where you dig deeper and lay out lines of drills, conveyors, smelters and shipping to reach new strata. No sign-up, and the factory keeps running while the tab is closed. The map is drawn with PixiJS and the shop and other panels are Svelte; all the pixel art lives in the code as point data.",
+      "background_ja": "掘り進めながら採掘・運搬・精錬・出荷の機械を並べてラインを組み、深い層を目指すブラウザゲーム。登録不要で、閉じているあいだも工場は動き続ける。マップは PixiJS、ショップなどの画面は Svelte で作り、ドット絵はすべてコードの中の点のデータとして持っている。",
+      "points": [
+        "Game logic (production, power, prestige, offline progress) is kept free of rendering, and tested with Vitest plus Playwright end-to-end runs",
+        "Saves are versioned with migrations, automatic backups and file export / import to move between devices",
+        "The guide, changelog, privacy and about pages are rendered to static HTML at build time, so they read without JavaScript"
+      ],
+      "points_ja": [
+        "ゲームの計算（生産・電力・転生・放置）は描画から切り離し、Vitest と Playwright の通しテストで確かめている",
+        "セーブは形式の移行・自動バックアップ・ファイルへの書き出しと読み込みに対応し、端末間で移せる",
+        "遊び方・更新履歴・プライバシーポリシー・運営者情報のページは、ビルド時に静的な HTML として書き出す"
+      ],
+      "tech": [
+        "TypeScript",
+        "Svelte 5",
+        "PixiJS 8",
+        "Vite+",
+        "Bun",
+        "Playwright"
+      ],
+      "link": "https://github.com/warasugitewara/Underground-factory",
+      "link_internal": false,
+      "demo": "https://warasugitewara.github.io/Underground-factory/",
+      "demo_label": "Play it",
+      "demo_label_ja": "遊んでみる"
+    },
+    {
       "id": "easy-cities-2d",
       "title": "Easy Cities 2D",
       "title_ja": "Easy Cities 2D",
@@ -129,19 +161,25 @@
       "points": [
         "Plugin architecture on the Paper / Bukkit API",
         "Javalin WebUI with OpenAPI documentation",
-        "Lightweight persistence with SQLite"
+        "Lightweight persistence with SQLite",
+        "Wara's Elevators v1.1.0: Paper 26.2 and Folia support, with key-press edges from PlayerInputEvent so floors are no longer skipped",
+        "Tag-driven releases to Modrinth / CurseForge with GitHub Actions"
       ],
       "points_ja": [
         "Paper / Bukkit API ベースのプラグイン設計",
         "Javalin による WebUI と OpenAPI ドキュメント",
-        "SQLite による軽量な永続化"
+        "SQLite による軽量な永続化",
+        "Wara's Elevators v1.1.0 — Paper 26.2 と Folia に対応し、PlayerInputEvent のキー押下の瞬間で判定して階の飛ばしを解消",
+        "タグを打つと GitHub Actions から Modrinth / CurseForge へ自動公開"
       ],
       "tech": [
         "Java",
         "Kotlin",
         "Paper API",
         "Javalin",
-        "SQLite"
+        "SQLite",
+        "Folia",
+        "GitHub Actions"
       ],
       "link": "https://github.com/warasugitewara/Waras-Admin-Runtime-Panel-plugin"
     },

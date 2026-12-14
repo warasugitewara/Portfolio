@@ -4,8 +4,8 @@
     "title_en": "Self-Hosted Infrastructure",
     "subtitle": "waras-nw — 3ノード Proxmox VE クラスター（OPNsense ルーティング）",
     "subtitle_en": "waras-nw — 3-node Proxmox VE cluster (OPNsense routing)",
-    "overview": "HP Z240 SFF × 2台と Dell OptiPlex 7040 SFF で構成する 3ノード Proxmox VE クラスター（waras-nw）。OPNsense をメインファイアウォール/ルータとしてネットワークを 192.168.0.x（メイン）と 192.168.1.x（隔離セグメント）に分離し、AdGuard Home（DNS フィルタ）と Twingate（ゼロトラスト）を各セグメントに冗長配置。Web サービスの公開は Cloudflare Tunnel 経由のみで、外からの管理アクセスは Twingate と VPN（OPNsense 終端の WireGuard）に限定し、別拠点とは IPsec の拠点間 VPN でつないでいる。Discord ボット群・VOICEVOX 音声合成・各種セルフホストサービスを稼働し、散らばった管理画面は自作拡張付きの homepage ダッシュボードに集約。UPS は NUT で監視し、停電時はノードを停止させる。クラスターの外には、旧ゲーム鯖を転用した Arch Linux の開発機があり、Wake-on-LAN で起動して Moonlight / SSH で遠隔操作している（Minecraft は外部のサーバーへ統合し、自宅からは撤去した）。",
-    "overview_en": "A 3-node Proxmox VE cluster (waras-nw) built from two HP Z240 SFF machines and a Dell OptiPlex 7040 SFF. OPNsense acts as the main firewall/router, splitting the network into 192.168.0.x (main) and 192.168.1.x (isolated segment), with AdGuard Home (DNS filtering) and Twingate (zero-trust) deployed redundantly across both segments. Web services are published only through Cloudflare Tunnel; remote management goes through Twingate or a VPN (WireGuard terminated on OPNsense), and an off-site location is linked over a site-to-site IPsec VPN. It runs a fleet of Discord bots, VOICEVOX speech synthesis, and various self-hosted services, and the scattered admin UIs are gathered into a homepage dashboard with a self-built extension. The UPS is watched with NUT so the nodes shut down on a power cut. Outside the cluster sits an Arch Linux dev box repurposed from the former game server; it is woken with Wake-on-LAN and driven remotely over Moonlight / SSH (Minecraft was consolidated onto an external server and removed from home).",
+    "overview": "HP Z240 SFF × 2台と Dell OptiPlex 7040 SFF で構成する 3ノード Proxmox VE クラスター（waras-nw）。OPNsense をメインファイアウォール/ルータとしてネットワークを 192.168.0.x（メイン）と 192.168.1.x（隔離セグメント）に分離し、AdGuard Home（DNS フィルタ）と Twingate（ゼロトラスト）を各セグメントに冗長配置。Web サービスの公開は Cloudflare Tunnel 経由のみで、外からの管理アクセスは Twingate と VPN（OPNsense 終端の WireGuard。端末ごとに届く先を決めている）に限定し、別拠点とは IPsec の拠点間 VPN でつないでいる。Discord ボット群・VOICEVOX 音声合成・各種セルフホストサービスを稼働し、散らばった管理画面は自作拡張付きの homepage ダッシュボードに集約。UPS は NUT で監視し、停電時はノードを停止させる。身内向けの Minecraft 鯖も CT で動かしていて、公開は別拠点の Velocity プロキシから WireGuard 経由で受けるので、自宅に Minecraft 用のポートは開けていない。クラスターの外には旧ゲーム鯖を転用した Arch Linux の開発機があり、今は別拠点に置いて WireGuard で自宅につないでいる。",
+    "overview_en": "A 3-node Proxmox VE cluster (waras-nw) built from two HP Z240 SFF machines and a Dell OptiPlex 7040 SFF. OPNsense acts as the main firewall/router, splitting the network into 192.168.0.x (main) and 192.168.1.x (isolated segment), with AdGuard Home (DNS filtering) and Twingate (zero-trust) deployed redundantly across both segments. Web services are published only through Cloudflare Tunnel; remote management goes through Twingate or a VPN (WireGuard terminated on OPNsense, with per-device destinations), and an off-site location is linked over a site-to-site IPsec VPN. It runs a fleet of Discord bots, VOICEVOX speech synthesis, and various self-hosted services, and the scattered admin UIs are gathered into a homepage dashboard with a self-built extension. The UPS is watched with NUT so the nodes shut down on a power cut. A Minecraft server for friends also runs in a CT; players come in through a Velocity proxy at an off-site location over WireGuard, so no Minecraft port is opened at home. Outside the cluster sits an Arch Linux dev box repurposed from the former game server; it now lives off-site and connects home over WireGuard.",
     "design_philosophy": [
       "OPNsense をメイン FW/ルータとし、192.168.0.x / 192.168.1.x のネットワークセグメント分離",
       "AdGuard Home による DNS フィルタリング（セグメント別に冗長化）",
@@ -117,6 +117,21 @@
           },
           {
             "kind": "lxc",
+            "vmid": 602,
+            "name": "voicevox-cpu",
+            "status": "running",
+            "cores": 2,
+            "memMiB": 3072,
+            "diskGiB": 16,
+            "icon": "tts",
+            "caption": "TTS 予備エンジン (CPU)",
+            "caption_en": "Fallback TTS engine (CPU)",
+            "os": "Debian 13",
+            "purpose": "VOICEVOX ENGINE の CPU 版。GPU を使う VM600 がエラーを返したり繋がらなかったりしたときに、読み上げボットが切り替える予備のエンジン。",
+            "purpose_en": "The CPU build of VOICEVOX ENGINE. A fallback the readout bot switches to when the GPU-backed VM600 errors out or cannot be reached."
+          },
+          {
+            "kind": "lxc",
             "vmid": 601,
             "name": "tango",
             "status": "running",
@@ -197,8 +212,8 @@
         },
         "role": "ネットワーク中核 / サービスノード",
         "role_en": "Network core / service node",
-        "purpose": "OPNsense をメイン FW/ルータとして稼働させるネットワークの中核ノード。AdGuard・Twingate（1.x 側）や、友人向けに預かっている監視・ボット、隔離した検証用 VM などを集約。UPS の給電対象で、停電時は Dell に追従して停止する。",
-        "purpose_en": "The network-core node that runs OPNsense as the main FW/router. It consolidates AdGuard, Twingate (1.x side), the monitoring / bot containers hosted for friends, and an isolated lab VM. It is on the UPS and shuts down following the Dell on a power cut.",
+        "purpose": "OPNsense をメイン FW/ルータとして稼働させるネットワークの中核ノード。AdGuard・Twingate（1.x 側）や、身内向けの Minecraft 鯖、友人向けに預かっている監視・ボット、隔離した検証用 VM などを集約。UPS の給電対象で、停電時は Dell に追従して停止する。",
+        "purpose_en": "The network-core node that runs OPNsense as the main FW/router. It consolidates AdGuard, Twingate (1.x side), a Minecraft server for friends, the monitoring / bot containers hosted for friends, and an isolated lab VM. It is on the UPS and shuts down following the Dell on a power cut.",
         "workloads": [
           {
             "kind": "qemu",
@@ -303,6 +318,30 @@
           },
           {
             "kind": "lxc",
+            "vmid": 300,
+            "name": "waras-mc",
+            "status": "running",
+            "cores": 4,
+            "memMiB": 10240,
+            "icon": "game",
+            "caption": "身内向け Minecraft 鯖 (MOD)",
+            "caption_en": "Minecraft server for friends (modded)",
+            "os": "Debian 13",
+            "purpose": "身内で遊ぶ Minecraft サーバー。NeoForge の MOD パック（約 120 MOD）を GraalVM 25 で動かしている。公開は別拠点の Velocity プロキシから WireGuard 経由で受け、自宅には Minecraft 用のポートを開けていない。",
+            "purpose_en": "A Minecraft server for friends, running a NeoForge modpack (about 120 mods) on GraalVM 25. Players come in through a Velocity proxy at an off-site location over WireGuard, so no Minecraft port is opened at home.",
+            "details": [
+              "受け付ける送信元は、トンネル・ファイアウォール・サーバー本体の多段で絞っている",
+              "夜間に IPv4 の経路で再送が 5〜6% 出ていたため、WireGuard の外側を IPv6 に切り替えて 0% にした",
+              "シーズンの切り替えでは、旧ワールドを圧縮・検証してアーカイブし、スナップショットを取ってから新ワールドへ移行"
+            ],
+            "details_en": [
+              "Allowed sources are narrowed in layers — the tunnel, the firewall and the server itself",
+              "IPv4 paths were dropping 5–6% of packets at night, so the WireGuard outer transport was moved to IPv6, bringing retransmits to 0%",
+              "Season changes archive and verify the old world and take a snapshot before moving to the new one"
+            ]
+          },
+          {
+            "kind": "lxc",
             "vmid": 410,
             "name": "collector",
             "status": "running",
@@ -356,8 +395,8 @@
             "caption": "旧 MC バックアップ (停止中)",
             "caption_en": "Former MC backup (stopped)",
             "os": "Debian 12",
-            "purpose": "旧ベアメタル Minecraft サーバーのバックアップを受けていた CT。Minecraft を外部のサーバーへ統合したため役目を終え、現在は停止している。",
-            "purpose_en": "The CT that used to receive backups from the former bare-metal Minecraft server. Minecraft has since been consolidated onto an external server, so it is retired and currently stopped."
+            "purpose": "旧ベアメタル Minecraft サーバーのバックアップを受けていた CT。その鯖を廃止したため役目を終え、現在は停止している。",
+            "purpose_en": "The CT that used to receive backups from the former bare-metal Minecraft server. That server has been retired, so this CT is retired too and currently stopped."
           }
         ]
       },
@@ -483,46 +522,48 @@
             "Toshiba HDD 500GB"
           ]
         },
-        "role": "リモート開発機（Arch Linux・クラスター外）",
-        "role_en": "Remote dev box (Arch Linux · outside the cluster)",
-        "purpose": "旧ゲーム鯖（さらに前は Kasm WS 用に用意した機体）を転用した Arch Linux の開発機。Proxmox クラスターには参加せず単体で動く。モニターは繋がず、普段は電源を切っておき、必要なときに Wake-on-LAN で起動して Moonlight（Sunshine）と SSH で遠隔操作する。Minecraft は外部のサーバーへ統合したため、この機体からは撤去した。",
-        "purpose_en": "An Arch Linux dev box repurposed from the former game server (and, before that, the machine set aside for Kasm WS). It runs standalone and does not join the Proxmox cluster. No monitor is attached: it stays powered off until needed, is woken with Wake-on-LAN, and is driven remotely over Moonlight (Sunshine) and SSH. Minecraft was consolidated onto an external server and removed from this box.",
+        "role": "開発機（Arch Linux・クラスター外・別拠点）",
+        "role_en": "Dev box (Arch Linux · outside the cluster · off-site)",
+        "purpose": "旧ゲーム鯖（さらに前は Kasm WS 用に用意した機体）を転用した Arch Linux の開発機。Proxmox クラスターには参加せず単体で動く。2026-11 から別拠点に置き、自宅へは OPNsense 終端の WireGuard（スプリットトンネル）でつないでいる。手元では物理モニターで使い、離れた場所からは Moonlight（Sunshine）と SSH で操作する。",
+        "purpose_en": "An Arch Linux dev box repurposed from the former game server (and, before that, the machine set aside for Kasm WS). It runs standalone and does not join the Proxmox cluster. Since 2026-11 it sits at an off-site location and connects home over WireGuard terminated on OPNsense (split tunnel). It is used locally with a physical monitor, and driven remotely over Moonlight (Sunshine) and SSH.",
         "workloads": [
           {
             "kind": "baremetal",
             "name": "Arch Linux + Hyprland",
             "status": "running",
             "icon": "linux",
-            "caption": "WoL で起動するリモート開発環境",
-            "caption_en": "Remote dev environment woken via WoL",
+            "caption": "別拠点の開発環境 (WireGuard 接続)",
+            "caption_en": "Off-site dev environment (over WireGuard)",
             "os": "Arch Linux",
-            "purpose": "画面を持たないヘッドレスの開発環境。仮想ディスプレイを Sunshine で配信し、手元の PC・ノート PC・Chromebook から操作する。",
-            "purpose_en": "A headless development environment. A virtual display is streamed by Sunshine and driven from a desktop, a laptop, or a Chromebook.",
+            "purpose": "Arch Linux + Hyprland の開発環境。仮想ディスプレイを Sunshine で配信し、ノート PC・Chromebook からも操作できる。",
+            "purpose_en": "An Arch Linux + Hyprland development environment. A virtual display is streamed by Sunshine, so it can also be driven from a laptop or a Chromebook.",
             "details": [
               "Quadro P600 を追加（BIOS を更新して認識）。Sunshine は NVENC（H.264 / HEVC）でエンコード",
-              "Hyprland（Wayland）の仮想出力をそのまま配信するので、ダミープラグも物理モニターも不要",
+              "Hyprland（Wayland）の仮想出力を配信し、つないだ物理モニターにはミラー表示する",
               "btrfs + snapper でスナップショット、btrbk で HDD へ日次バックアップ",
-              "SMART の異常は smartd から Discord Webhook へ通知"
+              "SMART の異常は smartd から Discord Webhook へ通知",
+              "自宅への WireGuard は名前解決も自宅の AdGuard Home を使う"
             ],
             "details_en": [
               "Quadro P600 added (recognised after a BIOS update). Sunshine encodes with NVENC (H.264 / HEVC)",
-              "Streams a Hyprland (Wayland) virtual output directly — no dummy plug or physical monitor needed",
+              "Streams a Hyprland (Wayland) virtual output, mirrored onto the attached physical monitor",
               "btrfs + snapper snapshots, with btrbk replicating to the HDD daily",
-              "SMART errors are reported from smartd to a Discord webhook"
+              "SMART errors are reported from smartd to a Discord webhook",
+              "Its WireGuard link home also resolves names through the home AdGuard Home"
             ]
           }
         ]
       }
     ],
     "network_design": {
-      "topology": "OPNsense（HP-2 VM:500）をメインファイアウォール/ルータとして、LAN を 192.168.0.x（メイン）と 192.168.1.x（OPNsense で分離した隔離セグメント）に分割する。各セグメントに Twingate コネクタと AdGuard Home を冗長配置する。Web の公開は Cloudflare Tunnel 経由のみ。外からの管理アクセスは Twingate と、OPNsense 終端の WireGuard（許可したホストだけに届くスプリットトンネル）に限る。別拠点とは IPsec の拠点間 VPN でつなぐ。",
-      "topology_en": "With OPNsense (HP-2 VM:500) as the main firewall/router, the LAN is split into 192.168.0.x (main) and 192.168.1.x (an isolated segment separated by OPNsense). A Twingate connector and AdGuard Home are deployed redundantly on each segment. Web publishing goes only through Cloudflare Tunnel. Remote management is limited to Twingate and WireGuard terminated on OPNsense (a split tunnel that reaches only allow-listed hosts). An off-site location is linked over a site-to-site IPsec VPN.",
+      "topology": "OPNsense（HP-2 VM:500）をメインファイアウォール/ルータとして、LAN を 192.168.0.x（メイン）と 192.168.1.x（OPNsense で分離した隔離セグメント）に分割する。各セグメントに Twingate コネクタと AdGuard Home を冗長配置する。Web の公開は Cloudflare Tunnel 経由のみ。外からの管理アクセスは Twingate と、OPNsense 終端の WireGuard（スプリットトンネル。端末ごとに届く宛先を決め、それ以外は拒否）に限る。別拠点とは IPsec の拠点間 VPN でつなぐ。",
+      "topology_en": "With OPNsense (HP-2 VM:500) as the main firewall/router, the LAN is split into 192.168.0.x (main) and 192.168.1.x (an isolated segment separated by OPNsense). A Twingate connector and AdGuard Home are deployed redundantly on each segment. Web publishing goes only through Cloudflare Tunnel. Remote management is limited to Twingate and WireGuard terminated on OPNsense (a split tunnel where each device gets its own set of destinations and everything else is denied). An off-site location is linked over a site-to-site IPsec VPN.",
       "security": [
         "OPNsense メイン FW/ルータ — 192.168.0.x / 192.168.1.x のセグメント分離とファイアウォール制御",
         "AdGuard Home — 各セグメントに冗長配置し DNS フィルタリング（広告 / トラッカー / マルウェア）",
         "Cloudflare Tunnel — ポートフォワード不要。CF Edge が TLS 終端、Anycast で DDoS 軽減（Web 公開サービス共通）",
         "Twingate ゼロトラスト — SSH・Proxmox WebUI・内部サービスへの外からのアクセスは Twingate か VPN 経由に限定（2セグメント冗長）",
-        "VPN — OPNsense 終端の WireGuard は公開鍵認証で、届く宛先は OPNsense のエイリアスで許可したホストだけ。管理画面には入れない",
+        "VPN — OPNsense 終端の WireGuard は公開鍵認証。届く宛先は端末ごとに決め、どれにも当たらない通信は最後の拒否ルールで落としてログに残す",
         "拠点間 VPN（IPsec）— 相手拠点に見せるのは 1 ホストだけで、ACL で通信を絞り込んでいる",
         "Anubis Bot Protection — portfolio への自動スクレイパー・DDoS をCloudflare Tunnel の直後でフィルタ",
         "Ed25519 SSH鍵 + パスワード認証無効 — 全サーバーで鍵認証のみ許可",
@@ -533,7 +574,7 @@
         "AdGuard Home — deployed redundantly per segment for DNS filtering (ads / trackers / malware)",
         "Cloudflare Tunnel — no port forwarding. The CF edge terminates TLS and mitigates DDoS with Anycast (shared across all published web services)",
         "Twingate zero-trust — remote access to SSH, Proxmox WebUI, and internal services only through Twingate or the VPN (2-segment redundancy)",
-        "VPN — WireGuard terminated on OPNsense uses public-key auth, and reaches only hosts allow-listed in an OPNsense alias. The admin UI is not reachable",
+        "VPN — WireGuard terminated on OPNsense uses public-key auth. Each device gets its own allowed destinations, and anything else hits a final deny rule and is logged",
         "Site-to-site VPN (IPsec) — only one host is exposed to the remote site, with traffic narrowed by ACLs",
         "Anubis bot protection — filters automated scrapers and DDoS against the portfolio right behind Cloudflare Tunnel",
         "Ed25519 SSH keys + password auth disabled — key auth only on every server",
@@ -654,7 +695,11 @@
           "homepage ダッシュボード（CT110）+ 自作拡張（Bun + Hono）",
           "UPS（OMRON BY50S）+ NUT による停電時シャットダウン",
           "拠点間 VPN（IPsec）と WireGuard リモートアクセス",
-          "隔離した検証用 VM とログ集約 CT を追加"
+          "隔離した検証用 VM とログ集約 CT を追加",
+          "身内向け Minecraft 鯖を CT で再開（別拠点の Velocity から WireGuard 経由で受け、外側を IPv6 化）",
+          "VOICEVOX の CPU 版を予備エンジンとして追加",
+          "開発機を別拠点へ移し、WireGuard で自宅に接続",
+          "WireGuard を端末ごとの権限に分割（最後に拒否ルール）"
         ],
         "components_en": [
           "Added 2× HP Z240 SFF",
@@ -675,7 +720,11 @@
           "homepage dashboard (CT110) + self-built extension (Bun + Hono)",
           "Shutdown on power loss with a UPS (OMRON BY50S) + NUT",
           "Site-to-site VPN (IPsec) and WireGuard remote access",
-          "Added an isolated lab VM and a log-aggregation CT"
+          "Added an isolated lab VM and a log-aggregation CT",
+          "Brought back a Minecraft server for friends in a CT (fed from an off-site Velocity over WireGuard, outer transport on IPv6)",
+          "Added a CPU build of VOICEVOX as a fallback engine",
+          "Moved the dev box off-site and linked it home over WireGuard",
+          "Split WireGuard access per device (with a final deny rule)"
         ]
       },
       "phase_3_future": {
@@ -768,7 +817,9 @@
       "IPsec の拠点間 VPN と WireGuard リモートアクセスの設計（非対称経路で TCP だけが落ちる問題の切り分け）",
       "NUT による UPS 監視と停電時シャットダウンの設計",
       "SNMP / 各種 API を使った自作ダッシュボード拡張（Bun + Hono）",
-      "Arch Linux + Hyprland のヘッドレス リモート開発環境（Sunshine NVENC・Wake-on-LAN・BIOS 更新）"
+      "Arch Linux + Hyprland のヘッドレス リモート開発環境（Sunshine NVENC・Wake-on-LAN・BIOS 更新）",
+      "WireGuard の端末別アクセス制御（エイリアスと最後の拒否ルール）",
+      "トンネル経由のゲーム鯖公開と、経路のパケットロスの切り分け（外側を IPv6 に切り替えて解消）"
     ],
     "operational_practices": {
       "monitoring": "Zabbix サーバー (CT400) + Discord-Pin-Service (CT104) による webhook 通知 + homepage ダッシュボード (CT110) + Proxmox Web UI",
@@ -799,22 +850,24 @@
       "DNS 冗長 — AdGuard Home を各セグメントに配置 (1.x: CT106 / 0.x: CT107)",
       "ゼロトラスト冗長 — Twingate を 2 セグメントに配置 (1.x: HP-2 CT105 / 0.x: Dell CT102)",
       "Web 公開は Cloudflare Tunnel のみ — portfolio.warasugi.com (Dell CT103) を Web 用の受信ポートを開けずに公開",
-      "リモートアクセス — Twingate に加えて OPNsense 終端の WireGuard。別拠点とは IPsec の拠点間 VPN で接続",
+      "リモートアクセス — Twingate に加えて OPNsense 終端の WireGuard（端末ごとに届く先を分け、最後に拒否ルール）。別拠点とは IPsec の拠点間 VPN で接続",
       "管理画面の集約 — homepage (Dell CT110) に各ノード・ネットワーク機器・UPS の状態を集約。標準ウィジェットに無い値は自作の Bun + Hono 拡張で補う",
       "電源 — UPS (OMRON BY50S) を Dell の NUT で監視し、HP-2 も追従して停止",
       "監視・多層防御 — Zabbix (Dell CT400) + Ed25519 SSH鍵 + TOTP 2FA + Anubis",
-      "クラスター外 — 旧ゲーム鯖を Arch Linux の開発機 W-dev-pc に転用。WoL で起動し Moonlight / SSH で操作"
+      "ゲーム鯖 — 身内向け Minecraft (HP-2 CT300) は別拠点の Velocity から WireGuard 経由で受ける。自宅に Minecraft 用のポートは開けない",
+      "クラスター外 — 旧ゲーム鯖を Arch Linux の開発機 W-dev-pc に転用。今は別拠点に置き、WireGuard で自宅につなぐ"
     ],
     "architecture_notes_en": [
       "Network core — OPNsense (HP-2 VM500) separates and routes 192.168.0.x / 192.168.1.x",
       "DNS redundancy — AdGuard Home deployed per segment (1.x: CT106 / 0.x: CT107)",
       "Zero-trust redundancy — Twingate deployed across 2 segments (1.x: HP-2 CT105 / 0.x: Dell CT102)",
       "Web publishing via Cloudflare Tunnel only — portfolio.warasugi.com (Dell CT103) served without opening any inbound web port",
-      "Remote access — Twingate plus WireGuard terminated on OPNsense. The off-site location is linked over a site-to-site IPsec VPN",
+      "Remote access — Twingate plus WireGuard terminated on OPNsense (per-device destinations, with a final deny rule). The off-site location is linked over a site-to-site IPsec VPN",
       "Single admin dashboard — homepage (Dell CT110) gathers the status of the nodes, network gear and UPS; a self-built Bun + Hono extension fills the gaps in the stock widgets",
       "Power — the UPS (OMRON BY50S) is watched by NUT on the Dell, and HP-2 follows it down",
       "Monitoring & defense-in-depth — Zabbix (Dell CT400) + Ed25519 SSH keys + TOTP 2FA + Anubis",
-      "Outside the cluster — the former game server is now W-dev-pc, an Arch Linux dev box woken via WoL and driven over Moonlight / SSH"
+      "Game server — the Minecraft server for friends (HP-2 CT300) is fed from an off-site Velocity over WireGuard; no Minecraft port is opened at home",
+      "Outside the cluster — the former game server is now W-dev-pc, an Arch Linux dev box that lives off-site and connects home over WireGuard"
     ],
     "diagram": {
       "legend": [
@@ -850,8 +903,8 @@
         },
         {
           "icon": "",
-          "text": "クラスター外 — W-dev-pc (i7-3770 / 16GB / Quadro P600 · Arch Linux) WoL で起動するリモート開発機",
-          "text_en": "Outside the cluster — W-dev-pc (i7-3770 / 16GB / Quadro P600 · Arch Linux), a remote dev box woken via WoL"
+          "text": "クラスター外 — W-dev-pc (i7-3770 / 16GB / Quadro P600 · Arch Linux) 別拠点から WireGuard で接続する開発機",
+          "text_en": "Outside the cluster — W-dev-pc (i7-3770 / 16GB / Quadro P600 · Arch Linux), an off-site dev box linked over WireGuard"
         },
         {
           "icon": "",

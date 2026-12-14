@@ -21,12 +21,12 @@ describe("deriveInfraStats", () => {
     expect(stats?.runningGuests).toBeLessThanOrEqual(stats!.totalGuests);
   });
 
-  it("matches the live cluster as measured on 2026-10-24", () => {
+  it("matches the published inventory as of 2026-12-15", () => {
     expect(deriveInfraStats(infra)).toEqual({
       pveNodes: 3,
-      totalGuests: 21,
-      runningGuests: 19,
-      lxc: 17,
+      totalGuests: 23,
+      runningGuests: 21,
+      lxc: 19,
       vm: 4,
     });
   });
@@ -39,7 +39,7 @@ describe("deriveInfraStats", () => {
 describe("resolveStats", () => {
   it("derives the countable stats", () => {
     const stats = resolveStats(profile, infra);
-    expect(stats.map((s) => s.value)).toEqual(["3", "19", "3", "4"]);
+    expect(stats.map((s) => s.value)).toEqual(["3", "21", "3", "4"]);
   });
 
   it("falls back to the literal value while infra is loading", () => {
