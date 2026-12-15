@@ -211,6 +211,13 @@ export interface InfraTechnologyStack {
   applications: string[];
 }
 
+export interface InfraOperationalPractice {
+  topic: string;
+  topic_en?: string;
+  text: string;
+  text_en?: string;
+}
+
 export interface InfraOperations {
   monitoring: {
     tool: string;
@@ -296,12 +303,8 @@ export interface InfrastructureData {
     diagram?: { legend: InfraDiagramLegendRow[] };
     learning_outcomes: string[];
     learning_outcomes_en?: string[];
-    operational_practices?: {
-      monitoring: string;
-      backups: string;
-      updates: string;
-      documentation: string;
-    };
+    /** How the lab is run day to day, one topic per entry. */
+    operational_practices?: InfraOperationalPractice[];
     operations: InfraOperations;
     future_roadmap: {
       phase_1_current: InfraRoadmapPhase;

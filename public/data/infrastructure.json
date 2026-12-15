@@ -821,12 +821,32 @@
       "WireGuard の端末別アクセス制御（エイリアスと最後の拒否ルール）",
       "トンネル経由のゲーム鯖公開と、経路のパケットロスの切り分け（外側を IPv6 に切り替えて解消）"
     ],
-    "operational_practices": {
-      "monitoring": "Zabbix サーバー (CT400) + Discord-Pin-Service (CT104) による webhook 通知 + homepage ダッシュボード (CT110) + Proxmox Web UI",
-      "backups": "手動 + Google Drive クラウドバックアップ + Proxmox VM バックアップ",
-      "updates": "定期更新 + 手動確認",
-      "documentation": "メモは Google Keep、ノートは Discord・GitHub・物理で管理。ZenNotes はローカル運用で足りるため CT を廃止した"
-    },
+    "operational_practices": [
+      {
+        "topic": "監視",
+        "topic_en": "Monitoring",
+        "text": "Zabbix 7.4 で 3 ノードと CT/VM に加えて UPS の状態・内部温度と CPU 温度も記録し、障害は Discord に通知する。サービスが外から見えているかは、別拠点に置いた Uptime Kuma で確かめている。",
+        "text_en": "Zabbix 7.4 tracks the three nodes and the CTs/VMs, plus the UPS status and internal temperature and CPU temperatures, and posts problems to Discord. Whether services are reachable from outside is checked by an Uptime Kuma that runs off-site."
+      },
+      {
+        "topic": "更新",
+        "topic_en": "Updates",
+        "text": "更新の前にスナップショットを取り、ゲストを先に、ノードはあとから 1 台ずつ当てる。ノードはリスクの低い順に再起動し、ネットワークの中核を担う HP-2 は外から戻れる経路を確かめてから最後に回す。",
+        "text_en": "Snapshots come first, then the guests are updated, then the nodes one at a time. Nodes reboot in order of risk, and HP-2, the network core, goes last, only after confirming there is still a way back in from outside."
+      },
+      {
+        "topic": "バックアップ",
+        "topic_en": "Backups",
+        "text": "Google Drive・USB のコールドバックアップ・Proxmox のスナップショットの 3 本立て。大きな変更の前にはスナップショットや DB のダンプを取り、戻し方を先に書いてから手を付ける。",
+        "text_en": "Three layers: Google Drive, a cold USB copy and Proxmox snapshots. Before a big change I take a snapshot or a database dump and write down how to roll back first."
+      },
+      {
+        "topic": "記録",
+        "topic_en": "Notes",
+        "text": "作業の手順・原因・戻し方は Markdown のノート（非公開の Git リポジトリ）に残し、次に同じ作業をするときはその手順に沿う。AI に手伝わせた作業もノートに書かせ、自分で見直している。",
+        "text_en": "Steps, root causes and rollbacks go into Markdown notes kept in a private Git repository, and the next run of the same job follows them. Work done with AI help is written up there too, and I review it myself."
+      }
+    ],
     "operations": {
       "monitoring": {
         "tool": "Zabbix",

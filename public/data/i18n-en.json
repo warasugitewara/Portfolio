@@ -96,6 +96,7 @@
     "lblRemote": "Remote:",
     "lblAuth": "Auth:",
     "cardReliability": " Reliability",
+    "cardPractices": " Operating practices",
     "stackVirtualization": "Virtualization",
     "stackNetworking": "Networking",
     "stackStorage": "Storage",

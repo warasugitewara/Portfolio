@@ -96,6 +96,7 @@
     "lblRemote": "リモート:",
     "lblAuth": "認証:",
     "cardReliability": " 可用性",
+    "cardPractices": " 運用の決まりごと",
     "stackVirtualization": "仮想化",
     "stackNetworking": "ネットワーク",
     "stackStorage": "ストレージ",
