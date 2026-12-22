@@ -337,7 +337,55 @@
   color: var(--color-on-accent);
 }
 
+/* Infrastructure page: the shelf and the machines, cut out of the same picture.
+   Margins in percent refer to the width, so 47/480 skips the top 47 pixels. */
+.room-strip {
+  aspect-ratio: 480 / 120;
+  max-width: 1920px;
+  margin: 0 max(calc(50% - 50vw), calc(50% - 960px)) var(--space-7);
+  overflow: hidden;
+}
+
+.room-strip .room-scene {
+  margin-top: calc(-47 / 480 * 100%);
+}
+
+/* 404 page: just the cat on its rug, 190 pixels wide from (172, 192). */
+.room-cat {
+  position: relative;
+  aspect-ratio: 190 / 64;
+  margin-bottom: var(--space-6);
+  overflow: hidden;
+}
+
+.room-cat .room-scene {
+  width: calc(480 / 190 * 100%);
+  margin: calc(-192 / 190 * 100%) 0 0 calc(-172 / 190 * 100%);
+}
+
+.room-cat__speech {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  max-width: 42%;
+  padding: 8px 12px;
+  background: #fff;
+  color: #2a2350;
+  font-family: var(--font-pixel);
+  font-size: clamp(0.8125rem, 2.4vw, 1.0625rem);
+  line-height: 1.5;
+}
+
 @media (max-width: 760px) {
+  .room-strip {
+    aspect-ratio: 240 / 120;
+    margin-bottom: var(--space-6);
+  }
+
+  .room-strip .room-scene {
+    margin-top: calc(-47 / 240 * 100%);
+  }
+
   /* Zoom in on the desk; everything cropped is still in the button row. */
   .room-scene {
     width: 200%;

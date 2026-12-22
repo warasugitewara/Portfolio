@@ -68,6 +68,7 @@
     "fortuneNextLabel": "Show another"
   },
   "notFound": {
+    "cat": "That page isn't anywhere in this room.",
     "title": "Page not found",
     "hint": "The URL may have changed, or the page doesn't exist yet.",
     "linksLabel": "Where to go",

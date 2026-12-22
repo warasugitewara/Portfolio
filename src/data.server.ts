@@ -97,9 +97,15 @@ export const loadHome = async (lang: Language) => {
 };
 
 export const loadInfrastructure = async (lang: Language) => {
-  const [{ infrastructure }, infra] = await Promise.all([
+  const [{ infrastructure }, infra, { room }] = await Promise.all([
     readI18n(lang),
     readData<InfrastructureData>("infrastructure.json"),
+    readData<{ room: RoomData }>("room.json"),
   ]);
-  return { lang, i18n: { infrastructure }, infra: localize(infra, lang) };
+  return {
+    lang,
+    i18n: { infrastructure },
+    infra: localize(infra, lang),
+    servers: room.objects.flatMap(({ node, box }) => (node ? [{ node, box }] : [])),
+  };
 };
