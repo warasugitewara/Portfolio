@@ -53,7 +53,6 @@ export interface Profile {
   bio: string;
   location: string;
   github: string;
-  email: string;
   school: string;
   credentials?: string[];
   stats?: ProfileStat[];

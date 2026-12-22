@@ -38,7 +38,7 @@ const LABELS = {
 } satisfies Record<Language, Record<string, string>>;
 
 export interface LlmsTxtData {
-  /** Only what the home page shows as well: the e-mail address stays out. */
+  /** Only what the home page shows as well. */
   profile: Pick<Profile, "name" | "location" | "credentials" | "socials">;
   about: Record<Language, I18n["about"]>;
   featured: FeaturedProject[];
