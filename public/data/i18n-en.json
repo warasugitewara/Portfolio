@@ -69,11 +69,17 @@
   },
   "notFound": {
     "cat": "That page isn't anywhere in this room.",
+    "catPoke1": "Mrow? Did you wake me?",
+    "catPoke2": "The button below takes you home.",
+    "catPoke3": "Asking an AI? Give it llms.txt.",
+    "catPoke4": "Done? Good night, then.",
+    "catLabel": "Poke the cat",
+    "llms": "Summary for AI (llms.txt)",
     "title": "Page not found",
     "hint": "The URL may have changed, or the page doesn't exist yet.",
     "linksLabel": "Where to go",
-    "home": "back to the top",
-    "infrastructure": "see the homelab"
+    "home": "Back to the top",
+    "infrastructure": "See the homelab"
   },
   "infrastructure": {
     "title": "Self-Hosted Infrastructure",

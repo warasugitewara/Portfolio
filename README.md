@@ -81,6 +81,8 @@ bun run dev      # 開発開始
 
 **ドット書体**: 新しい漢字を使ったら `scripts/subset-dotgothic.py` で書体を作り直します。忘れると `src/utils/room.test.ts` が失敗します。
 
+**404 とエラー画面**: 猫のコマは `scripts/draw-room.py` が `cat-*.png` と `unplugged-*.png` に書き出し、`room.css` のキーフレームが順に見せます。エラー画面の文言は、データを取得できないときにも出せるよう `src/error-text.json` に置いてあります。
+
 **AI 向けの要約**: `/llms.txt` はビルド時に `src/utils/llmsTxt.ts` が `public/data/*.json` から作ります。本番の Anubis は、このパスだけ AI のアクセスも通します。
 
 **OG カード画像**: `public/og-image.png`（1200×630）は、夜の部屋を 1200px 幅で撮り、右上に名前を入れて減色したものです。

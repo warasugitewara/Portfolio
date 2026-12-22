@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vite-plus/test";
 import { loadHome } from "../data.server";
+import errorText from "../error-text.json";
 import subsetText from "../assets/fonts/dotgothic16-subset.txt?raw";
 import { fillTemplate } from "./fillTemplate";
 
@@ -18,7 +19,9 @@ describe("room data", () => {
 
   it("gives everything else something to say", async () => {
     const { room } = await loadHome("ja");
-    const silent = room.objects.filter(({ node, lead, items }) => !node && !(lead && items?.length));
+    const silent = room.objects.filter(
+      ({ node, lead, items }) => !node && !(lead && items?.length),
+    );
     expect(silent).toEqual([]);
   });
 
@@ -35,7 +38,16 @@ describe("pixel font subset", () => {
   // Fails after new text goes into public/data: run scripts/subset-dotgothic.py.
   it.each(["ja", "en"] as const)("covers the home page text (%s)", async (lang) => {
     const { i18n, room, infra, featured, principles, skills, fortunes } = await loadHome(lang);
-    const text = JSON.stringify([i18n, room, infra, featured, principles, skills, fortunes]);
+    const text = JSON.stringify([
+      i18n,
+      room,
+      infra,
+      featured,
+      principles,
+      skills,
+      fortunes,
+      errorText[lang],
+    ]);
     const subset = new Set(subsetText);
     // Icons (private use area) come from the console font.
     const missing = [...new Set(text)].filter((ch) => !subset.has(ch) && !/[\p{Co}\s]/u.test(ch));
