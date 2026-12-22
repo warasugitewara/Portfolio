@@ -26,4 +26,12 @@ describe("localizePath", () => {
     expect(localizePath(ja, "ja")).toBe(ja);
     expect(localizePath(en, "en")).toBe(en);
   });
+
+  it.each(["/en//evil.example/x", "//evil.example/x", "/en/\\evil.example/x", "//en//evil.example/x"])(
+    "keeps %s on this site",
+    (path) => {
+      expect(localizePath(path, "ja")).toBe("/evil.example/x");
+      expect(localizePath(path, "en")).toBe("/en/evil.example/x");
+    },
+  );
 });

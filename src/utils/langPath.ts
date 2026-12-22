@@ -9,7 +9,11 @@ export const langFromPath = (pathname: string): Language =>
  * `/#about` ⇄ `/en#about`, `/infrastructure` ⇄ `/en/infrastructure`
  */
 export const localizePath = (path: string, lang: Language): string => {
-  const rest = path.replace(/^\/en(?=[/#?]|$)/, "").replace(/^\/(?=[#?]|$)/, "");
+  const rest = path
+    .replace(/^\/+en(?=[/#?]|$)/, "")
+    // `//host` would leave the site, and the path may come from the address bar.
+    .replace(/^[\\/]+/, "/")
+    .replace(/^\/(?=[#?]|$)/, "");
   if (lang === "en") return `/en${rest}`;
   return rest.startsWith("/") ? rest : `/${rest}`;
 };
