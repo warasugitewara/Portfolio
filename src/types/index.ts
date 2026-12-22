@@ -183,7 +183,6 @@ export interface InfraHardware {
 export interface InfraEdgeDevice {
   icon: string;
   name: string;
-  address: string;
   role: string;
   role_en?: string;
   note: string;
@@ -302,7 +301,6 @@ export interface InfrastructureData {
       ssh: {
         root_login: string;
         password_auth: string;
-        key_type: string;
         access_method: string;
       };
       backup_strategy: string[];

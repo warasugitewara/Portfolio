@@ -21,12 +21,12 @@ describe("deriveInfraStats", () => {
     expect(stats?.runningGuests).toBeLessThanOrEqual(stats!.totalGuests);
   });
 
-  it("matches the Proxmox tree as of 2026-12-22", () => {
+  it("matches the Proxmox tree as of 2026-12-22, minus one unlisted CT", () => {
     expect(deriveInfraStats(infra)).toEqual({
       pveNodes: 3,
-      totalGuests: 24,
+      totalGuests: 23,
       runningGuests: 20,
-      lxc: 20,
+      lxc: 19,
       vm: 4,
     });
   });

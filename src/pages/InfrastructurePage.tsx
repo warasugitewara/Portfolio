@@ -366,7 +366,7 @@ export const InfrastructurePage = ({ i18n, lang, infra }: InfrastructurePageProp
                   {t("dgmSecurity2")}
                 </text>
                 <text x="622" y={geo.summaryLineY[3]} className="dgm-label dgm-label--sm">
-                  • TOTP 2FA + Anubis
+                  • 2FA + Anubis
                 </text>
 
                 <rect
@@ -436,7 +436,7 @@ export const InfrastructurePage = ({ i18n, lang, infra }: InfrastructurePageProp
           <div className="infra-diagram-wrap">
             <div className="infra-diagram-canvas">
               <svg
-                viewBox="0 0 1000 700"
+                viewBox="0 0 1000 618"
                 className="infra-svg"
                 role="img"
                 aria-label={t("netAria")}
@@ -560,8 +560,8 @@ export const InfrastructurePage = ({ i18n, lang, infra }: InfrastructurePageProp
                 <path d="M 400 314 L 250 350" className="net-al-mgmt" />
                 <path d="M 600 314 L 750 350" className="net-al-mgmt" />
 
-                {/* ── 0.x segment ── */}
-                <rect x="30" y="352" width="450" height="190" rx="5" className="net-seg-rect" />
+                {/* ── Main side ── */}
+                <rect x="30" y="352" width="450" height="108" rx="5" className="net-seg-rect" />
                 <text x="255" y="374" textAnchor="middle" className="net-seg-head">
                   {t("netSeg0Head")}
                 </text>
@@ -570,73 +570,51 @@ export const InfrastructurePage = ({ i18n, lang, infra }: InfrastructurePageProp
                   {t("netSeg0Row1")}
                 </text>
                 <text x="48" y="422" className="net-seg-row">
-                  {t("netSeg0Row2")}
+                  {t("netSegDns")}
                 </text>
-                <text x="48" y="442" className="net-nc">
-                  {t("netSeg0Row3")}
-                </text>
-                <text x="48" y="462" className="net-seg-row">
-                   Discord-Pin-Service ·  MeTube ·  Zabbix ·  media-server (Dell / HP-1)
-                </text>
-                <text x="48" y="482" className="net-warn-txt">
-                  {t("netSeg0Row5")}
-                </text>
-                <text x="48" y="502" className="net-sl">
-                  {t("netUpstreamDns")}
+                <text x="48" y="442" className="net-seg-row">
+                  {t("netSegZt")}
                 </text>
 
-                {/* ── 1.x segment ── */}
-                <rect
-                  x="520"
-                  y="352"
-                  width="450"
-                  height="190"
-                  rx="5"
-                  className="net-seg-rect--iso"
-                />
+                {/* ── Isolated side ── */}
+                <rect x="520" y="352" width="450" height="108" rx="5" className="net-seg-rect--iso" />
                 <text x="745" y="374" textAnchor="middle" className="net-seg-head--iso">
                   {t("netSeg1Head")}
                 </text>
                 <line x1="535" y1="382" x2="955" y2="382" className="net-divider-cf" />
                 <text x="538" y="402" className="net-seg-row">
-                   adguard-1.x [CT106 · HP-2] — AdGuard Home DNS
+                  {t("netSeg1Row1")}
                 </text>
                 <text x="538" y="422" className="net-seg-row">
-                  {t("netSeg1Row2")}
+                  {t("netSegDns")}
                 </text>
-                <text x="538" y="442" className="net-warn-txt">
-                  {t("netSeg1Row3")}
-                </text>
-                <text x="538" y="462" className="net-seg-row">
-                   Pens-Uptime-kuma ·  Uir-bot (HP-2)
-                </text>
-                <text x="538" y="482" className="net-sl">
-                  {t("netUpstreamDns")}
+                <text x="538" y="442" className="net-seg-row">
+                  {t("netSegZt")}
                 </text>
 
                 {/* ── Security annotations ── */}
-                <text x="30" y="562" className="net-st">
+                <text x="30" y="480" className="net-st">
                   {t("netSecAnnot1")}
                 </text>
-                <text x="30" y="578" className="net-st">
+                <text x="30" y="496" className="net-st">
                   {t("netSecAnnot2")}
                 </text>
 
                 {/* ── Legend ── */}
-                <rect x="30" y="590" width="940" height="96" rx="5" className="net-leg-box" />
-                <text x="500" y="610" textAnchor="middle" className="net-tl">
+                <rect x="30" y="508" width="940" height="96" rx="5" className="net-leg-box" />
+                <text x="500" y="528" textAnchor="middle" className="net-tl">
                   {t("netLegendLabel")}
                 </text>
-                <line x1="45" y1="626" x2="105" y2="626" className="net-leg-line-main" />
-                <text x="112" y="630" className="net-lt">
+                <line x1="45" y1="544" x2="105" y2="544" className="net-leg-line-main" />
+                <text x="112" y="548" className="net-lt">
                   {t("netLeg1")}
                 </text>
-                <line x1="45" y1="646" x2="105" y2="646" className="net-leg-line-mgmt" />
-                <text x="112" y="650" className="net-lt">
+                <line x1="45" y1="564" x2="105" y2="564" className="net-leg-line-mgmt" />
+                <text x="112" y="568" className="net-lt">
                   {t("netLeg2")}
                 </text>
-                <line x1="45" y1="666" x2="105" y2="666" className="net-leg-line-exc" />
-                <text x="112" y="670" className="net-lt">
+                <line x1="45" y1="584" x2="105" y2="584" className="net-leg-line-exc" />
+                <text x="112" y="588" className="net-lt">
                   {t("netLeg3")}
                 </text>
               </svg>
@@ -764,7 +742,6 @@ export const InfrastructurePage = ({ i18n, lang, infra }: InfrastructurePageProp
                     {device.icon}
                   </span>
                   <strong>{device.name}</strong>
-                  <span className="infra-device__addr">{device.address}</span>
                   <span>{pickLang(lang, device.role_en ?? device.role, device.role)}</span>
                   <p className="infra-muted">
                     {pickLang(lang, device.note_en ?? device.note, device.note)}
@@ -798,9 +775,6 @@ export const InfrastructurePage = ({ i18n, lang, infra }: InfrastructurePageProp
                 </li>
                 <li>
                   {t("lblPasswordAuth")} <strong>{data.security_model.ssh.password_auth}</strong>
-                </li>
-                <li>
-                  {t("lblKeyType")} <strong>{data.security_model.ssh.key_type}</strong>
                 </li>
                 <li>
                   {t("lblAccessMethod")} <strong>{data.security_model.ssh.access_method}</strong>
