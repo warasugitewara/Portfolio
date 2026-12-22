@@ -4,29 +4,29 @@
     "title_en": "Self-Hosted Infrastructure",
     "subtitle": "waras-nw — 3ノード Proxmox VE クラスター（OPNsense ルーティング）",
     "subtitle_en": "waras-nw — 3-node Proxmox VE cluster (OPNsense routing)",
-    "overview": "HP Z240 SFF × 2台と Dell OptiPlex 7040 SFF で構成する 3ノード Proxmox VE クラスター（waras-nw）。OPNsense をメインファイアウォール/ルータとしてネットワークを 192.168.0.x（メイン）と 192.168.1.x（隔離セグメント）に分離し、AdGuard Home（DNS フィルタ）と Twingate（ゼロトラスト）を各セグメントに冗長配置。Web サービスの公開は Cloudflare Tunnel 経由のみで、外からの管理アクセスは Twingate と VPN（OPNsense 終端の WireGuard。端末ごとに届く先を決めている）に限定し、別拠点とは IPsec の拠点間 VPN でつないでいる。Discord ボット群・VOICEVOX 音声合成・各種セルフホストサービスを稼働し、散らばった管理画面は自作拡張付きの homepage ダッシュボードに集約。UPS は NUT で監視し、停電時はノードを停止させる。身内向けの Minecraft 鯖も CT で動かしていて、公開は別拠点の Velocity プロキシから WireGuard 経由で受けるので、自宅に Minecraft 用のポートは開けていない。クラスターの外には旧ゲーム鯖を転用した Arch Linux の開発機があり、今は別拠点に置いて WireGuard で自宅につないでいる。",
-    "overview_en": "A 3-node Proxmox VE cluster (waras-nw) built from two HP Z240 SFF machines and a Dell OptiPlex 7040 SFF. OPNsense acts as the main firewall/router, splitting the network into 192.168.0.x (main) and 192.168.1.x (isolated segment), with AdGuard Home (DNS filtering) and Twingate (zero-trust) deployed redundantly across both segments. Web services are published only through Cloudflare Tunnel; remote management goes through Twingate or a VPN (WireGuard terminated on OPNsense, with per-device destinations), and an off-site location is linked over a site-to-site IPsec VPN. It runs a fleet of Discord bots, VOICEVOX speech synthesis, and various self-hosted services, and the scattered admin UIs are gathered into a homepage dashboard with a self-built extension. The UPS is watched with NUT so the nodes shut down on a power cut. A Minecraft server for friends also runs in a CT; players come in through a Velocity proxy at an off-site location over WireGuard, so no Minecraft port is opened at home. Outside the cluster sits an Arch Linux dev box repurposed from the former game server; it now lives off-site and connects home over WireGuard.",
+    "overview": "HP Z240 SFF × 2台と Dell OptiPlex 7040 SFF で構成する 3ノード Proxmox VE クラスター（waras-nw）。OPNsense をメインファイアウォール/ルータとしてネットワークをメイン側と隔離側に分離し、AdGuard Home（DNS フィルタ）と Twingate（ゼロトラスト）を各セグメントに冗長配置。Web サービスの公開は Cloudflare Tunnel 経由のみで、外からの管理アクセスは Twingate と VPN（WireGuard）に限定し、別拠点とは IPsec の拠点間 VPN でつないでいる。Discord ボット群・VOICEVOX 音声合成・各種セルフホストサービスを稼働し、散らばった管理画面は自作拡張付きの homepage ダッシュボードに集約。UPS は NUT で監視し、停電時はノードを停止させる。身内向けの Minecraft 鯖も CT で動かしていて、公開は別拠点の Velocity プロキシから WireGuard 経由で受けるので、自宅に Minecraft 用のポートは開けていない。クラスターの外には旧ゲーム鯖を転用した Arch Linux の開発機があり、今は別拠点に置いて WireGuard で自宅につないでいる。",
+    "overview_en": "A 3-node Proxmox VE cluster (waras-nw) built from two HP Z240 SFF machines and a Dell OptiPlex 7040 SFF. OPNsense acts as the main firewall/router, splitting the network into a main side and an isolated side, with AdGuard Home (DNS filtering) and Twingate (zero-trust) deployed redundantly across both segments. Web services are published only through Cloudflare Tunnel; remote management goes through Twingate or a VPN (WireGuard), and an off-site location is linked over a site-to-site IPsec VPN. It runs a fleet of Discord bots, VOICEVOX speech synthesis, and various self-hosted services, and the scattered admin UIs are gathered into a homepage dashboard with a self-built extension. The UPS is watched with NUT so the nodes shut down on a power cut. A Minecraft server for friends also runs in a CT; players come in through a Velocity proxy at an off-site location over WireGuard, so no Minecraft port is opened at home. Outside the cluster sits an Arch Linux dev box repurposed from the former game server; it now lives off-site and connects home over WireGuard.",
     "design_philosophy": [
-      "OPNsense をメイン FW/ルータとし、192.168.0.x / 192.168.1.x のネットワークセグメント分離",
+      "OPNsense をメイン FW/ルータとし、ネットワークをメイン側と隔離側に分離",
       "AdGuard Home による DNS フィルタリング（セグメント別に冗長化）",
       "Twingate ゼロトラストアクセス（2セグメント冗長）",
       "外からの経路は Cloudflare Tunnel（Web 公開）と Twingate / VPN（管理）に限定",
       "3ノード Proxmox VE クラスターによる分散ワークロード構成",
-      "Ed25519 SSH鍵認証 + パスワード認証無効化",
-      "複数メディアへのバックアップ（USB + クラウド + restic）",
+      "SSH は鍵認証のみ（パスワード認証は無効）",
+      "世代を残した定期バックアップ（restic）と、別媒体への写し",
       "Zabbix によるインフラメトリクス監視",
       "homepage ダッシュボードで管理画面と状態表示を一元化",
       "UPS + NUT による停電時の自動シャットダウン",
       "Cloudflare Tunnel 経由の安全なサービス公開（portfolio.warasugi.com）"
     ],
     "design_philosophy_en": [
-      "OPNsense as the main FW/router, with network segmentation of 192.168.0.x / 192.168.1.x",
+      "OPNsense as the main FW/router, separating the network into a main side and an isolated side",
       "DNS filtering via AdGuard Home (redundant per segment)",
       "Twingate zero-trust access (2-segment redundancy)",
       "External paths limited to Cloudflare Tunnel (web publishing) and Twingate / VPN (management)",
       "Distributed workloads across a 3-node Proxmox VE cluster",
-      "Ed25519 SSH key authentication + password auth disabled",
-      "Backups across multiple media (USB + cloud + restic)",
+      "SSH by key only (password auth disabled)",
+      "Scheduled versioned backups (restic), with a copy on separate media",
       "Infrastructure metrics monitored with Zabbix",
       "Admin UIs and status gathered into a single homepage dashboard",
       "Automatic shutdown on power loss via UPS + NUT",
@@ -40,14 +40,14 @@
         "Web ベース仮想化管理 UI",
         "VM / LXC コンテナ統合管理",
         "スナップショットとバックアップ",
-        "TOTP 二要素認証",
+        "二要素認証",
         "3ノードクラスター構成 (waras-nw)"
       ],
       "key_features_en": [
         "Web-based virtualization management UI",
         "Unified VM / LXC container management",
         "Snapshots and backups",
-        "TOTP two-factor authentication",
+        "Two-factor authentication",
         "3-node cluster configuration (waras-nw)"
       ]
     },
@@ -226,8 +226,8 @@
         },
         "role": "ネットワーク中核 / サービスノード",
         "role_en": "Network core / service node",
-        "purpose": "OPNsense をメイン FW/ルータとして稼働させるネットワークの中核ノード。AdGuard・Twingate（1.x 側）や、身内向けの Minecraft 鯖、友人向けに預かっている監視・ボット、隔離した検証用 VM などを集約。UPS の給電対象で、停電時は Dell に追従して停止する。",
-        "purpose_en": "The network-core node that runs OPNsense as the main FW/router. It consolidates AdGuard, Twingate (1.x side), a Minecraft server for friends, the monitoring / bot containers hosted for friends, and an isolated lab VM. It is on the UPS and shuts down following the Dell on a power cut.",
+        "purpose": "OPNsense をメイン FW/ルータとして稼働させるネットワークの中核ノード。AdGuard・Twingateや、身内向けの Minecraft 鯖、友人向けに預かっている監視・ボット、隔離した検証用 VM などを集約。UPS の給電対象で、停電時は Dell に追従して停止する。",
+        "purpose_en": "The network-core node that runs OPNsense as the main FW/router. It consolidates AdGuard, Twingate, a Minecraft server for friends, the monitoring / bot containers hosted for friends, and an isolated lab VM. It is on the UPS and shuts down following the Dell on a power cut.",
         "workloads": [
           {
             "kind": "qemu",
@@ -239,18 +239,18 @@
             "diskGiB": 32,
             "icon": "shield",
             "variant": "core",
-            "caption": "メイン FW・ルータ / 0.x·1.x 分離",
-            "caption_en": "Main FW / router · 0.x/1.x split",
+            "caption": "メイン FW・ルータ",
+            "caption_en": "Main FW / router",
             "os": "OPNsense (FreeBSD)",
-            "purpose": "メインファイアウォール / ルータ。192.168.0.x と 192.168.1.x のセグメント分離を担当。",
-            "purpose_en": "Main firewall / router. Responsible for segmenting 192.168.0.x and 192.168.1.x.",
+            "purpose": "メインファイアウォール / ルータ。メイン側と隔離側の分離を担当。",
+            "purpose_en": "Main firewall / router. Keeps the main and isolated sides apart.",
             "details": [
-              "1.x セグメントを OPNsense で分離・隔離",
+              "ネットワークをメイン側と隔離側に分離",
               "ファイアウォール / ルーティング / NAT",
               "AdGuard Home と連携した DNS 制御"
             ],
             "details_en": [
-              "The 1.x segment is separated and isolated by OPNsense",
+              "Separates the network into a main side and an isolated side",
               "Firewall / routing / NAT",
               "DNS control integrated with AdGuard Home"
             ]
@@ -264,41 +264,41 @@
             "memMiB": 1024,
             "diskGiB": 2.9,
             "icon": "lock",
-            "caption": "ゼロトラスト (1.x)",
-            "caption_en": "Zero-trust (1.x)",
+            "caption": "ゼロトラスト",
+            "caption_en": "Zero-trust",
             "os": "Debian",
-            "purpose": "Twingate コネクタ（1.x 隔離セグメント側）ゼロトラストトンネル",
-            "purpose_en": "Twingate connector (1.x isolated segment) — zero-trust tunnel"
+            "purpose": "Twingate コネクタ — ゼロトラストトンネル",
+            "purpose_en": "Twingate connector — zero-trust tunnel"
           },
           {
             "kind": "lxc",
             "vmid": 106,
-            "name": "adguard-1.x",
+            "name": "adguard-1",
             "status": "running",
             "cores": 4,
             "memMiB": 1536,
             "diskGiB": 3.9,
             "icon": "dns",
-            "caption": "DNS フィルタ (1.x)",
-            "caption_en": "DNS filter (1.x)",
+            "caption": "DNS フィルタ",
+            "caption_en": "DNS filter",
             "os": "Debian",
-            "purpose": "AdGuard Home DNS（1.x セグメント）— 広告 / トラッカーフィルタ",
-            "purpose_en": "AdGuard Home DNS (1.x segment) — ad / tracker filtering"
+            "purpose": "AdGuard Home DNS — 広告 / トラッカーフィルタ",
+            "purpose_en": "AdGuard Home DNS — ad / tracker filtering"
           },
           {
             "kind": "lxc",
             "vmid": 107,
-            "name": "adguard-0.x",
+            "name": "adguard-2",
             "status": "running",
             "cores": 4,
             "memMiB": 768,
             "diskGiB": 3.9,
             "icon": "dns",
-            "caption": "DNS フィルタ (0.x 冗長)",
-            "caption_en": "DNS filter (0.x redundant)",
+            "caption": "DNS フィルタ (冗長)",
+            "caption_en": "DNS filter (redundant)",
             "os": "Debian",
-            "purpose": "AdGuard Home DNS（0.x セグメント）— 冗長化",
-            "purpose_en": "AdGuard Home DNS (0.x segment) — redundancy"
+            "purpose": "AdGuard Home DNS — 冗長化",
+            "purpose_en": "AdGuard Home DNS — redundancy"
           },
           {
             "kind": "lxc",
@@ -356,27 +356,6 @@
             ]
           },
           {
-            "kind": "lxc",
-            "vmid": 410,
-            "name": "collector",
-            "status": "stopped",
-            "cores": 1,
-            "memMiB": 512,
-            "diskGiB": 3.9,
-            "icon": "chart",
-            "caption": "ログ集約 (停止中)",
-            "caption_en": "Log aggregation (stopped)",
-            "os": "Debian 13",
-            "purpose": "隔離した検証用 VM のログを集約する CT。",
-            "purpose_en": "Aggregates logs from the isolated lab VM.",
-            "details": [
-              "Proxmox ファイアウォールで、受ける接続・出ていく接続とも必要な相手だけに絞っている"
-            ],
-            "details_en": [
-              "The Proxmox firewall limits both inbound and outbound connections to the peers it actually needs"
-            ]
-          },
-          {
             "kind": "qemu",
             "vmid": 510,
             "name": "sensor",
@@ -386,17 +365,11 @@
             "diskGiB": 16,
             "icon": "monitor",
             "variant": "warn",
-            "caption": "検証用 VM (隔離・停止中)",
-            "caption_en": "Lab VM (isolated · stopped)",
+            "caption": "検証用 VM (隔離)",
+            "caption_en": "Lab VM (isolated)",
             "os": "Linux (VM)",
-            "purpose": "検証用の VM。専用のセグメントに隔離し、LAN 側へは届かないようにしている。",
-            "purpose_en": "A lab VM, isolated on its own segment so it cannot reach the LAN.",
-            "details": [
-              "LAN・管理画面への通信は OPNsense で遮断"
-            ],
-            "details_en": [
-              "Traffic to the LAN and admin UIs is blocked on OPNsense"
-            ]
+            "purpose": "検証用の VM。LAN から切り離している。",
+            "purpose_en": "A lab VM, kept apart from the LAN."
           },
           {
             "kind": "lxc",
@@ -431,8 +404,8 @@
         },
         "role": "Web公開 / 監視ノード",
         "role_en": "Web-exposure / monitoring node",
-        "purpose": "ポートフォリオ公開・監視・管理ダッシュボード・0.x 側ゼロトラストアクセスを担当するノード。UPS を USB で接続し、NUT サーバーとして他ノードへ停電を知らせる。",
-        "purpose_en": "The node responsible for portfolio exposure, monitoring, the admin dashboard, and 0.x-side zero-trust access. The UPS is attached over USB, and it acts as the NUT server that tells the other nodes about a power cut.",
+        "purpose": "ポートフォリオ公開・監視・管理ダッシュボード・ゼロトラストアクセスを担当するノード。UPS を USB で接続し、NUT サーバーとして他ノードへ停電を知らせる。",
+        "purpose_en": "The node responsible for portfolio exposure, monitoring, the admin dashboard, and zero-trust access. The UPS is attached over USB, and it acts as the NUT server that tells the other nodes about a power cut.",
         "workloads": [
           {
             "kind": "lxc",
@@ -443,11 +416,11 @@
             "memMiB": 1024,
             "diskGiB": 3.9,
             "icon": "lock",
-            "caption": "ゼロトラスト (0.x)",
-            "caption_en": "Zero-trust (0.x)",
+            "caption": "ゼロトラスト",
+            "caption_en": "Zero-trust",
             "os": "Debian",
-            "purpose": "Twingate コネクタ（0.x セグメント側）ゼロトラストトンネル",
-            "purpose_en": "Twingate connector (0.x segment) — zero-trust tunnel"
+            "purpose": "Twingate コネクタ — ゼロトラストトンネル",
+            "purpose_en": "Twingate connector — zero-trust tunnel"
           },
           {
             "kind": "lxc",
@@ -539,8 +512,8 @@
         },
         "role": "開発機（Arch Linux・クラスター外・別拠点）",
         "role_en": "Dev box (Arch Linux · outside the cluster · off-site)",
-        "purpose": "旧ゲーム鯖（さらに前は Kasm WS 用に用意した機体）を転用した Arch Linux の開発機。Proxmox クラスターには参加せず単体で動く。2026-11 から別拠点に置き、自宅へは OPNsense 終端の WireGuard（スプリットトンネル）でつないでいる。手元では物理モニターで使い、離れた場所からは Moonlight（Sunshine）と SSH で操作する。",
-        "purpose_en": "An Arch Linux dev box repurposed from the former game server (and, before that, the machine set aside for Kasm WS). It runs standalone and does not join the Proxmox cluster. Since 2026-11 it sits at an off-site location and connects home over WireGuard terminated on OPNsense (split tunnel). It is used locally with a physical monitor, and driven remotely over Moonlight (Sunshine) and SSH.",
+        "purpose": "旧ゲーム鯖（さらに前は Kasm WS 用に用意した機体）を転用した Arch Linux の開発機。Proxmox クラスターには参加せず単体で動く。2026-11 から別拠点に置き、自宅へは WireGuard でつないでいる。手元では物理モニターで使い、離れた場所からは Moonlight（Sunshine）と SSH で操作する。",
+        "purpose_en": "An Arch Linux dev box repurposed from the former game server (and, before that, the machine set aside for Kasm WS). It runs standalone and does not join the Proxmox cluster. Since 2026-11 it sits at an off-site location and connects home over WireGuard. It is used locally with a physical monitor, and driven remotely over Moonlight (Sunshine) and SSH.",
         "workloads": [
           {
             "kind": "baremetal",
@@ -555,14 +528,14 @@
             "details": [
               "Quadro P600 を追加（BIOS を更新して認識）。Sunshine は NVENC（H.264 / HEVC）でエンコード",
               "Hyprland（Wayland）の仮想出力を配信し、つないだ物理モニターにはミラー表示する",
-              "btrfs + snapper でスナップショット、btrbk で HDD へ日次バックアップ",
+              "btrfs + snapper でスナップショット、btrbk で日次バックアップ",
               "SMART の異常は smartd から Discord Webhook へ通知",
               "自宅への WireGuard は名前解決も自宅の AdGuard Home を使う"
             ],
             "details_en": [
               "Quadro P600 added (recognised after a BIOS update). Sunshine encodes with NVENC (H.264 / HEVC)",
               "Streams a Hyprland (Wayland) virtual output, mirrored onto the attached physical monitor",
-              "btrfs + snapper snapshots, with btrbk replicating to the HDD daily",
+              "btrfs + snapper snapshots, with daily backups by btrbk",
               "SMART errors are reported from smartd to a Discord webhook",
               "Its WireGuard link home also resolves names through the home AdGuard Home"
             ]
@@ -571,37 +544,36 @@
       }
     ],
     "network_design": {
-      "topology": "OPNsense（HP-2 VM:500）をメインファイアウォール/ルータとして、LAN を 192.168.0.x（メイン）と 192.168.1.x（OPNsense で分離した隔離セグメント）に分割する。各セグメントに Twingate コネクタと AdGuard Home を冗長配置する。Web の公開は Cloudflare Tunnel 経由のみ。外からの管理アクセスは Twingate と、OPNsense 終端の WireGuard（スプリットトンネル。端末ごとに届く宛先を決め、それ以外は拒否）に限る。別拠点とは IPsec の拠点間 VPN でつなぐ。",
-      "topology_en": "With OPNsense (HP-2 VM:500) as the main firewall/router, the LAN is split into 192.168.0.x (main) and 192.168.1.x (an isolated segment separated by OPNsense). A Twingate connector and AdGuard Home are deployed redundantly on each segment. Web publishing goes only through Cloudflare Tunnel. Remote management is limited to Twingate and WireGuard terminated on OPNsense (a split tunnel where each device gets its own set of destinations and everything else is denied). An off-site location is linked over a site-to-site IPsec VPN.",
+      "topology": "OPNsense をメインファイアウォール/ルータとして、LAN をふだん使うメイン側と、分けておきたいものを置く隔離側に分割する。どちら側にも Twingate コネクタと AdGuard Home を置く。Web の公開は Cloudflare Tunnel 経由のみ。外からの管理アクセスは Twingate と WireGuard に限る。別拠点とは IPsec の拠点間 VPN でつなぐ。",
+      "topology_en": "With OPNsense as the main firewall/router, the LAN is split into a main side for everyday use and an isolated side for things that should be kept apart. Both sides have a Twingate connector and AdGuard Home. Web publishing goes only through Cloudflare Tunnel. Remote management is limited to Twingate and WireGuard. An off-site location is linked over a site-to-site IPsec VPN.",
       "security": [
-        "OPNsense メイン FW/ルータ — 192.168.0.x / 192.168.1.x のセグメント分離とファイアウォール制御",
+        "OPNsense メイン FW/ルータ — メイン側と隔離側の分離とファイアウォール制御",
         "AdGuard Home — 各セグメントに冗長配置し DNS フィルタリング（広告 / トラッカー / マルウェア）",
         "Cloudflare Tunnel — ポートフォワード不要。CF Edge が TLS 終端、Anycast で DDoS 軽減（Web 公開サービス共通）",
         "Twingate ゼロトラスト — SSH・Proxmox WebUI・内部サービスへの外からのアクセスは Twingate か VPN 経由に限定（2セグメント冗長）",
-        "VPN — OPNsense 終端の WireGuard は公開鍵認証。届く宛先は端末ごとに決め、どれにも当たらない通信は最後の拒否ルールで落としてログに残す",
-        "拠点間 VPN（IPsec）— 相手拠点に見せるのは 1 ホストだけで、ACL で通信を絞り込んでいる",
+        "VPN — WireGuard は公開鍵認証。端末ごとに必要な宛先にだけ届く",
+        "拠点間 VPN（IPsec）— 別拠点とは必要な通信だけをやり取りする",
         "Anubis Bot Protection — portfolio への自動スクレイパー・DDoS をCloudflare Tunnel の直後でフィルタ",
-        "Ed25519 SSH鍵 + パスワード認証無効 — 全サーバーで鍵認証のみ許可",
-        "TOTP 2FA — Proxmox WebUI への2段階認証必須"
+        "SSH は鍵認証のみ — 全サーバーでパスワード認証は無効",
+        "二要素認証 — Proxmox WebUI では必須"
       ],
       "security_en": [
-        "OPNsense main FW/router — segmentation of 192.168.0.x / 192.168.1.x and firewall control",
+        "OPNsense main FW/router — keeps the main and isolated sides apart and controls traffic between them",
         "AdGuard Home — deployed redundantly per segment for DNS filtering (ads / trackers / malware)",
         "Cloudflare Tunnel — no port forwarding. The CF edge terminates TLS and mitigates DDoS with Anycast (shared across all published web services)",
         "Twingate zero-trust — remote access to SSH, Proxmox WebUI, and internal services only through Twingate or the VPN (2-segment redundancy)",
-        "VPN — WireGuard terminated on OPNsense uses public-key auth. Each device gets its own allowed destinations, and anything else hits a final deny rule and is logged",
-        "Site-to-site VPN (IPsec) — only one host is exposed to the remote site, with traffic narrowed by ACLs",
+        "VPN — WireGuard uses public-key auth, and each device reaches only what it needs",
+        "Site-to-site VPN (IPsec) — exchanges only the traffic that is needed with the off-site location",
         "Anubis bot protection — filters automated scrapers and DDoS against the portfolio right behind Cloudflare Tunnel",
-        "Ed25519 SSH keys + password auth disabled — key auth only on every server",
-        "TOTP 2FA — two-factor authentication required for the Proxmox WebUI"
+        "SSH by key only — password auth is disabled on every server",
+        "Two-factor authentication — required for the Proxmox WebUI"
       ],
-      "dns": "AdGuard Home（各セグメントに冗長配置）でフィルタリング。上流は Cloudflare DNS (1.1.1.1 / 1.0.0.1)。",
-      "dns_en": "Filtering by AdGuard Home (deployed redundantly per segment). Upstream is Cloudflare DNS (1.1.1.1 / 1.0.0.1).",
+      "dns": "AdGuard Home（各セグメントに冗長配置）でフィルタリング。上流は Cloudflare DNS。",
+      "dns_en": "Filtering by AdGuard Home (deployed redundantly per segment). Upstream is Cloudflare DNS.",
       "edge_devices": [
         {
           "icon": "",
           "name": "HGW (Aterm)",
-          "address": "192.168.0.1",
           "role": "回線終端 / ONU",
           "role_en": "Line termination / ONU",
           "note": "au one net 1Gbps。ここから OPNsense へ渡す。",
@@ -610,16 +582,14 @@
         {
           "icon": "",
           "name": "Archer BE3600",
-          "address": "192.168.0.3",
           "role": "AP（VR・IoT 用）",
           "role_en": "Access point (VR & IoT)",
-          "note": "AP モード。VLAN は未導入で SSID による分離もしていない。OPNsense が落ちても Wi-Fi が死なないよう、あえてメインセグメント側に置いている。家族用の Wi-Fi とは別系統なので負荷は軽い。",
-          "note_en": "Runs in AP mode. No VLANs, no SSID split. Deliberately parked on the main segment so Wi-Fi survives an OPNsense outage. Separate from the household Wi-Fi, so it stays lightly loaded."
+          "note": "AP モード。OPNsense が落ちても Wi-Fi が使えるようにしてある。家族用の Wi-Fi とは別系統なので負荷は軽い。",
+          "note_en": "Runs in AP mode, set up so Wi-Fi survives an OPNsense outage. Separate from the household Wi-Fi, so it stays lightly loaded."
         },
         {
           "icon": "",
           "name": "中継機 (Aterm)",
-          "address": "192.168.0.2",
           "role": "ゲーム機用の中継",
           "role_en": "Repeater for game consoles",
           "note": "PS5 / Nintendo Switch 2 / Android TV を収容する。",
@@ -628,16 +598,14 @@
         {
           "icon": "",
           "name": "VPN ルーター",
-          "address": "192.168.1.3",
           "role": "拠点間 VPN",
           "role_en": "Site-to-site VPN",
-          "note": "Uptime Kuma で相互監視している別拠点と IPsec でつなぐ。相手拠点に見せるのは 1 ホストだけで、管理画面は接続元を絞っている。隔離セグメント側に置いている。",
-          "note_en": "Links the site I run mutual Uptime Kuma monitoring with over IPsec. Only one host is exposed to the remote site, and the admin UI is restricted by source. Sits on the isolated segment."
+          "note": "Uptime Kuma で相互監視している別拠点と IPsec でつなぐ。",
+          "note_en": "Links the site I run mutual Uptime Kuma monitoring with over IPsec."
         },
         {
           "icon": "",
           "name": "OMRON BY50S",
-          "address": "USB → Dell",
           "role": "UPS",
           "role_en": "UPS",
           "note": "Dell・HP-2・スイッチ・AP に給電する。Dell の NUT サーバーを HP-2 も監視し、停電時は両ノードが停止する（HP-1 は UPS の外）。状態は homepage にも表示。",
@@ -649,27 +617,22 @@
       "ssh": {
         "root_login": "disabled",
         "password_auth": "disabled",
-        "key_type": "Ed25519",
         "access_method": "Twingate / VPN only"
       },
       "backup_strategy": [
-        "Google Drive クラウドバックアップ",
-        "USB ストレージ コールドバックアップ",
         "restic — CT は毎晩、VM は週 1 回、世代を残して保存",
-        "snapper + btrbk — W-dev-pc の SSD を HDD へ日次で複製"
+        "snapper + btrbk — W-dev-pc を日次で複製"
       ],
       "backup_strategy_en": [
-        "Google Drive cloud backup",
-        "USB storage cold backup",
         "restic — versioned backups: CTs nightly, VMs weekly",
-        "snapper + btrbk — W-dev-pc's SSD replicated to its HDD daily"
+        "snapper + btrbk — daily replication of W-dev-pc"
       ],
       "authentication": {
-        "proxmox": "TOTP 2FA enabled",
+        "proxmox": "2FA enabled",
         "linux_vms": "SSH key authentication only"
       },
-      "philosophy": "OPNsense によるセグメント分離とゼロトラストを組み合わせた多層防御。「信頼しない・常に検証する」原則に基づき、1.x を隔離セグメントとして分離しつつ、Cloudflare Tunnel で公開サービスを保護し、Twingate で管理トラフィックを分離。インターネット側の攻撃面を最小化する設計。",
-      "philosophy_en": "Defense in depth combining OPNsense segmentation with zero-trust. Following the \"never trust, always verify\" principle, the 1.x segment is kept isolated while Cloudflare Tunnel protects public services and Twingate isolates management traffic — a design that minimizes the internet-facing attack surface."
+      "philosophy": "OPNsense によるセグメント分離とゼロトラストを組み合わせた多層防御。「信頼しない・常に検証する」原則に基づき、分けておきたいものを隔離側に置きつつ、Cloudflare Tunnel で公開サービスを保護し、Twingate で管理トラフィックを分離。インターネット側の攻撃面を最小化する設計。",
+      "philosophy_en": "Defense in depth combining OPNsense segmentation with zero-trust. Following the \"never trust, always verify\" principle, an isolated side is kept apart while Cloudflare Tunnel protects public services and Twingate isolates management traffic — a design that minimizes the internet-facing attack surface."
     },
     "future_roadmap": {
       "phase_1_current": {
@@ -695,7 +658,7 @@
           "HP Z240 SFF × 2 台追加",
           "Proxmox クラスター構築（waras-nw 3ノード）",
           "OPNsense をメイン FW/ルータとして導入",
-          "192.168.0.x / 192.168.1.x のネットワークセグメント分離",
+          "メイン側と隔離側のネットワーク分離",
           "AdGuard Home をセグメント別に冗長化（DNS フィルタ）",
           "Twingate 2セグメント冗長化",
           "Zabbix 監視導入",
@@ -710,11 +673,11 @@
           "homepage ダッシュボード（CT110）+ 自作拡張（Bun + Hono）",
           "UPS（OMRON BY50S）+ NUT による停電時シャットダウン",
           "拠点間 VPN（IPsec）と WireGuard リモートアクセス",
-          "隔離した検証用 VM とログ集約 CT を追加",
+          "隔離した検証用 VM を追加",
           "身内向け Minecraft 鯖を CT で再開（別拠点の Velocity から WireGuard 経由で受け、外側を IPv6 化）",
           "VOICEVOX の CPU 版を予備エンジンとして追加",
           "開発機を別拠点へ移し、WireGuard で自宅に接続",
-          "WireGuard を端末ごとの権限に分割（最後に拒否ルール）",
+          "WireGuard を端末ごとの権限に分割",
           "ノード間の専用網を新設（バックアップ・NFS・マイグレーションを分離、corosync を 2 経路化）",
           "restic による CT / VM の定期バックアップ"
         ],
@@ -722,7 +685,7 @@
           "Added 2× HP Z240 SFF",
           "Built the Proxmox cluster (waras-nw, 3 nodes)",
           "Deployed OPNsense as the main FW/router",
-          "Network segmentation of 192.168.0.x / 192.168.1.x",
+          "Separated the network into a main side and an isolated side",
           "Made AdGuard Home redundant per segment (DNS filtering)",
           "Twingate 2-segment redundancy",
           "Introduced Zabbix monitoring",
@@ -737,11 +700,11 @@
           "homepage dashboard (CT110) + self-built extension (Bun + Hono)",
           "Shutdown on power loss with a UPS (OMRON BY50S) + NUT",
           "Site-to-site VPN (IPsec) and WireGuard remote access",
-          "Added an isolated lab VM and a log-aggregation CT",
+          "Added an isolated lab VM",
           "Brought back a Minecraft server for friends in a CT (fed from an off-site Velocity over WireGuard, outer transport on IPv6)",
           "Added a CPU build of VOICEVOX as a fallback engine",
           "Moved the dev box off-site and linked it home over WireGuard",
-          "Split WireGuard access per device (with a final deny rule)",
+          "Split WireGuard access per device",
           "Built a dedicated inter-node network (backups, NFS and migrations moved off the LAN, corosync on two links)",
           "Scheduled CT / VM backups with restic"
         ]
@@ -802,14 +765,13 @@
         "btrfs",
         "SSD",
         "HDD",
-        "Google Drive",
         "restic"
       ],
       "security": [
         "OPNsense Firewall",
         "AdGuard Home",
-        "Ed25519 SSH keys",
-        "TOTP 2FA",
+        "SSH keys",
+        "2FA",
         "Anubis bot protection"
       ],
       "applications": [
@@ -830,7 +792,7 @@
       "AdGuard Home による DNS フィルタリングと冗長化",
       "Twingate ゼロトラストアクセス設計（2セグメント冗長）",
       "Proxmox VE クラスター構築・運用（3ノード waras-nw）",
-      "Ed25519 SSH 鍵認証セキュリティ",
+      "SSH の鍵認証への一本化",
       "Zabbix によるインフラ監視",
       "Cloudflare Tunnel + Anubis による公開設計（リバースプロキシを挟まない構成）",
       "Linux VM / LXC コンテナ管理",
@@ -838,15 +800,15 @@
       "NUT による UPS 監視と停電時シャットダウンの設計",
       "SNMP / 各種 API を使った自作ダッシュボード拡張（Bun + Hono）",
       "Arch Linux + Hyprland のヘッドレス リモート開発環境（Sunshine NVENC・Wake-on-LAN・BIOS 更新）",
-      "WireGuard の端末別アクセス制御（エイリアスと最後の拒否ルール）",
+      "WireGuard の端末別アクセス制御",
       "トンネル経由のゲーム鯖公開と、経路のパケットロスの切り分け（外側を IPv6 に切り替えて解消）"
     ],
     "operational_practices": [
       {
         "topic": "監視",
         "topic_en": "Monitoring",
-        "text": "Zabbix 7.4 で 3 ノードと CT/VM に加えて UPS の状態・内部温度と CPU 温度も記録し、障害は Discord に通知する。サービスが外から見えているかは、別拠点に置いた Uptime Kuma で確かめている。",
-        "text_en": "Zabbix 7.4 tracks the three nodes and the CTs/VMs, plus the UPS status and internal temperature and CPU temperatures, and posts problems to Discord. Whether services are reachable from outside is checked by an Uptime Kuma that runs off-site."
+        "text": "Zabbix で 3 ノードと CT/VM に加えて UPS の状態・内部温度と CPU 温度も記録し、障害は Discord に通知する。サービスが外から見えているかは、別拠点に置いた Uptime Kuma で確かめている。",
+        "text_en": "Zabbix tracks the three nodes and the CTs/VMs, plus the UPS status and internal temperature and CPU temperatures, and posts problems to Discord. Whether services are reachable from outside is checked by an Uptime Kuma that runs off-site."
       },
       {
         "topic": "更新",
@@ -857,8 +819,8 @@
       {
         "topic": "バックアップ",
         "topic_en": "Backups",
-        "text": "稼働中の CT は毎晩、VM は週 1 回、restic で世代を残して保存する。復元は CT 1 台で試し、主要なディレクトリが元と一致することを確かめた（VM の復元はこれから）。ほかに Google Drive と USB のコールドバックアップがある。大きな変更の前にはスナップショットや DB のダンプを取り、戻し方を先に書いてから手を付ける。",
-        "text_en": "restic keeps versioned backups of the running CTs nightly and the VMs weekly. I test-restored one CT and checked that its main directories matched the original; a VM restore is still to be tested. Google Drive and a cold USB copy sit alongside. Before a big change I take a snapshot or a database dump and write down how to roll back first."
+        "text": "稼働中の CT は毎晩、VM は週 1 回、restic で世代を残して保存する。復元は CT 1 台で試し、主要なディレクトリが元と一致することを確かめた（VM の復元はこれから）。ほかに別の媒体にも写しを置いている。大きな変更の前にはスナップショットや DB のダンプを取り、戻し方を先に書いてから手を付ける。",
+        "text_en": "restic keeps versioned backups of the running CTs nightly and the VMs weekly. I test-restored one CT and checked that its main directories matched the original; a VM restore is still to be tested. Copies on separate media sit alongside. Before a big change I take a snapshot or a database dump and write down how to roll back first."
       },
       {
         "topic": "記録",
@@ -876,8 +838,8 @@
       },
       "access_management": {
         "internal": "Proxmox WebUI・SSH へは Twingate か VPN 経由でのみアクセス可能",
-        "remote_desktop": "リモートアクセスは Twingate ゼロトラスト経由（0.x / 1.x の2セグメント冗長）。予備として OPNsense 終端の WireGuard",
-        "authentication": "Ed25519 SSH鍵認証 + Proxmox TOTP 2FA"
+        "remote_desktop": "リモートアクセスは Twingate ゼロトラスト経由。予備として WireGuard",
+        "authentication": "SSH 鍵認証 + Proxmox の二要素認証"
       },
       "reliability": {
         "uptime_target": "ホームラボとして合理的な稼働率を維持",
@@ -886,28 +848,28 @@
       }
     },
     "architecture_notes": [
-      "ネットワーク中核 — OPNsense (HP-2 VM500) が 192.168.0.x / 192.168.1.x を分離しルーティング",
+      "ネットワーク中核 — OPNsense (HP-2 VM500) がメイン側と隔離側を分けてルーティング",
       "ノード間の専用網 — 3 ノードを専用スイッチでつなぎ、バックアップ・NFS・マイグレーションをメイン回線から分離。クラスター通信（corosync）の予備経路も兼ねる",
-      "DNS 冗長 — AdGuard Home を各セグメントに配置 (1.x: CT106 / 0.x: CT107)",
-      "ゼロトラスト冗長 — Twingate を 2 セグメントに配置 (1.x: HP-2 CT105 / 0.x: Dell CT102)",
+      "DNS 冗長 — AdGuard Home を両方の側に配置",
+      "ゼロトラスト冗長 — Twingate を両方の側に配置",
       "Web 公開は Cloudflare Tunnel のみ — portfolio.warasugi.com (Dell CT103) を Web 用の受信ポートを開けずに公開",
-      "リモートアクセス — Twingate に加えて OPNsense 終端の WireGuard（端末ごとに届く先を分け、最後に拒否ルール）。別拠点とは IPsec の拠点間 VPN で接続",
+      "リモートアクセス — Twingate に加えて WireGuard。別拠点とは IPsec の拠点間 VPN で接続",
       "管理画面の集約 — homepage (Dell CT110) に各ノード・ネットワーク機器・UPS の状態を集約。標準ウィジェットに無い値は自作の Bun + Hono 拡張で補う",
       "電源 — UPS (OMRON BY50S) を Dell の NUT で監視し、HP-2 も追従して停止",
-      "監視・多層防御 — Zabbix (Dell CT400) + Ed25519 SSH鍵 + TOTP 2FA + Anubis",
+      "監視・多層防御 — Zabbix (Dell CT400) + SSH 鍵認証 + 二要素認証 + Anubis",
       "ゲーム鯖 — 身内向け Minecraft (HP-2 CT300) は別拠点の Velocity から WireGuard 経由で受ける。自宅に Minecraft 用のポートは開けない",
       "クラスター外 — 旧ゲーム鯖を Arch Linux の開発機 W-dev-pc に転用。今は別拠点に置き、WireGuard で自宅につなぐ"
     ],
     "architecture_notes_en": [
-      "Network core — OPNsense (HP-2 VM500) separates and routes 192.168.0.x / 192.168.1.x",
+      "Network core — OPNsense (HP-2 VM500) separates the main and isolated sides and routes between them",
       "Dedicated inter-node network — the 3 nodes share a separate switch, keeping backups, NFS and migrations off the main LAN. It is also the standby path for cluster traffic (corosync)",
-      "DNS redundancy — AdGuard Home deployed per segment (1.x: CT106 / 0.x: CT107)",
-      "Zero-trust redundancy — Twingate deployed across 2 segments (1.x: HP-2 CT105 / 0.x: Dell CT102)",
+      "DNS redundancy — AdGuard Home on both sides",
+      "Zero-trust redundancy — Twingate on both sides",
       "Web publishing via Cloudflare Tunnel only — portfolio.warasugi.com (Dell CT103) served without opening any inbound web port",
-      "Remote access — Twingate plus WireGuard terminated on OPNsense (per-device destinations, with a final deny rule). The off-site location is linked over a site-to-site IPsec VPN",
+      "Remote access — Twingate plus WireGuard. The off-site location is linked over a site-to-site IPsec VPN",
       "Single admin dashboard — homepage (Dell CT110) gathers the status of the nodes, network gear and UPS; a self-built Bun + Hono extension fills the gaps in the stock widgets",
       "Power — the UPS (OMRON BY50S) is watched by NUT on the Dell, and HP-2 follows it down",
-      "Monitoring & defense-in-depth — Zabbix (Dell CT400) + Ed25519 SSH keys + TOTP 2FA + Anubis",
+      "Monitoring & defense-in-depth — Zabbix (Dell CT400) + SSH keys + 2FA + Anubis",
       "Game server — the Minecraft server for friends (HP-2 CT300) is fed from an off-site Velocity over WireGuard; no Minecraft port is opened at home",
       "Outside the cluster — the former game server is now W-dev-pc, an Arch Linux dev box that lives off-site and connects home over WireGuard"
     ],
@@ -920,18 +882,18 @@
         },
         {
           "icon": "",
-          "text": "ネットワーク中核 — OPNsense (HP-2 VM500) が 192.168.0.x / 192.168.1.x を分離",
-          "text_en": "Network core — OPNsense (HP-2 VM500) separates 192.168.0.x / 192.168.1.x"
+          "text": "ネットワーク中核 — OPNsense (HP-2 VM500) がメイン側と隔離側を分離",
+          "text_en": "Network core — OPNsense (HP-2 VM500) separates the main and isolated sides"
         },
         {
           "icon": "",
-          "text": "ゼロトラスト — Twingate を各セグメントに冗長 (1.x: CT105 / 0.x: CT102)",
-          "text_en": "Zero-trust — Twingate redundant per segment (1.x: CT105 / 0.x: CT102)"
+          "text": "ゼロトラスト — Twingate をメイン側・隔離側の両方に配置",
+          "text_en": "Zero-trust — Twingate on both the main and isolated sides"
         },
         {
           "icon": "",
-          "text": "DNS フィルタ — AdGuard Home を各セグメントに冗長 (1.x: CT106 / 0.x: CT107)",
-          "text_en": "DNS filtering — AdGuard Home redundant per segment (1.x: CT106 / 0.x: CT107)"
+          "text": "DNS フィルタ — AdGuard Home をメイン側・隔離側の両方に配置",
+          "text_en": "DNS filtering — AdGuard Home on both the main and isolated sides"
         },
         {
           "icon": "",
