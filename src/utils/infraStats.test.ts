@@ -21,12 +21,12 @@ describe("deriveInfraStats", () => {
     expect(stats?.runningGuests).toBeLessThanOrEqual(stats!.totalGuests);
   });
 
-  it("matches the Proxmox tree as of 2026-12-15", () => {
+  it("matches the Proxmox tree as of 2026-12-22", () => {
     expect(deriveInfraStats(infra)).toEqual({
       pveNodes: 3,
-      totalGuests: 23,
-      runningGuests: 19,
-      lxc: 19,
+      totalGuests: 24,
+      runningGuests: 20,
+      lxc: 20,
       vm: 4,
     });
   });
@@ -39,7 +39,7 @@ describe("deriveInfraStats", () => {
 describe("resolveStats", () => {
   it("derives the countable stats", () => {
     const stats = resolveStats(profile, infra);
-    expect(stats.map((s) => s.value)).toEqual(["3", "19", "3", "4"]);
+    expect(stats.map((s) => s.value)).toEqual(["3", "20", "3", "4"]);
   });
 
   it("falls back to the literal value while infra is loading", () => {

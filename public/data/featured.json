@@ -126,6 +126,63 @@
       "demo_label_ja": "遊んでみる"
     },
     {
+      "id": "quartz",
+      "title": "Quartz (contribution)",
+      "title_ja": "Quartz（コントリビュート）",
+      "tagline": "Fixed memory retention in a friend's Folia-based Minecraft server",
+      "tagline_ja": "友人が開発する Folia 系 Minecraft サーバーのメモリ保持を修正",
+      "background": "Quartz is KAISUTA's Canvas / Folia fork that ticks entities within one region across several cores. I read through the code, fixed the problems I could confirm one commit at a time, and the pull request was merged in December 2026.",
+      "background_ja": "Quartz は、1 リージョン内のエンティティ処理を複数コアに分ける、KAISUTA 氏の Canvas / Folia フォーク。コードを読んで見つけた問題を 1 件 1 コミットで直し、2026年12月に PR がマージされた。",
+      "points": [
+        "Removed mobs and unloaded chunks stayed in memory through caches: 64 leftover mobs dropped to 0 after the fix",
+        "Hardened parallel ticking against races found by reading the code (not reproduced in testing)",
+        "Compared tick times before and after: no slowdown beyond run-to-run noise"
+      ],
+      "points_ja": [
+        "消えたモブやアンロードしたチャンクがキャッシュ経由でメモリに残る問題を修正。残っていた 64 体が 0 になることを計測で確認",
+        "並列 tick の競合対策を追加（コードを読んで見つけたもので、計測では再現していない）",
+        "修正前後の tick 時間を比べ、差が計測のぶれの範囲に収まることを確認"
+      ],
+      "tech": [
+        "Java",
+        "Folia",
+        "Canvas",
+        "GraalVM"
+      ],
+      "link": "https://github.com/KAISUTA/quartz/pull/1",
+      "link_internal": false,
+      "link_label": "Pull request →",
+      "link_label_ja": "PR を見る →"
+    },
+    {
+      "id": "phantom60-plus",
+      "title": "Phantom60+ (design stage)",
+      "title_ja": "Phantom60+（設計段階）",
+      "tagline": "A wireless split keyboard based on a Mint60-style 60% layout",
+      "tagline_ja": "Mint60 風の 60% 配列を左右に分けた無線キーボード",
+      "background": "My own keyboard, from PCB and case to firmware config. It is at design v0.1: the data is ready, but no board or case has been made yet, so nothing is verified on real hardware.",
+      "background_ja": "基板・ケース・ファームウェアの設定まで自分で用意しているキーボード。今は設計 v0.1 で、データはそろっているが、基板もケースもまだ作っておらず、実物での確認はこれから。",
+      "points": [
+        "81 keys, hot-swap sockets for Choc V2 switches, a nice!view display and a knob on each half",
+        "Two-layer PCBs in KiCad with zero DRC errors; the case is sized for an Ender 3",
+        "ZMK firmware for both halves builds on GitHub Actions"
+      ],
+      "points_ja": [
+        "81 キー、Choc V2 のホットスワップ、左右それぞれに nice!view とノブ",
+        "基板は KiCad の 2 層で DRC エラー 0。ケースは Ender 3 で刷れる大きさに分割",
+        "ZMK のファームウェアを GitHub Actions で左右ともビルド"
+      ],
+      "tech": [
+        "KiCad",
+        "OpenSCAD",
+        "ZMK",
+        "nRF52840",
+        "Python"
+      ],
+      "link": "https://github.com/warasugitewara/Phantom60-plus",
+      "link_internal": false
+    },
+    {
       "id": "easy-cities-2d",
       "title": "Easy Cities 2D",
       "title_ja": "Easy Cities 2D",

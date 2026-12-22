@@ -81,7 +81,10 @@
       "category": "Hardware",
       "items": [
         "Arduino",
-        "電子工作"
+        "電子工作",
+        "KiCad",
+        "OpenSCAD",
+        "ZMK"
       ]
     },
     {
