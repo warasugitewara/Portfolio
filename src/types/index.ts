@@ -1,6 +1,7 @@
 export interface I18n {
   nav: Record<string, string>;
   hero: Record<string, string>;
+  room: Record<string, string>;
   about: Record<string, string>;
   skills: Record<string, string>;
   /** Optional so a locale that predates this section cannot crash the page. */
@@ -126,6 +127,38 @@ export interface SetupData {
   setup: { groups: SetupGroup[] };
 }
 
+/* ── Home page room ────────────────────────────────────────────────── */
+
+/** x, y, width and height in the pixels of the 480x256 drawing. */
+export type RoomBox = [number, number, number, number];
+
+export interface RoomItem {
+  name: string;
+  name_en?: string;
+  text?: string;
+  text_en?: string;
+  link?: string;
+}
+
+/** Something to press in the room: a cluster node, or a thing with a list of items. */
+export interface RoomObject {
+  id: string;
+  box: RoomBox;
+  label: string;
+  label_en?: string;
+  /** Node id in infrastructure.json; its guests become the lights and the list. */
+  node?: string;
+  lead?: string;
+  lead_en?: string;
+  items?: RoomItem[];
+}
+
+export interface RoomData {
+  lamp: RoomBox;
+  cat: RoomBox;
+  objects: RoomObject[];
+}
+
 /* ── Infrastructure page ───────────────────────────────────────────── */
 
 export type InfraWorkloadKind = "lxc" | "qemu" | "baremetal";
@@ -203,12 +236,14 @@ export interface InfraNode {
   workloads: InfraWorkload[];
 }
 
-/** The part of the inventory the hero board and stats need. */
+/** The part of the inventory the room and the stats need. */
 export interface ClusterSummary {
   infrastructure: {
-    nodes: (Pick<InfraNode, "id" | "kind" | "name"> & {
-      hardware: Pick<InfraHardware, "cores" | "memGiB">;
-      workloads: Pick<InfraWorkload, "kind" | "vmid" | "name" | "status">[];
+    nodes: (Pick<InfraNode, "id" | "kind" | "role" | "role_en"> & {
+      workloads: Pick<
+        InfraWorkload,
+        "kind" | "vmid" | "name" | "status" | "caption" | "caption_en"
+      >[];
     })[];
   };
 }

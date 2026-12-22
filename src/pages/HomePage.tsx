@@ -1,4 +1,4 @@
-import { Hero } from "../components/Hero";
+import { Room } from "../components/Room";
 import { About } from "../components/About";
 import { Snake } from "../components/Snake";
 import { Setup } from "../components/Setup";
@@ -15,6 +15,7 @@ import type {
   Language,
   Principle,
   Profile,
+  RoomData,
   SetupGroup,
   Skill,
 } from "../types";
@@ -22,7 +23,7 @@ import type {
 interface HomePageProps {
   i18n: Pick<
     I18n,
-    "hero" | "about" | "setup" | "skills" | "philosophy" | "projects" | "contact"
+    "hero" | "room" | "about" | "setup" | "skills" | "philosophy" | "projects" | "contact"
   >;
   lang: Language;
   profile: Pick<
@@ -30,6 +31,8 @@ interface HomePageProps {
     "avatar" | "location" | "school" | "github" | "credentials" | "stats" | "socials"
   >;
   infra: ClusterSummary;
+  room: RoomData;
+  fortunes: string[];
   setup: SetupGroup[];
   skills: Skill[];
   principles: Principle[];
@@ -41,6 +44,8 @@ export const HomePage = ({
   lang,
   profile,
   infra,
+  room,
+  fortunes,
   setup,
   skills,
   principles,
@@ -56,14 +61,14 @@ export const HomePage = ({
         path="/"
         lang={lang}
       />
-      <Hero i18n={i18n} profile={profile} infra={infra} lang={lang} />
-      <About i18n={i18n} profile={profile} />
-      <Snake />
+      <Room i18n={i18n} room={room} infra={infra} fortunes={fortunes} lang={lang} />
+      <FeaturedProjects i18n={i18n} projects={featured} lang={lang} />
+      <Projects i18n={i18n} lang={lang} />
+      <About i18n={i18n} profile={profile} infra={infra} lang={lang} />
       <Setup i18n={i18n} groups={setup} lang={lang} />
       <Skills i18n={i18n} skills={skills} />
       <Philosophy i18n={i18n} principles={principles} lang={lang} />
-      <FeaturedProjects i18n={i18n} projects={featured} lang={lang} />
-      <Projects i18n={i18n} lang={lang} />
+      <Snake />
       <Contact i18n={i18n} profile={profile} />
     </>
   );

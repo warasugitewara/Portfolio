@@ -6,10 +6,11 @@ Self-hosted so the site never depends on a font CDN.
 |---|---|---|
 | `waras-console-regular.woff2` / `-bold.woff2` | numbers, vmids, node names, icons | **subset of HackGen Console NF v2.10.0** |
 | `ibm-plex-sans-latin-wght-normal.woff2` | prose and headings (latin) | IBM Plex Sans Variable 5.3.0, unmodified |
+| `dotgothic16-subset.woff2` | headings and the home page room | subset of DotGothic16 (OFL 1.1, no Reserved Font Name), made by `scripts/subset-dotgothic.py` |
 
-Japanese text is intentionally **not** bundled: it falls back to the system stack
+Japanese body text is intentionally **not** bundled: it falls back to the system stack
 (Hiragino Kaku Gothic ProN → Yu Gothic → Noto Sans JP), which keeps the payload
-around 60KB instead of several megabytes.
+around 120KB instead of several megabytes.
 
 ## Why "Waras Console" and not "HackGen"
 
