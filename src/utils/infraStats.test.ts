@@ -39,7 +39,7 @@ describe("deriveInfraStats", () => {
 describe("resolveStats", () => {
   it("derives the countable stats", () => {
     const stats = resolveStats(profile, infra);
-    expect(stats.map((s) => s.value)).toEqual(["3", "20", "3", "4"]);
+    expect(stats.map((s) => s.value)).toEqual(["3", "20", "3", "5"]);
   });
 
   it("falls back to the literal value while infra is loading", () => {
@@ -49,7 +49,7 @@ describe("resolveStats", () => {
   });
 
   it("derives certifications from the profile alone", () => {
-    expect(resolveStats(profile, null).find((s) => s.derive === "credentials")?.value).toBe("4");
+    expect(resolveStats(profile, null).find((s) => s.derive === "credentials")?.value).toBe("5");
   });
 
   it("survives a missing profile", () => {

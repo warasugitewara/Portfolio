@@ -92,7 +92,7 @@ bun run dev      # 開発開始
 
 ## 🗒 変更履歴
 
-- **2026-12-22**: 掲載情報を更新 — 友人の Minecraft 配信用 CT（HP-1 CT702）、ノード間の専用網、restic による定期バックアップを追加。CT のディスク容量が GB の値のまま GiB と表示されていたのを修正。作品に Quartz へのコントリビュートと自作キーボード Phantom60+（設計段階）を追加
+- **2026-12-22**: 掲載情報を更新 — 友人の Minecraft 配信用 CT（HP-1 CT702）、ノード間の専用網、restic による定期バックアップを追加。CT のディスク容量が GB の値のまま GiB と表示されていたのを修正。作品に Quartz へのコントリビュートと自作キーボード Phantom60+（設計段階）、資格にガス溶接技能講習の修了を追加
 - **2026-12-15**: 掲載情報を更新 — 身内向け Minecraft 鯖（HP-2 CT300、別拠点の Velocity から WireGuard 経由）と VOICEVOX の CPU 版予備エンジン（HP-1 CT602）を追加、開発機 W-dev-pc の別拠点への移設と WireGuard の端末別アクセス制御を反映。作品に「地下工場クリッカー」を追加し、Paper プラグイン（Wara's Elevators の Folia 対応・Modrinth / CurseForge 自動公開）・スキル・使っているもの（音楽制作）を更新。プロフィールに情報系大学への進学決定を記載、Proxmox 実機に合わせてログ集約 CT と検証用 VM を停止中に修正、フッターに自宅鯖の小ネタを 1 行ずつ出す `$ fortune` を追加（`public/data/fortunes.json`）。存在しない URL はターミナル風の 404 ページ（`command not found`）を 404 ステータスで返すように変更（`server.ts` を変更したので反映時は再起動が必要）。作品に単語暗記アプリ「Tango」（`tango.warasugi.com`）を追加。インフラページの「運用・監視」に、今の運用（監視・更新・バックアップ・記録）を「運用の決まりごと」として表示
 - **2026-10-24**: インフラ情報を更新 — MeTube（CT302）・media-server（CT701）を HP-1 へ移設、隔離した検証用 VM とログ集約 CT を追加、mc-backup（CT100）を停止中として再掲、拠点間 VPN ルーターの L2TP 廃止を反映。公開経路から Caddy を外した
 - **2026-10-14**: インフラ情報を更新 — Minecraft 一式（ベアメタル鯖・Velocity CT301・mc-backup CT100）を撤去し、ベアメタル機を Arch Linux 開発機 W-dev-pc として掲載。homepage ダッシュボード（CT110）・UPS（NUT）・VPN（WireGuard / IPsec）を追加。開放ポート数の記載をやめ、Hero のスタッツを差し替え
