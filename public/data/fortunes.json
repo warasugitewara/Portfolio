@@ -1,0 +1,40 @@
+{
+  "fortunes": [
+    {
+      "ja": "ネットワーク設定を再読み込みしたら HP-2 ごと応答が消えた。以来 HP-2 では ifreload を打たない。",
+      "en": "Reloading the network config once took all of HP-2 offline. ifreload is no longer run on HP-2."
+    },
+    {
+      "ja": "Wake-on-LAN が効かない原因はネットワークではなく、BIOS の省電力設定（EuP）だった。",
+      "en": "Wake-on-LAN wasn't failing on the network side. It was the BIOS power-saving setting (EuP)."
+    },
+    {
+      "ja": "夜だけ落ちるパケット、MTU を疑って半日。犯人は夜間の IPv4 経路で、外側を IPv6 にしたら 0% になった。",
+      "en": "Night-only packet loss: half a day blaming MTU. The culprit was the IPv4 path at night; an IPv6 outer tunnel took it to 0%."
+    },
+    {
+      "ja": "リンクが落ちたり戻ったりする原因は、Windows Update が入れた Realtek ドライバーだった。",
+      "en": "The flapping link came from a Realtek driver that Windows Update installed on its own."
+    },
+    {
+      "ja": "Sunshine を常駐させたら WezTerm の透過が壊れた。ターミナルの見た目は意外と繊細。",
+      "en": "Keeping Sunshine running broke WezTerm's transparency. Terminal looks are more fragile than they seem."
+    },
+    {
+      "ja": "Caddy が、もう使っていないドメインの証明書を 1 日 40 行ほどのログで取りに行き続けていた。",
+      "en": "Caddy kept trying to fetch a certificate for a retired domain, about 40 log lines a day."
+    },
+    {
+      "ja": "media-server という名前の CT、中身はもう Jellyfin ではなく Samba。名前だけ昔のまま。",
+      "en": "The CT called media-server runs Samba now, not Jellyfin. Only the name stayed."
+    },
+    {
+      "ja": "GraalVM で ZGC を選ぶと、Graal JIT が黙って無効になる。ログをちゃんと読もう。",
+      "en": "Pick ZGC on GraalVM and the Graal JIT quietly turns itself off. Read the logs."
+    },
+    {
+      "ja": "Minecraft 26.x の gamerule は snake_case。古いコマンドを貼ると素直に失敗する。",
+      "en": "Minecraft 26.x gamerules are snake_case. Pasting the old commands just fails."
+    }
+  ]
+}

@@ -4,6 +4,7 @@ import { useI18n } from "./hooks/useI18n";
 import { useTheme } from "./hooks/useTheme";
 import { Layout } from "./components/Layout";
 import { HomePage } from "./pages/HomePage";
+import { NotFoundPage } from "./pages/NotFoundPage";
 
 // Infrastructure page carries two large SVG diagrams; load it on demand so the
 // landing page's initial bundle stays lean. HomePage stays eager for the boot animation.
@@ -46,6 +47,7 @@ function App() {
               path="/infrastructure"
               element={<InfrastructurePage i18n={i18n} lang={lang} />}
             />
+            <Route path="*" element={<NotFoundPage i18n={i18n} />} />
           </Routes>
         </Suspense>
       </Layout>

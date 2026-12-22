@@ -50,7 +50,16 @@
     "discord": "Discord"
   },
   "footer": {
-    "copyright": "© 2026 warasugi. All rights reserved."
+    "copyright": "© 2026 warasugi. All rights reserved.",
+    "fortuneNext": "もうひとつ",
+    "fortuneNextLabel": "もうひとつ表示"
+  },
+  "notFound": {
+    "title": "ページが見つかりません",
+    "hint": "URL が変わったか、まだ作っていないページかもしれません。",
+    "linksLabel": "移動先",
+    "home": "トップへ戻る",
+    "infrastructure": "自作鯖構成を見る"
   },
   "infrastructure": {
     "title": "自作鯖構成",
@@ -87,6 +96,7 @@
     "lblRemote": "リモート:",
     "lblAuth": "認証:",
     "cardReliability": " 可用性",
+    "cardPractices": " 運用の決まりごと",
     "stackVirtualization": "仮想化",
     "stackNetworking": "ネットワーク",
     "stackStorage": "ストレージ",

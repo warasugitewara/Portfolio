@@ -944,6 +944,22 @@ export const InfrastructurePage = ({ i18n, lang }: InfrastructurePageProps) => {
                 </li>
               </ul>
             </div>
+            {data.operational_practices && data.operational_practices.length > 0 && (
+              <div className="infra-card">
+                <h4 className="infra-card__title">{t("cardPractices")}</h4>
+                <ul className="infra-list">
+                  {data.operational_practices.map((practice) => (
+                    <li key={practice.topic}>
+                      <strong>
+                        {pickLang(lang, practice.topic_en ?? practice.topic, practice.topic)}
+                      </strong>
+                      {lang === "ja" ? "：" : ": "}
+                      {pickLang(lang, practice.text_en ?? practice.text, practice.text)}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
           </div>
         </CollapsibleSection>
 

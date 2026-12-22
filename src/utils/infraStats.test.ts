@@ -21,12 +21,12 @@ describe("deriveInfraStats", () => {
     expect(stats?.runningGuests).toBeLessThanOrEqual(stats!.totalGuests);
   });
 
-  it("matches the live cluster as measured on 2026-10-24", () => {
+  it("matches the Proxmox tree as of 2026-12-22", () => {
     expect(deriveInfraStats(infra)).toEqual({
       pveNodes: 3,
-      totalGuests: 21,
-      runningGuests: 19,
-      lxc: 17,
+      totalGuests: 24,
+      runningGuests: 20,
+      lxc: 20,
       vm: 4,
     });
   });
@@ -39,7 +39,7 @@ describe("deriveInfraStats", () => {
 describe("resolveStats", () => {
   it("derives the countable stats", () => {
     const stats = resolveStats(profile, infra);
-    expect(stats.map((s) => s.value)).toEqual(["3", "19", "3", "4"]);
+    expect(stats.map((s) => s.value)).toEqual(["3", "20", "3", "5"]);
   });
 
   it("falls back to the literal value while infra is loading", () => {
@@ -49,7 +49,7 @@ describe("resolveStats", () => {
   });
 
   it("derives certifications from the profile alone", () => {
-    expect(resolveStats(profile, null).find((s) => s.derive === "credentials")?.value).toBe("4");
+    expect(resolveStats(profile, null).find((s) => s.derive === "credentials")?.value).toBe("5");
   });
 
   it("survives a missing profile", () => {

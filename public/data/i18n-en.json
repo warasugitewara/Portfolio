@@ -50,7 +50,16 @@
     "discord": "Discord"
   },
   "footer": {
-    "copyright": "© 2026 warasugi. All rights reserved."
+    "copyright": "© 2026 warasugi. All rights reserved.",
+    "fortuneNext": "another",
+    "fortuneNextLabel": "Show another"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "hint": "The URL may have changed, or the page doesn't exist yet.",
+    "linksLabel": "Where to go",
+    "home": "back to the top",
+    "infrastructure": "see the homelab"
   },
   "infrastructure": {
     "title": "Self-Hosted Infrastructure",
@@ -87,6 +96,7 @@
     "lblRemote": "Remote:",
     "lblAuth": "Auth:",
     "cardReliability": " Reliability",
+    "cardPractices": " Operating practices",
     "stackVirtualization": "Virtualization",
     "stackNetworking": "Networking",
     "stackStorage": "Storage",

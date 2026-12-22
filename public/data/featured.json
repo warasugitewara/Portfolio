@@ -60,6 +60,129 @@
       "link_internal": false
     },
     {
+      "id": "tango",
+      "title": "Tango",
+      "title_ja": "Tango（単語暗記）",
+      "tagline": "A spaced-repetition flashcard web app on FSRS, running as a pre-release on my homelab",
+      "tagline_ja": "FSRS で出題を組む間隔反復の単語暗記 Web アプリ。自宅鯖でプレリリース運用中",
+      "background": "A Japanese-language flashcard app that schedules reviews with FSRS-6, with the study day rolling over at 04:00 JST. You can start as a guest with no sign-up, and later log in with Google or GitHub and keep your progress. It is a Bun monorepo (Hono API, React SPA, Drizzle + PostgreSQL) running in Docker on a Proxmox container.",
+      "background_ja": "FSRS-6 で復習の時期を決める日本語 UI の単語帳アプリ。学習日は 04:00 JST で切り替わる。登録なしのゲストですぐ始められ、あとから Google / GitHub でログインすると学習データを引き継げる。Bun のモノレポ（Hono の API・React の SPA・Drizzle + PostgreSQL）を、Proxmox の CT 上の Docker で動かしている。",
+      "points": [
+        "Guests and signed-in users share one identity model, so merging a guest into an account is idempotent and moves every row in one place",
+        "Decks and cards with a 30-day trash, JSON / CSV bulk import and export, and keyboard-only study (Space to reveal, 1–4 to grade, Ctrl+Z to undo)",
+        "Database dumps are taken daily and right before each deploy, and any copy sent off the server is encrypted with a public key first"
+      ],
+      "points_ja": [
+        "ゲストもログイン済みも同じ「利用者 ID」で扱い、ゲストからアカウントへの統合は再送しても同じ結果になるようにしている",
+        "単語帳とカード（30日戻せるゴミ箱付き）、JSON / CSV の一括取り込みと書き出し、キーボードだけで回せる学習画面（Space で答え、1〜4 で評価、Ctrl+Z で取り消し）",
+        "DB のダンプは日ごととデプロイ直前に取り、サーバーの外へ退避する分は公開鍵で暗号化してから送る"
+      ],
+      "tech": [
+        "TypeScript",
+        "React 19",
+        "Hono",
+        "Bun",
+        "PostgreSQL",
+        "Drizzle ORM",
+        "Better Auth",
+        "Docker"
+      ],
+      "link": "https://github.com/warasugitewara/tango-web",
+      "link_internal": false,
+      "demo": "https://tango.warasugi.com",
+      "demo_label": "Try it",
+      "demo_label_ja": "使ってみる"
+    },
+    {
+      "id": "underground-factory",
+      "title": "Underground Factory",
+      "title_ja": "地下工場クリッカー",
+      "tagline": "A clicker / idle game about digging down and building a factory underground",
+      "tagline_ja": "地面を掘り進めて地下に工場を広げる、ブラウザのクリッカー＆放置ゲーム",
+      "background": "A browser game where you dig deeper and lay out lines of drills, conveyors, smelters and shipping to reach new strata. No sign-up, and the factory keeps running while the tab is closed. The map is drawn with PixiJS and the shop and other panels are Svelte; all the pixel art lives in the code as point data.",
+      "background_ja": "掘り進めながら採掘・運搬・精錬・出荷の機械を並べてラインを組み、深い層を目指すブラウザゲーム。登録不要で、閉じているあいだも工場は動き続ける。マップは PixiJS、ショップなどの画面は Svelte で作り、ドット絵はすべてコードの中の点のデータとして持っている。",
+      "points": [
+        "Game logic (production, power, prestige, offline progress) is kept free of rendering, and tested with Vitest plus Playwright end-to-end runs",
+        "Saves are versioned with migrations, automatic backups and file export / import to move between devices",
+        "The guide, changelog, privacy and about pages are rendered to static HTML at build time, so they read without JavaScript"
+      ],
+      "points_ja": [
+        "ゲームの計算（生産・電力・転生・放置）は描画から切り離し、Vitest と Playwright の通しテストで確かめている",
+        "セーブは形式の移行・自動バックアップ・ファイルへの書き出しと読み込みに対応し、端末間で移せる",
+        "遊び方・更新履歴・プライバシーポリシー・運営者情報のページは、ビルド時に静的な HTML として書き出す"
+      ],
+      "tech": [
+        "TypeScript",
+        "Svelte 5",
+        "PixiJS 8",
+        "Vite+",
+        "Bun",
+        "Playwright"
+      ],
+      "link": "https://github.com/warasugitewara/Underground-factory",
+      "link_internal": false,
+      "demo": "https://warasugitewara.github.io/Underground-factory/",
+      "demo_label": "Play it",
+      "demo_label_ja": "遊んでみる"
+    },
+    {
+      "id": "quartz",
+      "title": "Quartz (contribution)",
+      "title_ja": "Quartz（コントリビュート）",
+      "tagline": "Fixed memory retention in a friend's Folia-based Minecraft server",
+      "tagline_ja": "友人が開発する Folia 系 Minecraft サーバーのメモリ保持を修正",
+      "background": "Quartz is KAISUTA's Canvas / Folia fork that ticks entities within one region across several cores. I read through the code, fixed the problems I could confirm one commit at a time, and the pull request was merged in December 2026.",
+      "background_ja": "Quartz は、1 リージョン内のエンティティ処理を複数コアに分ける、KAISUTA 氏の Canvas / Folia フォーク。コードを読んで見つけた問題を 1 件 1 コミットで直し、2026年12月に PR がマージされた。",
+      "points": [
+        "Removed mobs and unloaded chunks stayed in memory through caches: 64 leftover mobs dropped to 0 after the fix",
+        "Hardened parallel ticking against races found by reading the code (not reproduced in testing)",
+        "Compared tick times before and after: no slowdown beyond run-to-run noise"
+      ],
+      "points_ja": [
+        "消えたモブやアンロードしたチャンクがキャッシュ経由でメモリに残る問題を修正。残っていた 64 体が 0 になることを計測で確認",
+        "並列 tick の競合対策を追加（コードを読んで見つけたもので、計測では再現していない）",
+        "修正前後の tick 時間を比べ、差が計測のぶれの範囲に収まることを確認"
+      ],
+      "tech": [
+        "Java",
+        "Folia",
+        "Canvas",
+        "GraalVM"
+      ],
+      "link": "https://github.com/KAISUTA/quartz/pull/1",
+      "link_internal": false,
+      "link_label": "Pull request →",
+      "link_label_ja": "PR を見る →"
+    },
+    {
+      "id": "phantom60-plus",
+      "title": "Phantom60+ (design stage)",
+      "title_ja": "Phantom60+（設計段階）",
+      "tagline": "A wireless split keyboard based on a Mint60-style 60% layout",
+      "tagline_ja": "Mint60 風の 60% 配列を左右に分けた無線キーボード",
+      "background": "My own keyboard, from PCB and case to firmware config. It is at design v0.1: the data is ready, but no board or case has been made yet, so nothing is verified on real hardware.",
+      "background_ja": "基板・ケース・ファームウェアの設定まで自分で用意しているキーボード。今は設計 v0.1 で、データはそろっているが、基板もケースもまだ作っておらず、実物での確認はこれから。",
+      "points": [
+        "81 keys, hot-swap sockets for Choc V2 switches, a nice!view display and a knob on each half",
+        "Two-layer PCBs in KiCad with zero DRC errors; the case is sized for an Ender 3",
+        "ZMK firmware for both halves builds on GitHub Actions"
+      ],
+      "points_ja": [
+        "81 キー、Choc V2 のホットスワップ、左右それぞれに nice!view とノブ",
+        "基板は KiCad の 2 層で DRC エラー 0。ケースは Ender 3 で刷れる大きさに分割",
+        "ZMK のファームウェアを GitHub Actions で左右ともビルド"
+      ],
+      "tech": [
+        "KiCad",
+        "OpenSCAD",
+        "ZMK",
+        "nRF52840",
+        "Python"
+      ],
+      "link": "https://github.com/warasugitewara/Phantom60-plus",
+      "link_internal": false
+    },
+    {
       "id": "easy-cities-2d",
       "title": "Easy Cities 2D",
       "title_ja": "Easy Cities 2D",
@@ -129,19 +252,25 @@
       "points": [
         "Plugin architecture on the Paper / Bukkit API",
         "Javalin WebUI with OpenAPI documentation",
-        "Lightweight persistence with SQLite"
+        "Lightweight persistence with SQLite",
+        "Wara's Elevators v1.1.0: Paper 26.2 and Folia support, with key-press edges from PlayerInputEvent so floors are no longer skipped",
+        "Tag-driven releases to Modrinth / CurseForge with GitHub Actions"
       ],
       "points_ja": [
         "Paper / Bukkit API ベースのプラグイン設計",
         "Javalin による WebUI と OpenAPI ドキュメント",
-        "SQLite による軽量な永続化"
+        "SQLite による軽量な永続化",
+        "Wara's Elevators v1.1.0 — Paper 26.2 と Folia に対応し、PlayerInputEvent のキー押下の瞬間で判定して階の飛ばしを解消",
+        "タグを打つと GitHub Actions から Modrinth / CurseForge へ自動公開"
       ],
       "tech": [
         "Java",
         "Kotlin",
         "Paper API",
         "Javalin",
-        "SQLite"
+        "SQLite",
+        "Folia",
+        "GitHub Actions"
       ],
       "link": "https://github.com/warasugitewara/Waras-Admin-Runtime-Panel-plugin"
     },

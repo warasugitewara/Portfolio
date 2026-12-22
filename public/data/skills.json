@@ -12,12 +12,15 @@
       ]
     },
     {
-      "category": "Minecraft / Paper Plugin",
+      "category": "Minecraft (Paper / NeoForge)",
       "items": [
         "Paper / Bukkit API",
         "Javalin WebUI",
         "SQLite",
-        "OpenAPI"
+        "OpenAPI",
+        "Folia",
+        "NeoForge MOD (Kotlin)",
+        "Modrinth / CurseForge 自動公開"
       ]
     },
     {
@@ -36,8 +39,13 @@
         "React",
         "Vite+",
         "Hono",
+        "PostgreSQL (Drizzle ORM)",
+        "Better Auth (OAuth)",
         "Bun",
-        "Vitest"
+        "Vitest",
+        "Svelte 5",
+        "PixiJS",
+        "Playwright"
       ]
     },
     {
@@ -73,7 +81,10 @@
       "category": "Hardware",
       "items": [
         "Arduino",
-        "電子工作"
+        "電子工作",
+        "KiCad",
+        "OpenSCAD",
+        "ZMK"
       ]
     },
     {
@@ -81,6 +92,7 @@
       "items": [
         "第二種電気工事士",
         "丙種危険物取扱者",
+        "ガス溶接技能講習 修了",
         "文章能力検定３級",
         "計算技術検定３級"
       ]

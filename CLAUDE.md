@@ -31,7 +31,7 @@ React 19 SPA を、**開発時は `vp dev`、本番時は Bun + Hono (`server.ts
 - **テーマ**: `useTheme` が `<html>` の `data-theme` を切り替え、CSS カスタムプロパティ（`--color-*`）で表現。スタイルは `src/styles/main.css` に集約（CSS-in-JS / フレームワーク無し）。
 
 ### バックエンド（本番配信）
-`server.ts` は Bun ランタイムの Hono サーバー（port 3000）。`dist/` の静的配信と SPA フォールバック（`notFound` → `dist/index.html`）を担当。OG 画像は個別ルートでキャッシュヘッダーを設定している。
+`server.ts` は Bun ランタイムの Hono サーバー（port 3000）。`dist/` の静的配信と SPA フォールバック（`notFound` → `dist/index.html`）を担当。既知のクライアントルート（`CLIENT_ROUTES`）は 200、拡張子のないそれ以外のパスは `dist/index.html` を **404 ステータス**で返し、クライアントの `NotFoundPage`（ターミナル風 404）が表示する。`/assets/`・`/data/`・拡張子付きのパスはプレーンテキストの 404。OG 画像は個別ルートでキャッシュヘッダーを設定している。
 
 ## 規約・注意点
 

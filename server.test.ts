@@ -32,4 +32,25 @@ describe("SPA fallback", () => {
 
     expect(response.status).toBe(404);
   });
+
+  it("serves the SPA shell with a 404 status so the client can show its 404 page", async () => {
+    const response = await app.request("/does-not-exist");
+
+    expect(response.headers.get("content-type")).toContain("text/html");
+  });
+
+  it("keeps a plain-text 404 for missing files and data", async () => {
+    for (const path of ["/missing.js", "/assets/missing", "/data/missing"]) {
+      const response = await app.request(path);
+      expect(response.status, path).toBe(404);
+      expect(response.headers.get("content-type"), path).toContain("text/plain");
+    }
+  });
+
+  it("keeps a plain-text 404 for non-read methods", async () => {
+    const response = await app.request("/does-not-exist", { method: "POST" });
+
+    expect(response.status).toBe(404);
+    expect(response.headers.get("content-type")).toContain("text/plain");
+  });
 });

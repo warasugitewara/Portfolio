@@ -27,6 +27,11 @@
         "items": ["Mint60", "A75", "Ender 3"]
       },
       {
+        "label": "音楽制作",
+        "label_en": "Music production",
+        "items": ["FL Studio 2026", "Synthesizer V Studio 2 Pro", "MCP で作曲支援 (fLMCP など)"]
+      },
+      {
         "label": "音・VR",
         "label_en": "Audio & VR",
         "items": [

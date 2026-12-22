@@ -9,6 +9,8 @@ export interface I18n {
   philosophy: Record<string, string>;
   contact: Record<string, string>;
   footer: Record<string, string>;
+  /** 404 page labels. Optional so an older locale file cannot crash the page. */
+  notFound?: Record<string, string>;
   /** Infrastructure page labels. Optional since keys may be sparse across locales. */
   infrastructure?: I18nInfrastructure;
 }
@@ -95,6 +97,16 @@ export interface GitHubRepo {
   stars: number;
   updated: string;
   pinned: boolean;
+}
+
+/** One footer "fortune": a short, true homelab anecdote. */
+export interface Fortune {
+  ja: string;
+  en: string;
+}
+
+export interface FortuneData {
+  fortunes: Fortune[];
 }
 
 export interface SetupGroup {
@@ -199,6 +211,13 @@ export interface InfraTechnologyStack {
   applications: string[];
 }
 
+export interface InfraOperationalPractice {
+  topic: string;
+  topic_en?: string;
+  text: string;
+  text_en?: string;
+}
+
 export interface InfraOperations {
   monitoring: {
     tool: string;
@@ -284,12 +303,8 @@ export interface InfrastructureData {
     diagram?: { legend: InfraDiagramLegendRow[] };
     learning_outcomes: string[];
     learning_outcomes_en?: string[];
-    operational_practices?: {
-      monitoring: string;
-      backups: string;
-      updates: string;
-      documentation: string;
-    };
+    /** How the lab is run day to day, one topic per entry. */
+    operational_practices?: InfraOperationalPractice[];
     operations: InfraOperations;
     future_roadmap: {
       phase_1_current: InfraRoadmapPhase;
