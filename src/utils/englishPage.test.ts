@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "vite-plus/test";
 import infrastructure from "../../public/data/infrastructure.json";
 
 const JAPANESE = /[\u3040-\u30ff\u4e00-\u9fff]/;
