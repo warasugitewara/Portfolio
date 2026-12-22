@@ -10,5 +10,6 @@ export default [
     index("routes/home.tsx", { id: "home-en" }),
     route("infrastructure", "routes/infrastructure.tsx", { id: "infrastructure-en" }),
   ]),
+  route("llms.txt", "routes/llms-txt.ts"),
   route("*", "routes/not-found.tsx"),
 ] satisfies RouteConfig;

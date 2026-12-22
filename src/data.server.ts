@@ -11,6 +11,7 @@ import type {
   SetupData,
   Skill,
 } from "./types";
+import { buildLlmsTxt } from "./utils/llmsTxt";
 import { localize } from "./utils/localize";
 
 /*
@@ -108,4 +109,23 @@ export const loadInfrastructure = async (lang: Language) => {
     infra: localize(infra, lang),
     servers: room.objects.flatMap(({ node, box }) => (node ? [{ node, box }] : [])),
   };
+};
+
+export const loadLlmsTxt = async (): Promise<string> => {
+  const [ja, en, { name, location, credentials, socials }, { featured }, { skills }, infra] =
+    await Promise.all([
+      readI18n("ja"),
+      readI18n("en"),
+      readData<Profile>("profile.json"),
+      readData<{ featured: FeaturedProject[] }>("featured.json"),
+      readData<{ skills: Skill[] }>("skills.json"),
+      readData<InfrastructureData>("infrastructure.json"),
+    ]);
+  return buildLlmsTxt({
+    profile: { name, location, credentials, socials },
+    about: { ja: ja.about, en: en.about },
+    featured,
+    skills,
+    infra,
+  });
 };
