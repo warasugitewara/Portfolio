@@ -27,8 +27,9 @@ React 19 + React Router v8（フレームワークモード、`ssr: false` + `pr
 - **ルーティング** (`src/routes.ts`, `src/routes/*`): `/`・`/infrastructure` と英語版 `/en`・`/en/infrastructure`。日英で同じモジュールを使う。**ページを増やすときは `src/routes.ts`・`react-router.config.ts` の `prerender`・`server.ts` の `PAGES`・`public/sitemap.xml` の 4 か所を揃える。**
 - **状態の持ち方**: 言語は URL から決める（`src/utils/langPath.ts`、内部リンクは `localizePath()` を通す）。テーマは `<html data-theme>` が正で `useTheme` が購読する。グローバルストア無し。
 - **データ駆動**: 静的コンテンツは全て `public/data/*.json`。`src/data.server.ts` がビルド時に読み、各ルートの `loader` 経由で props として渡す。**loader の戻り値は HTML にそのまま埋め込まれる**ので、そのページで表示する項目だけを返す（メールアドレス等を混ぜない）。例外は、実行時に `/api/github/repos` を取る `Projects.tsx` と、URL が事前に決まらず `clientLoader` で fetch する 404 ページ。共有型は `src/types/index.ts` に集約。
-- **トップの部屋** (`src/components/Room.tsx`): 物の位置・説明は `public/data/room.json`（座標は 480×256 の絵の画素）、絵は `scripts/draw-room.py` が生成する。サーバー3台の中身は `infrastructure.json` から導出。同じ絵とランプは `RoomScene.tsx` を通して構成ページの帯と 404 の猫にも使う（切り抜き位置は `room.css`）。新しい漢字を足したら `scripts/subset-dotgothic.py` を実行する（忘れるとテストが落ちる）。
+- **トップの部屋** (`src/components/Room.tsx`): 物の位置・説明は `public/data/room.json`（座標は 480×256 の絵の画素）、絵は `scripts/draw-room.py` が生成する。サーバー3台の中身は `infrastructure.json` から導出。同じ絵とランプは `RoomScene.tsx` を通して構成ページの帯にも使う（切り抜き位置は `room.css`）。新しい漢字を足したら `scripts/subset-dotgothic.py` を実行する（忘れるとテストが落ちる）。
 - **i18n**: `public/data/i18n-{ja,en}.json`。**UI 文言はハードコードせず、必ず両言語の JSON に追加する。**
+- **404 とエラー画面**: 404 は `NotFoundPage.tsx`（猫は `SleepyCat.tsx`）、読み込み失敗は `ErrorPage.tsx`。エラー画面の文言だけは `public/data` ではなく `src/error-text.json`（fetch に失敗しても出せるように）。猫のコマの順番は `scripts/draw-room.py` の `CAT` と `room.css` のキーフレームで揃える。
 - **AI 向けページ**: `/llms.txt` は画面を持たないルート（`src/routes/llms-txt.ts`）で、ビルド時に静的ファイルになる。本文は `src/utils/llmsTxt.ts`。ページに出していない情報（メールアドレスなど）は入れない。
 - **テーマ**: `<html>` の `data-theme` を切り替え、CSS カスタムプロパティ（`--color-*`）で表現。初回描画前の適用は `src/root.tsx` のインラインスクリプト。プリレンダーされる JSX に `window` / `localStorage` / 乱数 / 現在時刻を直接使うと hydration がずれる。スタイルは `src/styles/main.css` に集約し、トップの部屋だけ `room.css`（CSS-in-JS / フレームワーク無し）。
 

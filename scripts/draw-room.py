@@ -1,4 +1,5 @@
-"""Draws the home page room (480x256 pixel art, night and day).
+"""Draws the home page room (480x256 pixel art, night and day) and the cat's
+frames for the 404 and error pages.
 
     python scripts/draw-room.py        # needs Pillow
 
@@ -13,7 +14,9 @@ from PIL import Image, ImageDraw
 
 OUT = Path(__file__).resolve().parent.parent / "src/assets/room"
 W,H=480,256
-def draw(day):
+ASLEEP={'tail':200,'eyes':0,'ear':0,'mouth':0}
+def draw(day,pose=ASLEEP,unplugged=None):
+    # unplugged: None for the normal room, else frame 0 or 1 of the error page
     random.seed(7); c=lambda n,d:d if day else n
     im=Image.new('RGB',(W,H),'#000'); d=ImageDraw.Draw(im); R=lambda x,y,x2,y2,f:d.rectangle((x,y,x2,y2),fill=f)
     rgb=lambda h:tuple(int(h[i:i+2],16) for i in(1,3,5)); px=im.load()
@@ -107,12 +110,50 @@ def draw(day):
     R(392,196,424,211,'#e9e4f2'); R(395,199,421,207,'#23213a'); R(424,200,430,203,'#8d8bb0'); R(386,200,392,203,'#8d8bb0')
     # rug
     d.ellipse((206,224,362,252),fill=c('#74324f','#c05a50')); d.ellipse((216,227,352,249),fill=c('#8a3f5e','#d9705f')); d.ellipse((232,230,336,246),outline=c('#a85678','#eb9382'))
+    if unplugged is not None:
+        # HP-2's cable is gone from the shelf, the lights are red, the cable end is on the rug
+        for y in range(52,67): R(255,y,255,y,px[253,y])
+        for x,y,n in((190,67,8),(236,67,8),(282,79,5)):
+            for k in range(n): R(x+6+k%5*5,y+22+k//5*6,x+8+k%5*5,y+24+k//5*6,'#ff5a4d' if (k+unplugged)%2 else '#6b2a3c')
+        e=318+unplugged*8
+        d.line([(334,164),(336,190),(330,212),(e+4,222),(e,232)],fill='#ff6f91',width=2); R(e-2,231,e+2,236,'#e9e4f2'); R(e-1,237,e+1,238,'#ffd86b')
     # cat (loaf) on the rug
-    f,sh,ln='#efe9f1','#cbc1d6','#4a3148'
-    d.ellipse((258,216,306,241),fill=f); R(262,232,302,240,f); d.arc((246,222,276,242),70,200,fill=sh,width=4); R(268,238,300,240,sh)
-    d.ellipse((288,207,311,228),fill=f); d.polygon([(289,212),(291,201),(299,208)],fill=f); d.polygon([(301,208),(308,201),(310,212)],fill=f); R(292,205,293,208,'#f2a7b8'); R(306,205,307,208,'#f2a7b8')
-    for x in(294,303): R(x,217,x+3,217,ln); R(x-1,216,x-1,216,ln); R(x+4,216,x+4,216,ln)
-    R(299,220,300,220,'#e58a9c'); R(262,218,270,221,'#b9a9c8'); R(276,216,283,219,'#b9a9c8'); R(296,208,303,209,'#b9a9c8')
+    f,sh,ln='#efe9f1','#cbc1d6','#4a3148'; ear=pose['ear']
+    d.ellipse((258,216,306,241),fill=f); R(262,232,302,240,f); d.arc((246,222,276,242),70,pose['tail'],fill=sh,width=4); R(268,238,300,240,sh)
+    d.ellipse((288,207,311,228),fill=f); d.polygon([(289,212),(291,201),(299,208)],fill=f); d.polygon([(301,208),(308+ear*3,201+ear*2),(310,212)],fill=f); R(292,205,293,208,'#f2a7b8'); R(306+ear,205+ear,307+ear,208,'#f2a7b8')
+    for x in(294,303):
+        if pose['eyes']: R(x+1,215,x+2,218,ln)
+        else: R(x,217,x+3,217,ln); R(x-1,216,x-1,216,ln); R(x+4,216,x+4,216,ln)
+    R(299,220,300,220+pose['mouth']*2,'#e58a9c'); R(262,218,270,221,'#b9a9c8'); R(276,216,283,219,'#b9a9c8'); R(296,208,303,209,'#b9a9c8')
+    if unplugged is not None: y=227+unplugged*5; R(302,y,315+unplugged*4,y+4,f); R(313+unplugged*4,y,315+unplugged*4,y+4,sh)
     return im
+# Frames of the 404 cat, top to bottom. The order is used by the keyframes in room.css.
+CAT = [
+    ASLEEP,
+    {**ASLEEP, "tail": 222},
+    {**ASLEEP, "tail": 180},
+    {**ASLEEP, "eyes": 1},
+    {**ASLEEP, "eyes": 1, "ear": 1},
+    {**ASLEEP, "eyes": 1, "mouth": 1},
+]
+CAT_BOX = (172, 192, 362, 256)
+UNPLUGGED_BOX = (172, 60, 432, 256)
+
+
+def save(im, name):
+    im.resize((im.width * 4, im.height * 4), Image.Resampling.NEAREST).save(OUT / name, optimize=True)
+
+
+def sheet(frames, box):
+    w, h = box[2] - box[0], box[3] - box[1]
+    out = Image.new("RGB", (w, h * len(frames)))
+    for i, frame in enumerate(frames):
+        out.paste(frame.crop(box), (0, i * h))
+    return out
+
+
 for name, day in (("night", False), ("day", True)):
-    draw(day).resize((1920, 1024), Image.Resampling.NEAREST).save(OUT / f"room-{name}.png", optimize=True)
+    save(draw(day), f"room-{name}.png")
+    save(sheet([draw(day, pose) for pose in CAT], CAT_BOX), f"cat-{name}.png")
+    awake = {**ASLEEP, "eyes": 1}
+    save(sheet([draw(day, awake, i) for i in (0, 1)], UNPLUGGED_BOX), f"unplugged-{name}.png")

@@ -281,7 +281,9 @@ a:hover {
 .header-title {
   flex-shrink: 0;
   color: var(--color-text);
+  font-family: var(--font-pixel);
   font-size: 1.4rem;
+  text-decoration: none;
 }
 
 .header-nav {
@@ -944,6 +946,7 @@ a:hover {
 
 .not-found__title {
   margin-bottom: var(--space-4);
+  font-size: 1.75rem;
 }
 
 .not-found__terminal {
@@ -988,25 +991,49 @@ a:hover {
   color: var(--color-text-secondary);
 }
 
-.not-found__links {
-  display: grid;
-  gap: var(--space-2);
-  font-family: var(--font-mono);
-  font-size: var(--fs-meta);
+/* Typed text: visible by default, hidden only until its turn comes. */
+.appear {
+  animation: appear 1ms backwards;
 }
 
-.not-found__link {
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+.recovery-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+}
+
+.recovery-button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 0;
+  background: var(--color-header-bg);
   color: var(--color-text);
+  cursor: pointer;
+  font-family: var(--font-pixel);
+  font-size: 1rem;
   text-decoration: none;
 }
 
-.not-found__link:hover,
-.not-found__link:focus-visible {
-  color: var(--color-accent);
+.recovery-button--main,
+.recovery-button--retry,
+.recovery-button:hover {
+  background: var(--color-accent);
+  color: var(--color-on-accent);
 }
 
-.not-found__link-note {
-  color: var(--color-text-secondary);
+/* Next to "try again", going home is the second choice. */
+.recovery-button--retry + .recovery-links .recovery-button--main:not(:hover) {
+  background: var(--color-header-bg);
+  color: var(--color-text);
 }
 
 /* =========================================================================
@@ -1025,4 +1052,8 @@ a:hover {
     transition-duration: 0.001ms !important;
   }
 
+  /* Its delay would still hide the text for a while. */
+  .appear {
+    animation: none;
+  }
 }

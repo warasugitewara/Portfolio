@@ -2,7 +2,7 @@
 
     uv run --with fonttools --with brotli python scripts/subset-dotgothic.py DotGothic16-Regular.ttf
 
-Run it again after new Japanese text goes into public/data: a character that is
+Run it again after new Japanese text goes into public/data or src/error-text.json: a character that is
 missing from the subset is drawn in the body font instead of the pixel font.
 src/utils/room.test.ts fails when that happens.
 Source: https://github.com/fontworks-fonts/DotGothic16 (SIL OFL 1.1, no Reserved Font Name)
@@ -19,7 +19,7 @@ FONTS = ROOT / "src/assets/fonts"
 
 source = sys.argv[1]
 wanted = {chr(c) for c in range(0x20, 0x7F)}
-for path in sorted((ROOT / "public/data").glob("*.json")):
+for path in [*sorted((ROOT / "public/data").glob("*.json")), ROOT / "src/error-text.json"]:
     # Parsed first, so that \uXXXX escapes count as the character they stand for.
     wanted |= set(json.dumps(json.loads(path.read_text(encoding="utf-8")), ensure_ascii=False))
 available = set(map(chr, TTFont(source).getBestCmap()))

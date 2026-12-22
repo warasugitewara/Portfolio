@@ -350,30 +350,156 @@
   margin-top: calc(-47 / 480 * 100%);
 }
 
-/* 404 page: just the cat on its rug, 190 pixels wide from (172, 192). */
-.room-cat {
+/* 404 page: the cat on its rug. Six frames on top of each other, in the order of
+   CAT in scripts/draw-room.py: frame n sits at n * 20%. */
+.cat-scene {
   position: relative;
-  aspect-ratio: 190 / 64;
   margin-bottom: var(--space-6);
-  overflow: hidden;
 }
 
-.room-cat .room-scene {
-  width: calc(480 / 190 * 100%);
-  margin: calc(-192 / 190 * 100%) 0 0 calc(-172 / 190 * 100%);
+.cat-scene__picture {
+  aspect-ratio: 190 / 64;
+  background: url("../assets/room/cat-night.png") 0 0 / 100% 600%;
+  image-rendering: pixelated;
+  animation: cat-asleep 9s steps(1) infinite;
 }
 
-.room-cat__speech {
+[data-theme="light"] .cat-scene__picture {
+  background-image: url("../assets/room/cat-day.png");
+}
+
+.cat-scene__picture--awake {
+  background-position-y: 60%;
+  animation:
+    cat-poked 0.9s steps(1),
+    cat-awake 5s steps(1) 0.9s infinite;
+}
+
+@keyframes cat-asleep {
+  0%,
+  16%,
+  48%,
+  80% {
+    background-position-y: 0%;
+  }
+  8%,
+  24%,
+  56% {
+    background-position-y: 20%;
+  }
+  12%,
+  52% {
+    background-position-y: 40%;
+  }
+  72% {
+    background-position-y: 60%;
+  }
+}
+
+@keyframes cat-poked {
+  0%,
+  40% {
+    background-position-y: 80%;
+  }
+  20%,
+  60%,
+  90% {
+    background-position-y: 60%;
+  }
+  75% {
+    background-position-y: 100%;
+  }
+}
+
+@keyframes cat-awake {
+  0%,
+  44%,
+  74% {
+    background-position-y: 60%;
+  }
+  40% {
+    background-position-y: 0%;
+  }
+  70% {
+    background-position-y: 80%;
+  }
+}
+
+/* The cat within the picture: x 244-314, y 200-242 of the room. */
+.cat-scene__cat {
+  position: absolute;
+  top: 12%;
+  left: 38%;
+  width: 37%;
+  height: 67%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.cat-scene__speech {
   position: absolute;
   top: 12px;
   left: 12px;
-  max-width: 42%;
+  max-width: 40%;
+  margin: 0;
   padding: 8px 12px;
   background: #fff;
   color: #2a2350;
   font-family: var(--font-pixel);
-  font-size: clamp(0.8125rem, 2.4vw, 1.0625rem);
+  font-size: 1.0625rem;
   line-height: 1.5;
+}
+
+/* Error page: the cat has pulled out HP-2's cable. Two frames. */
+.cat-scene--unplugged {
+  max-width: 560px;
+}
+
+.cat-scene--unplugged .cat-scene__picture {
+  aspect-ratio: 260 / 196;
+  background-image: url("../assets/room/unplugged-night.png");
+  background-size: 100% 200%;
+  animation: cat-unplugged 1.1s steps(1) infinite;
+}
+
+[data-theme="light"] .cat-scene--unplugged .cat-scene__picture {
+  background-image: url("../assets/room/unplugged-day.png");
+}
+
+.cat-scene--unplugged .cat-scene__speech {
+  top: auto;
+  right: 12px;
+  bottom: 12px;
+  left: auto;
+  max-width: 36%;
+}
+
+@keyframes cat-unplugged {
+  50% {
+    background-position-y: 100%;
+  }
+}
+
+/* No room next to the cat: the speech goes above the picture. */
+@media (max-width: 600px) {
+  .cat-scene {
+    display: flex;
+    flex-direction: column-reverse;
+  }
+
+  .cat-scene__cat {
+    top: auto;
+    bottom: 0;
+    height: 25vw;
+  }
+
+  .cat-scene__speech,
+  .cat-scene--unplugged .cat-scene__speech {
+    position: static;
+    max-width: none;
+  }
 }
 
 @media (max-width: 760px) {
@@ -415,7 +541,8 @@
 @media (prefers-reduced-motion: reduce) {
   .room-led,
   .room-snow i,
-  .room-cable::after {
+  .room-cable::after,
+  .cat-scene__picture {
     animation: none !important;
   }
 }

@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { Links, Outlet, Scripts, ScrollRestoration, useLocation } from "react-router";
+import { ErrorPage } from "./components/ErrorPage";
 import { langFromPath } from "./utils/langPath";
 import "./styles/main.css";
 
@@ -51,14 +52,7 @@ export const Layout = ({ children }: { children: ReactNode }) => {
 /** Shown by the SPA fallback (unknown URLs) until the 404 page has loaded. */
 export const HydrateFallback = () => <div className="loading">Loading...</div>;
 
-export const ErrorBoundary = () => (
-  <div className="loading" role="alert">
-    <p>表示データを読み込めませんでした / Failed to load this page.</p>
-    <button type="button" onClick={() => window.location.reload()}>
-      再試行 / Retry
-    </button>
-  </div>
-);
+export const ErrorBoundary = () => <ErrorPage />;
 
 const Root = () => <Outlet />;
 
