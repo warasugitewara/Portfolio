@@ -23,7 +23,7 @@ export const SleepyCat = ({ label, lines }: SleepyCatProps) => {
       <button
         type="button"
         className="cat-scene__cat"
-        aria-label={label}
+        aria-label={label ?? "cat"}
         onClick={() => setPokes((count) => count + 1)}
       />
       <p className="cat-scene__speech" aria-live="polite">
