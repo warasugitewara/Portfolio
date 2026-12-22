@@ -1,5 +1,4 @@
 import { describe, expect, it } from "vite-plus/test";
-import profile from "../../public/data/profile.json";
 import { loadLlmsTxt } from "../data.server";
 
 describe("llms.txt", () => {
@@ -12,7 +11,7 @@ describe("llms.txt", () => {
     expect(text).not.toMatch(/\]\(\/|: \/|undefined/);
   });
 
-  it("leaves out the e-mail address, which no page shows", async () => {
-    expect(await loadLlmsTxt()).not.toContain(profile.email);
+  it("has no e-mail address", async () => {
+    expect(await loadLlmsTxt()).not.toMatch(/[\w.+-]+@[\w-]+\.\w/);
   });
 });

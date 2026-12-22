@@ -11,6 +11,7 @@ const PRIVATE_DETAILS: [string, RegExp][] = [
   ["private IPv4 range", /\b192\.168\./],
   ["network a machine belongs to", /(?<![\d.])[01]\.x/],
   ["SSH key type", /ed25519/i],
+  ["e-mail address", /[\w.+-]+@[\w-]+\.[a-z]{2,}/i],
 ];
 
 describe("published text", () => {
