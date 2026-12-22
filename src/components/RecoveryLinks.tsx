@@ -28,7 +28,7 @@ export const RecoveryLinks = ({ lang, text, reloadDocument }: RecoveryLinksProps
     </Link>
     {/* A plain file, not a page of the app. */}
     <a href="/llms.txt" className="recovery-button">
-      {text.llms}
+      {text.llms ?? "llms.txt"}
     </a>
   </nav>
 );

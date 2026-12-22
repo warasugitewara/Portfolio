@@ -25,7 +25,7 @@ export const Header = ({ lang, i18n, socials }: HeaderProps) => {
     <header className="header">
       <div className="header-wrapper">
         <Link to={to("/")} style={{ textDecoration: "none", color: "inherit" }}>
-          <h1 className="header-title">{i18n.nav.siteName}</h1>
+          <h1 className="header-title">{i18n.nav.siteName ?? "warasugi"}</h1>
         </Link>
         <nav className="header-nav">
           <Link to={to("/#about")} className="nav-link">

@@ -9,7 +9,8 @@ interface SleepyCatProps {
 
 export const SleepyCat = ({ label, lines }: SleepyCatProps) => {
   const [pokes, setPokes] = useState(0);
-  const line = pokes === 0 ? 0 : ((pokes - 1) % (lines.length - 1)) + 1;
+  // Locale data cached from before a deploy may lack the lines for poking.
+  const line = pokes === 0 || lines.length < 2 ? 0 : ((pokes - 1) % (lines.length - 1)) + 1;
   const awake = line > 0 && line < lines.length - 1;
 
   return (
