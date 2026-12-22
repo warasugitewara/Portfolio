@@ -217,8 +217,8 @@
       "id": "portfolio",
       "title": "Portfolio (this site)",
       "title_ja": "ポートフォリオ（本サイト）",
-      "tagline": "A CLI-styled SPA, self-hosted from my homelab",
-      "tagline_ja": "CLI 風デザインの SPA を自宅鯖からセルフホスト",
+      "tagline": "A portfolio you explore as a room, served from my homelab",
+      "tagline_ja": "自宅の部屋をのぞく形のポートフォリオ。配信も自宅鯖から",
       "background": "Migrated from GitHub Pages to my own server, choosing the entire stack myself — from build tooling to the serving layer. Lightweight and fast first; content is JSON-driven with ja/en i18n.",
       "background_ja": "GitHub Pages から自宅サーバーへ移行し、ビルドツールから配信基盤まで自分で選定。軽量・高速を最優先にした構成で、コンテンツは JSON データ駆動・日英 i18n 対応。",
       "points": [

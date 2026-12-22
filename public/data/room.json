@@ -1,0 +1,236 @@
+{
+  "room": {
+    "lamp": [431, 84, 36, 72],
+    "cat": [244, 199, 69, 45],
+    "objects": [
+      {
+        "id": "hp1",
+        "box": [190, 67, 38, 88],
+        "label": "HP-1",
+        "node": "hp1"
+      },
+      {
+        "id": "hp2",
+        "box": [236, 67, 38, 88],
+        "label": "HP-2",
+        "node": "hp2"
+      },
+      {
+        "id": "dell",
+        "box": [282, 79, 36, 76],
+        "label": "Dell",
+        "node": "dell"
+      },
+      {
+        "id": "switch",
+        "box": [196, 33, 78, 14],
+        "label": "スイッチ",
+        "label_en": "Network switch",
+        "lead": "3台と外の世界をつなぐ場所。",
+        "lead_en": "Where the three machines meet the outside world.",
+        "items": [
+          {
+            "name": "このページが届く道",
+            "name_en": "How this page reaches you",
+            "text": "あなた → Cloudflare → ボット確認（Anubis）→ Dell の中のこのサイト。自宅側に Web 用の入口は開けていない",
+            "text_en": "You → Cloudflare → a bot check (Anubis) → this site, on the Dell. No web port is opened at home"
+          },
+          {
+            "name": "家の中の区切り",
+            "name_en": "Two sides at home",
+            "text": "ふだん使う側と、分けておきたいものを置く側。間には OPNsense が立っている",
+            "text_en": "One side for everyday use, one for things kept apart, with OPNsense standing between them"
+          },
+          {
+            "name": "通す前に確かめる",
+            "name_en": "Checked at the door",
+            "text": "広告や危険なドメインは DNS で止める。外からの管理は許可した端末だけ。別拠点とは VPN でつなぐ",
+            "text_en": "DNS blocks ads and unsafe domains. Remote management is for approved devices only. A VPN links the off-site location"
+          }
+        ]
+      },
+      {
+        "id": "monitor",
+        "box": [337, 85, 88, 56],
+        "label": "モニター",
+        "label_en": "Monitor",
+        "lead": "画面の中で作ったもの。ブラウザですぐ触れます。",
+        "lead_en": "Things I made for the screen. They open right in your browser.",
+        "items": [
+          {
+            "name": "Tango",
+            "text": "忘れるころに出題する単語暗記アプリ。隣の HP-1 で動いている",
+            "text_en": "A flashcard app that asks again just as you start to forget. It runs next door on HP-1",
+            "link": "https://tango.warasugi.com"
+          },
+          {
+            "name": "地下工場クリッカー",
+            "name_en": "Underground Factory",
+            "text": "掘り進めて工場を広げる放置ゲーム",
+            "text_en": "An idle game: dig down, grow a factory",
+            "link": "https://warasugitewara.github.io/Underground-factory/"
+          },
+          {
+            "name": "Easy Cities 2D",
+            "text": "道とゾーンを敷くと街が育つ都市建設シム",
+            "text_en": "Lay roads and zones and watch a city grow",
+            "link": "https://ec2.warasugi.com"
+          },
+          {
+            "name": "このサイト",
+            "name_en": "This site",
+            "text": "配信基盤まで自分で選んで、Dell から届けている",
+            "text_en": "Served from the Dell, on a stack I picked myself",
+            "link": "https://github.com/warasugitewara/Portfolio"
+          }
+        ]
+      },
+      {
+        "id": "keyboard",
+        "box": [340, 152, 68, 14],
+        "label": "キーボード",
+        "label_en": "Keyboard",
+        "lead": "打つものも自分で作りたくなった結果。",
+        "lead_en": "I ended up wanting to build the thing I type on, too.",
+        "items": [
+          {
+            "name": "Phantom60+",
+            "text": "左右に分かれる無線キーボード。基板もケースもまだ設計の段階",
+            "text_en": "A wireless split keyboard. The board and the case are still being designed",
+            "link": "https://github.com/warasugitewara/Phantom60-plus"
+          },
+          {
+            "name": "Mint60 と A75",
+            "name_en": "Mint60 and A75",
+            "text": "ふだん使っているキーボード",
+            "text_en": "The keyboards I use"
+          }
+        ]
+      },
+      {
+        "id": "robot",
+        "box": [287, 20, 30, 27],
+        "label": "丁稚のロボット",
+        "label_en": "Apprentice robot",
+        "lead": "雑用を引き受ける係。",
+        "lead_en": "In charge of chores.",
+        "items": [
+          {
+            "name": "DETCHI",
+            "text": "コミット文や要約などの定型作業を、手元の LLM に任せる MCP サーバー",
+            "text_en": "An MCP server that hands routine work, like commit messages and summaries, to a local LLM",
+            "link": "https://github.com/warasugitewara/DETCHI"
+          }
+        ]
+      },
+      {
+        "id": "block",
+        "box": [112, 82, 23, 22],
+        "label": "草のブロック",
+        "label_en": "Grass block",
+        "lead": "Minecraft まわりで作ったもの。",
+        "lead_en": "Things made around Minecraft.",
+        "items": [
+          {
+            "name": "Paper プラグイン",
+            "name_en": "Paper plugins",
+            "text": "ブラウザの管理画面が付いたサーバー向け拡張",
+            "text_en": "Server plugins with an admin panel in the browser",
+            "link": "https://github.com/warasugitewara/Waras-Admin-Runtime-Panel-plugin"
+          },
+          {
+            "name": "Quartz",
+            "text": "友人のサーバー実装のメモリ保持を修正。PR がマージされた",
+            "text_en": "Fixed memory retention in a friend's server software. The PR was merged",
+            "link": "https://github.com/KAISUTA/quartz/pull/1"
+          },
+          {
+            "name": "マイクラ鯖",
+            "name_en": "Minecraft server",
+            "text": "身内で遊ぶ MOD 入りの鯖。HP-2 で動いている",
+            "text_en": "A modded server for friends, running on HP-2"
+          }
+        ]
+      },
+      {
+        "id": "headphones",
+        "box": [343, 47, 34, 32],
+        "label": "ヘッドホン",
+        "label_en": "Headphones",
+        "lead": "聴くのも、作るのも。",
+        "lead_en": "For listening, and for making.",
+        "items": [
+          {
+            "name": "JP-MuseHeart",
+            "text": "Discord の通話で音楽を流すボットの日本語版",
+            "text_en": "A Japanese edition of a bot that plays music in Discord calls",
+            "link": "https://github.com/warasugitewara/JP-MuseHeart-MusicBot"
+          },
+          {
+            "name": "音楽制作",
+            "name_en": "Making music",
+            "text": "FL Studio と Synthesizer V",
+            "text_en": "FL Studio and Synthesizer V"
+          },
+          {
+            "name": "聴く道具",
+            "name_en": "Listening gear",
+            "text": "qdc SUPERIOR、ACTIVO SCOOP、Moondrop Golden Ages 2",
+            "text_en": "qdc SUPERIOR, ACTIVO SCOOP, Moondrop Golden Ages 2"
+          }
+        ]
+      },
+      {
+        "id": "printer",
+        "box": [33, 103, 65, 59],
+        "label": "3D プリンター",
+        "label_en": "3D printer",
+        "lead": "画面の外に出てくるものを作る場所。",
+        "lead_en": "Where things leave the screen.",
+        "items": [
+          {
+            "name": "Ender 3",
+            "text": "使っている 3D プリンター",
+            "text_en": "The 3D printer I use"
+          },
+          {
+            "name": "設計の道具",
+            "name_en": "Design tools",
+            "text": "KiCad、OpenSCAD、Arduino、ZMK",
+            "text_en": "KiCad, OpenSCAD, Arduino, ZMK"
+          }
+        ]
+      },
+      {
+        "id": "toolbox",
+        "box": [106, 134, 42, 28],
+        "label": "工具箱",
+        "label_en": "Toolbox",
+        "lead": "配線も溶接も、免許や修了証のある範囲で。",
+        "lead_en": "Wiring and welding, within what I am certified for.",
+        "items": [
+          {
+            "name": "第二種電気工事士",
+            "name_en": "Class 2 Electrician"
+          },
+          {
+            "name": "ガス溶接技能講習 修了",
+            "name_en": "Gas welding skills course"
+          },
+          {
+            "name": "丙種危険物取扱者",
+            "name_en": "Hazardous materials handler, Class C"
+          },
+          {
+            "name": "文章能力検定 3級",
+            "name_en": "Writing proficiency test, Grade 3"
+          },
+          {
+            "name": "計算技術検定 3級",
+            "name_en": "Calculation skills test, Grade 3"
+          }
+        ]
+      }
+    ]
+  }
+}

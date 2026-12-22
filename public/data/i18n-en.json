@@ -9,15 +9,28 @@
   },
   "hero": {
     "title": "warasugi",
-    "subtitle": "CLI-focused engineer | Paper plugins · Discord bots · Android | Homelab",
-    "boardTitle": "Cluster at a glance",
-    "boardRunning": "running",
-    "boardStopped": "stopped"
+    "subtitle": "CLI-focused engineer | Paper plugins · Discord bots · Android | Homelab"
+  },
+  "room": {
+    "title": "In a room in Hokkaido,\n{nodes} machines never sleep.",
+    "intro": "This is warasugi's room. Each green light is one running service. Press anything that catches your eye to see what it does, or what I made with it.",
+    "serverLead": "{role}. Services running: {running}. Resting: {stopped}.",
+    "more": "See the full setup",
+    "inspect": "Look at: {name}",
+    "pick": "Things in the room",
+    "cat": "Cat",
+    "toDay": "Make it day",
+    "toNight": "Make it night",
+    "running": "running",
+    "stopped": "resting",
+    "altNight": "A room on a snowy night. Three computers run on a long desk and a cat sleeps on the rug",
+    "altDay": "A room on a snowy day. Three computers run on a long desk and a cat sleeps on the rug"
   },
   "about": {
     "title": "About",
     "description": "Information systems student based in Hokkaido. Focused on lightweight, high-performance systems and CLI tools.",
     "hobby": "Lately I've been learning by playing with my self-hosted server.",
+    "location": "Based in",
     "school": "Education",
     "credentials": "Certifications"
   },

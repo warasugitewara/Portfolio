@@ -32,7 +32,7 @@ export const Layout = ({ children }: { children: ReactNode }) => {
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:creator" content="@WARASUGI7" />
         <meta name="twitter:image" content="https://portfolio.warasugi.com/og-image.png" />
-        <meta name="theme-color" content="#00ff88" />
+        <meta name="theme-color" content="#17143a" />
         <link rel="preconnect" href="https://api.github.com" />
         <link rel="dns-prefetch" href="https://avatars.githubusercontent.com" />
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />

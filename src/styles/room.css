@@ -1,0 +1,373 @@
+/* The home page room. The scene is a 480x256 drawing scaled up, so lengths
+   inside it are percentages of the picture (see Room.tsx). */
+.room {
+  margin-inline: calc(50% - 50vw);
+}
+
+.room-view {
+  overflow: hidden;
+  background: var(--room-wall);
+}
+
+.room-scene {
+  position: relative;
+  width: 100%;
+  max-width: 1920px;
+  margin: 0 auto;
+  aspect-ratio: 480 / 256;
+}
+
+.room-scene > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+}
+
+.room-scene__day,
+[data-theme="light"] .room-scene__night {
+  display: none;
+}
+
+[data-theme="light"] .room-scene__day {
+  display: block;
+}
+
+/* Clickable objects. Servers always show their name; the rest on hover. */
+.room-object {
+  position: absolute;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.room-object > span {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  z-index: 2;
+  padding: 3px 9px;
+  transform: translateX(-50%);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  font-family: var(--font-pixel);
+  font-size: clamp(0.875rem, 1.4vw, 1.25rem);
+  line-height: 1.2;
+  white-space: nowrap;
+  visibility: hidden;
+}
+
+.room-object--server > span {
+  top: calc(100% + 0.9vw);
+  bottom: auto;
+  background: #7c4a37;
+  color: #fff;
+  visibility: visible;
+}
+
+.room-object:hover > span,
+.room-object:focus-visible > span,
+.room-object--open > span {
+  visibility: visible;
+}
+
+.room-object--server.room-object--open > span {
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+.room-object:hover,
+.room-object--open {
+  box-shadow: 0 0 0 max(2px, 0.3vw) var(--color-accent);
+}
+
+/* One light per guest */
+.room-led {
+  position: absolute;
+  background: #7dffb0;
+}
+
+.room-led--stopped {
+  background: #5a5872;
+}
+
+.room-led--running.room-led--beat0 {
+  animation: room-blink 2.1s steps(1) infinite;
+}
+
+.room-led--running.room-led--beat1 {
+  animation: room-blink 3.7s steps(1) -1s infinite;
+}
+
+.room-led--running.room-led--beat2 {
+  animation: room-blink 5.3s steps(1) -2s infinite;
+}
+
+@keyframes room-blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  46% {
+    opacity: 0.35;
+  }
+  54% {
+    opacity: 1;
+  }
+}
+
+/* Traffic on the cables, shown while the switch is open */
+.room-cable {
+  position: absolute;
+  overflow: hidden;
+  visibility: hidden;
+}
+
+.room-cable--live {
+  visibility: visible;
+}
+
+.room-cable::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(#fff 0 25%, transparent 25% 50%);
+  background-size: 100% 200%;
+  animation: room-flow 1s steps(8) infinite;
+}
+
+@keyframes room-flow {
+  to {
+    background-position: 0 -200%;
+  }
+}
+
+/* Snow outside the window */
+.room-snow {
+  position: absolute;
+  top: 7.03%;
+  left: 5%;
+  width: 22.7%;
+  height: 32.4%;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.room-snow i {
+  position: absolute;
+  width: 1.7%;
+  aspect-ratio: 1;
+  background: #fff;
+  animation: room-snow linear infinite;
+}
+
+.room-snow__mullion,
+.room-snow__rail {
+  position: absolute;
+  background: #17143a;
+}
+
+.room-snow__mullion {
+  top: 0;
+  left: 48.6%;
+  width: 2.8%;
+  height: 100%;
+}
+
+.room-snow__rail {
+  top: 48.2%;
+  left: 0;
+  width: 100%;
+  height: 2.4%;
+}
+
+[data-theme="light"] :is(.room-snow__mullion, .room-snow__rail) {
+  background: #8a5a48;
+}
+
+@keyframes room-snow {
+  to {
+    transform: translateY(17vw);
+  }
+}
+
+/* What the cat says */
+.room-speech {
+  position: absolute;
+  bottom: 5%;
+  left: 67%;
+  z-index: 3;
+  width: 28%;
+  padding: 12px 16px;
+  background: #fff;
+  box-shadow:
+    0 -4px 0 #2a2350,
+    0 4px 0 #2a2350,
+    -4px 0 0 #2a2350,
+    4px 0 0 #2a2350;
+  color: #2a2350;
+  font-family: var(--font-pixel);
+  font-size: clamp(0.875rem, 1.25vw, 1.0625rem);
+  line-height: 1.6;
+}
+
+/* The window under the picture */
+.room-below {
+  max-width: calc(var(--content-max) + 2 * var(--space-5));
+  margin: 0 auto;
+  padding: 0 var(--space-5) var(--space-7);
+}
+
+.room-window {
+  position: relative;
+  min-height: 250px;
+  margin: 4px 12px 0;
+  padding: 32px 36px 36px;
+  background: var(--color-surface);
+  box-shadow:
+    0 0 0 4px var(--color-surface),
+    0 0 0 8px var(--color-text),
+    0 0 0 12px var(--color-surface);
+}
+
+.room-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr);
+  gap: 20px 48px;
+}
+
+.room-panel--intro {
+  display: block;
+}
+
+.room-panel[hidden],
+.room-speech[hidden] {
+  display: none;
+}
+
+.room-panel h1 {
+  font-size: clamp(1.4rem, 3.7vw, 3rem);
+  white-space: pre-line;
+}
+
+.room-panel h2 {
+  font-size: clamp(1.6rem, 2.8vw, 2.3rem);
+}
+
+.room-panel p {
+  margin-top: 8px;
+  font-size: 1.0625rem;
+  line-height: 1.8;
+}
+
+.room-panel > div > a {
+  display: inline-block;
+  margin-top: 12px;
+}
+
+.room-items {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr));
+  gap: 18px 36px;
+  align-content: start;
+  list-style: none;
+}
+
+.room-items strong {
+  display: block;
+  font-family: var(--font-pixel);
+  font-size: 1.25rem;
+  font-weight: 400;
+  line-height: 1.45;
+}
+
+.room-items a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--color-accent);
+  text-underline-offset: 0.25em;
+}
+
+.room-items span:not(.visually-hidden) {
+  display: block;
+  margin-top: 4px;
+  color: var(--color-text-secondary);
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  line-height: 1.65;
+}
+
+.room-service strong::before {
+  content: "";
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 10px;
+  background: var(--color-running);
+}
+
+.room-service--stopped strong::before {
+  background: none;
+  box-shadow: inset 0 0 0 2px var(--color-stopped);
+}
+
+.room-picks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 36px;
+}
+
+.room-pick {
+  min-height: 44px;
+  padding: 0 14px;
+  border: 0;
+  background: var(--color-surface);
+  color: var(--color-text);
+  cursor: pointer;
+  font-family: var(--font-pixel);
+  font-size: 1rem;
+}
+
+.room-pick:hover,
+.room-pick[aria-pressed="true"] {
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+@media (max-width: 760px) {
+  /* Zoom in on the desk; everything cropped is still in the button row. */
+  .room-scene {
+    width: 200%;
+    margin-left: -71%;
+  }
+
+  .room-object > span {
+    padding: 2px 5px;
+  }
+
+  .room-speech {
+    top: 2%;
+    bottom: auto;
+    left: 37%;
+    width: 46%;
+  }
+
+  .room-window {
+    padding: 22px 18px;
+  }
+
+  .room-panel {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .room-led,
+  .room-snow i,
+  .room-cable::after {
+    animation: none !important;
+  }
+}

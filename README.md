@@ -7,7 +7,7 @@
 ![Self-hosted](https://img.shields.io/badge/Deploy-Self--hosted%20(Proxmox)-E57000?logo=proxmox&logoColor=white)
 ![License](https://img.shields.io/badge/License-MIT-green)
 
-CLI / ターミナル風デザインの個人ポートフォリオ。React 19 + TypeScript を **Vite+（Rolldown / Oxc）** でビルドし、自宅サーバー上の **Bun + Hono** で配信しています。
+自宅の部屋を触って読む、ドット絵の個人ポートフォリオ。React 19 + TypeScript を **Vite+（Rolldown / Oxc）** でビルドし、自宅サーバー上の **Bun + Hono** で配信しています。
 
 🌐 **公開サイト**: https://portfolio.warasugi.com
 🔗 **GitHub**: https://github.com/warasugitewara
@@ -16,9 +16,9 @@ CLI / ターミナル風デザインの個人ポートフォリオ。React 19 + 
 
 ## ✨ 特徴
 
-- **ダッシュボード型のトップ** — ヒーローは `infrastructure.json` から組み立てる実データの盤面（ノード別のゲスト一覧・稼働状態・スタッツ）
-- **自前ホストの書体** — HackGen Console NF のサブセット（別名 `Waras Console`）と IBM Plex Sans。外部 CDN 無し・日本語はシステムフォント
-- **ダーク / ライト テーマ** ＆ **日本語 / 英語**（英語版は `/en`、テーマは `localStorage` で保持）
+- **部屋になっているトップ** — 置いてある物を押すと、その話が出る。3台のランプとサービス一覧は `infrastructure.json` の実データから組み立てる
+- **自前ホストの書体** — 見出しは DotGothic16、数字とアイコンは HackGen Console NF（別名 `Waras Console`）、本文は IBM Plex Sans。どれもサブセットで外部 CDN 無し。日本語の本文はシステムフォント
+- **夜 / 昼のテーマ** ＆ **日本語 / 英語**（英語版は `/en`、テーマは `localStorage` で保持）
 - **モバイルファースト** — スマホ〜PC まで破綻しないレスポンシブ
 - **データ駆動** — 静的コンテンツは `public/data/*.json`、リポジトリ一覧は GitHub API から動的取得
 - **自作鯖（ホームラボ）ページ** — Proxmox VE 3ノードクラスター（OPNsense 中核）の構成を図付きで解説
@@ -77,7 +77,11 @@ bun run dev      # 開発開始
 
 静的な文言・プロフィール・スキル・インフラ情報は `public/data/` の JSON を編集して更新します。UI 文言は `i18n-{ja,en}.json` に **両言語** で追加してください。
 
-**OG カード画像**: SNS クローラーは SVG を描画できないため、`public/og-image.svg`（デザイン原本）を編集したら 1200×630 の PNG に書き出し、256色以下に量子化して `public/og-image.png` を差し替えてください（例: ヘッドレスブラウザでスクリーンショット → Pillow の `quantize(colors=64)`）。
+**部屋**: 置いてある物と説明は `public/data/room.json`、絵は `scripts/draw-room.py`（Pillow）が `src/assets/room/` に書き出します。物を動かすときは両方の座標を揃えてください。
+
+**ドット書体**: 新しい漢字を使ったら `scripts/subset-dotgothic.py` で書体を作り直します。忘れると `src/utils/room.test.ts` が失敗します。
+
+**OG カード画像**: `public/og-image.png`（1200×630）は、夜の部屋を 1200px 幅で撮り、右上に名前を入れて減色したものです。
 
 ## 🧰 既知の技術的負債（TODO）
 
@@ -92,6 +96,7 @@ bun run dev      # 開発開始
 
 ## 🗒 変更履歴
 
+- **2026-12-22**: 見た目を全面刷新 — トップを、押して読むドット絵の部屋に変更。テーマは夜と昼に。スイッチを押すと、このページが届く道とネットワークの考え方が見える
 - **2026-12-22**: React Router v8 のフレームワークモードへ移行し、全ページをビルド時にプリレンダー。英語版に独立した URL（`/en`）を用意し、canonical / hreflang / OGP とサイトマップをページごとに設定。言語は URL で決まるようになり、前回選んだ言語の記憶は廃止
 - **2026-12-22**: 依存を更新 — Vite+ 1.11、Hono 5（Bun 用アダプタは `@hono/bun` に分離）、TypeScript 7、React 19.3。未使用の ESLint 関連パッケージを削除
 - **2026-12-22**: 掲載情報を更新 — 友人の Minecraft 配信用 CT（HP-1 CT702）、ノード間の専用網、restic による定期バックアップを追加。CT のディスク容量が GB の値のまま GiB と表示されていたのを修正。作品に Quartz へのコントリビュートと自作キーボード Phantom60+（設計段階）、資格にガス溶接技能講習の修了を追加

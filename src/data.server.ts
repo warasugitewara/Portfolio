@@ -7,6 +7,7 @@ import type {
   Language,
   Principle,
   Profile,
+  RoomData,
   SetupData,
   Skill,
 } from "./types";
@@ -37,7 +38,7 @@ export const loadSite = async (lang: Language) => {
 };
 
 export const loadHome = async (lang: Language) => {
-  const [i18n, profile, infra, setup, skills, philosophy, featured] = await Promise.all([
+  const [i18n, profile, infra, setup, skills, philosophy, featured, room, fortunes] = await Promise.all([
     readI18n(lang),
     readData<Profile>("profile.json"),
     readData<InfrastructureData>("infrastructure.json"),
@@ -45,6 +46,8 @@ export const loadHome = async (lang: Language) => {
     readData<{ skills: Skill[] }>("skills.json"),
     readData<{ philosophy: { principles: Principle[] } }>("philosophy.json"),
     readData<{ featured: FeaturedProject[] }>("featured.json"),
+    readData<{ room: RoomData }>("room.json"),
+    readData<FortuneData>("fortunes.json"),
   ]);
   const { avatar, location, school, github, credentials, stats, socials } = profile;
 
@@ -52,6 +55,7 @@ export const loadHome = async (lang: Language) => {
     lang,
     i18n: {
       hero: i18n.hero,
+      room: i18n.room,
       about: i18n.about,
       setup: i18n.setup,
       skills: i18n.skills,
@@ -66,25 +70,29 @@ export const loadHome = async (lang: Language) => {
         skills: skills.skills,
         principles: philosophy.philosophy.principles,
         featured: featured.featured,
+        room: room.room,
+        infra: {
+          infrastructure: {
+            nodes: infra.infrastructure.nodes.map(({ id, kind, role, role_en, workloads }) => ({
+              id,
+              kind,
+              role,
+              role_en,
+              workloads: workloads.map((wl) => ({
+                kind: wl.kind,
+                vmid: wl.vmid,
+                name: wl.name,
+                status: wl.status,
+                caption: wl.caption,
+                caption_en: wl.caption_en,
+              })),
+            })),
+          },
+        },
       },
       lang,
     ),
-    infra: {
-      infrastructure: {
-        nodes: infra.infrastructure.nodes.map(({ id, kind, name, hardware, workloads }) => ({
-          id,
-          kind,
-          name,
-          hardware: { cores: hardware.cores, memGiB: hardware.memGiB },
-          workloads: workloads.map((wl) => ({
-            kind: wl.kind,
-            vmid: wl.vmid,
-            name: wl.name,
-            status: wl.status,
-          })),
-        })),
-      },
-    },
+    fortunes: fortunes.fortunes.map((fortune) => fortune[lang]),
   };
 };
 
