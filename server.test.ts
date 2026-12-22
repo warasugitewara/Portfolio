@@ -19,14 +19,33 @@ describe("API fallback", () => {
   });
 });
 
-describe("SPA fallback", () => {
-  it("returns the SPA shell for a known client route", async () => {
-    const response = await app.request("/infrastructure");
+describe("prerendered pages", () => {
+  it.each([
+    ["/", "ja", "https://portfolio.warasugi.com/"],
+    ["/infrastructure", "ja", "https://portfolio.warasugi.com/infrastructure"],
+    ["/en", "en", "https://portfolio.warasugi.com/en"],
+    ["/en/", "en", "https://portfolio.warasugi.com/en"],
+    ["/en/infrastructure", "en", "https://portfolio.warasugi.com/en/infrastructure"],
+  ])("serves %s in %s with its own canonical URL", async (path, lang, canonical) => {
+    const response = await app.request(path);
+    const html = await response.text();
 
     expect(response.status).toBe(200);
     expect(response.headers.get("content-type")).toContain("text/html");
+    expect(html).toContain(`<html lang="${lang}"`);
+    expect(html).toContain(`<link rel="canonical" href="${canonical}"/>`);
+    expect(html).toContain('<main class="main">');
   });
 
+  it("serves navigation data as compressible text", async () => {
+    const response = await app.request("/en/infrastructure.data");
+
+    expect(response.status).toBe(200);
+    expect(response.headers.get("content-type")).toBe("text/x-script; charset=utf-8");
+  });
+});
+
+describe("SPA fallback", () => {
   it("returns a real 404 for an unknown route", async () => {
     const response = await app.request("/does-not-exist");
 

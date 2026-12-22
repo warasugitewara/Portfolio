@@ -1,12 +1,30 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://portfolio.warasugi.com/</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://portfolio.warasugi.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://portfolio.warasugi.com/en"/>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://portfolio.warasugi.com/en</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://portfolio.warasugi.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://portfolio.warasugi.com/en"/>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://portfolio.warasugi.com/infrastructure</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://portfolio.warasugi.com/infrastructure"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://portfolio.warasugi.com/en/infrastructure"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://portfolio.warasugi.com/en/infrastructure</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://portfolio.warasugi.com/infrastructure"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://portfolio.warasugi.com/en/infrastructure"/>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>

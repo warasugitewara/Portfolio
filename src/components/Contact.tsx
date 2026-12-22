@@ -1,8 +1,8 @@
 import type { I18n, Profile } from '../types';
 
 interface ContactProps {
-  i18n: I18n | null;
-  profile: Profile | null;
+  i18n: Pick<I18n, 'contact'> | null;
+  profile: Pick<Profile, 'socials'> | null;
 }
 
 export const Contact = ({ i18n, profile }: ContactProps) => {

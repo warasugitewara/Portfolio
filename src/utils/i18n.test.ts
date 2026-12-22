@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vite-plus/test";
-import { loadI18nWithFallback, resolveStoredLanguage } from "./i18n";
+import { loadI18nWithFallback } from "./i18n";
 
 const minimalI18n = {
   nav: {},
@@ -11,13 +11,6 @@ const minimalI18n = {
   contact: {},
   footer: {},
 };
-
-describe("resolveStoredLanguage", () => {
-  it("rejects unsupported localStorage values", () => {
-    expect(resolveStoredLanguage("fr", "ja")).toBe("ja");
-    expect(resolveStoredLanguage(null, "en")).toBe("en");
-  });
-});
 
 describe("loadI18nWithFallback", () => {
   it("falls back to the default language when the requested locale fails", async () => {

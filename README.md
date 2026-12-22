@@ -1,7 +1,7 @@
 # warasugi — Portfolio
 
 ![React](https://img.shields.io/badge/React-19-149ECA?logo=react&logoColor=white)
-![TypeScript](https://img.shields.io/badge/TypeScript-6.0-3178C6?logo=typescript&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-7-3178C6?logo=typescript&logoColor=white)
 ![Vite+](https://img.shields.io/badge/Vite%2B-Vite%208%20%C2%B7%20Rolldown%20%C2%B7%20Oxc-646CFF?logo=vite&logoColor=white)
 ![Bun](https://img.shields.io/badge/Bun-Hono-000000?logo=bun&logoColor=white)
 ![Self-hosted](https://img.shields.io/badge/Deploy-Self--hosted%20(Proxmox)-E57000?logo=proxmox&logoColor=white)
@@ -18,7 +18,7 @@ CLI / ターミナル風デザインの個人ポートフォリオ。React 19 + 
 
 - **ダッシュボード型のトップ** — ヒーローは `infrastructure.json` から組み立てる実データの盤面（ノード別のゲスト一覧・稼働状態・スタッツ）
 - **自前ホストの書体** — HackGen Console NF のサブセット（別名 `Waras Console`）と IBM Plex Sans。外部 CDN 無し・日本語はシステムフォント
-- **ダーク / ライト テーマ** ＆ **日本語 / 英語**（`localStorage` で保持）
+- **ダーク / ライト テーマ** ＆ **日本語 / 英語**（英語版は `/en`、テーマは `localStorage` で保持）
 - **モバイルファースト** — スマホ〜PC まで破綻しないレスポンシブ
 - **データ駆動** — 静的コンテンツは `public/data/*.json`、リポジトリ一覧は GitHub API から動的取得
 - **自作鯖（ホームラボ）ページ** — Proxmox VE 3ノードクラスター（OPNsense 中核）の構成を図付きで解説
@@ -31,12 +31,12 @@ CLI / ターミナル風デザインの個人ポートフォリオ。React 19 + 
 | フレームワーク | React 19 + TypeScript 7（strict） |
 | ビルドツール | Vite+（Vite 8 + Rolldown + Oxc） |
 | Lint | oxlint（`vite.config.ts` にインライン設定） |
-| ルーティング | React Router DOM v7 |
+| ルーティング | React Router v8 フレームワークモード（ビルド時プリレンダー、実行時 SSR なし） |
 | スタイル | CSS カスタムプロパティ（フレームワーク / CSS-in-JS なし） |
 | データ | `public/data/*.json` + GitHub API |
-| i18n | カスタムフック（`localStorage` で言語保持） |
+| i18n | URL で決定（`/` = 日本語、`/en` = 英語） |
 | ランタイム | Bun |
-| サーバー | Hono（静的配信 + SPA フォールバック） |
+| サーバー | Hono（生成済み HTML の静的配信 + 404 フォールバック） |
 | ボット対策 | Anubis（Cloudflare Tunnel の直後に配置） |
 | 公開 | Cloudflare Tunnel（TLS 終端） |
 | ホスティング | 自宅 Proxmox VE（systemd `portfolio.service`） |
@@ -45,9 +45,9 @@ CLI / ターミナル風デザインの個人ポートフォリオ。React 19 + 
 
 | コマンド | 説明 |
 |---|---|
-| `bun run dev` | 開発サーバー（Vite+, port 3000） |
-| `bun run build` | 型チェック＋本番ビルド（`tsc -b && vp build` → `dist/`） |
-| `bun run preview` | ビルド成果物のローカルプレビュー |
+| `bun run dev` | 開発サーバー（React Router + Vite+, port 3000） |
+| `bun run build` | 型チェック＋本番ビルド（`tsc -b && react-router build` → `dist/client/`） |
+| `bun run preview` | ビルド成果物のローカル確認（本番と同じ `server.ts`） |
 | `bun run type-check` | 型チェックのみ（`tsc -b --noEmit`） |
 | `bun run lint` | Lint（`vp lint .`） |
 | `bun run start` | 本番配信（Bun + Hono, `server.ts`） |
@@ -59,9 +59,9 @@ bun run dev      # 開発開始
 
 ## 🏗 アーキテクチャ
 
-- **フロントエンド** — React 19 SPA（`BrowserRouter`）。ルートは `/`（Home）と `/infrastructure`（自作鯖構成）。i18n・テーマの状態は `App.tsx` のフックが持ち、各ページへ props で流す（グローバルストアなし）。共有型は `src/types/index.ts` に集約。
-- **バックエンド（本番配信）** — `server.ts` の Bun ランタイム Hono サーバー（port 3000）が `dist/` を静的配信し、SPA フォールバックを担当。
-- **データ** — `public/data/*.json` を `fetch`（`getDataUrl()` 経由）。リポジトリ一覧のみ `api.github.com` から直接取得。
+- **フロントエンド** — React 19 + React Router。`/`・`/infrastructure` と英語版 `/en`・`/en/infrastructure` をビルド時に HTML へ書き出し、ブラウザで hydration する。ルート定義は `src/routes.ts`、各ルートの `loader`（ビルド時に実行）は `src/data.server.ts` の関数を呼び、データを props でページへ渡す。共有型は `src/types/index.ts` に集約。
+- **バックエンド（本番配信）** — `server.ts` の Bun ランタイム Hono サーバー（port 3000）が `dist/client/` を静的配信する。知らない URL には `__spa-fallback.html` を 404 で返し、ブラウザ側で 404 ページを描画する。
+- **データ** — `public/data/*.json` をビルド時に読み込み、ページごとに必要な分・その言語の分だけを HTML に埋め込む（**JSON を変えたら再ビルドが必要**）。リポジトリ一覧のみ、実行時に `/api/github/repos`（Hono のプロキシ）から取得。
 
 ## 🚀 デプロイ
 
@@ -92,6 +92,7 @@ bun run dev      # 開発開始
 
 ## 🗒 変更履歴
 
+- **2026-12-22**: React Router v8 のフレームワークモードへ移行し、全ページをビルド時にプリレンダー。英語版に独立した URL（`/en`）を用意し、canonical / hreflang / OGP とサイトマップをページごとに設定。言語は URL で決まるようになり、前回選んだ言語の記憶は廃止
 - **2026-12-22**: 依存を更新 — Vite+ 1.11、Hono 5（Bun 用アダプタは `@hono/bun` に分離）、TypeScript 7、React 19.3。未使用の ESLint 関連パッケージを削除
 - **2026-12-22**: 掲載情報を更新 — 友人の Minecraft 配信用 CT（HP-1 CT702）、ノード間の専用網、restic による定期バックアップを追加。CT のディスク容量が GB の値のまま GiB と表示されていたのを修正。作品に Quartz へのコントリビュートと自作キーボード Phantom60+（設計段階）、資格にガス溶接技能講習の修了を追加
 - **2026-12-15**: 掲載情報を更新 — 身内向け Minecraft 鯖（HP-2 CT300、別拠点の Velocity から WireGuard 経由）と VOICEVOX の CPU 版予備エンジン（HP-1 CT602）を追加、開発機 W-dev-pc の別拠点への移設と WireGuard の端末別アクセス制御を反映。作品に「地下工場クリッカー」を追加し、Paper プラグイン（Wara's Elevators の Folia 対応・Modrinth / CurseForge 自動公開）・スキル・使っているもの（音楽制作）を更新。プロフィールに情報系大学への進学決定を記載、Proxmox 実機に合わせてログ集約 CT と検証用 VM を停止中に修正、フッターに自宅鯖の小ネタを 1 行ずつ出す `$ fortune` を追加（`public/data/fortunes.json`）。存在しない URL はターミナル風の 404 ページ（`command not found`）を 404 ステータスで返すように変更（`server.ts` を変更したので反映時は再起動が必要）。作品に単語暗記アプリ「Tango」（`tango.warasugi.com`）を追加。インフラページの「運用・監視」に、今の運用（監視・更新・バックアップ・記録）を「運用の決まりごと」として表示

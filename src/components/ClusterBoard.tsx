@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import type { InfrastructureData } from "../types";
+import type { ClusterSummary } from "../types";
 import { deriveInfraStats } from "../utils/infraStats";
 
 interface ClusterBoardLabels {
@@ -9,7 +9,7 @@ interface ClusterBoardLabels {
 }
 
 interface ClusterBoardProps {
-  infra: InfrastructureData | null;
+  infra: ClusterSummary | null;
   labels: ClusterBoardLabels;
 }
 

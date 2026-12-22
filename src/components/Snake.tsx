@@ -1,17 +1,12 @@
 import { useState } from "react";
-import type { I18n } from "../types";
-
-interface SnakeProps {
-  i18n: I18n | null;
-}
 
 const SNAKE_DARK_URL =
   "https://raw.githubusercontent.com/warasugitewara/warasugitewara/main/dist/github-contribution-grid-snake-dark.svg";
 
-export const Snake = ({ i18n }: SnakeProps) => {
+export const Snake = () => {
   const [hasSnake, setHasSnake] = useState(true);
 
-  if (!i18n || !hasSnake) return null;
+  if (!hasSnake) return null;
 
   return (
     <section className="section snake">

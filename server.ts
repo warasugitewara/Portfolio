@@ -25,7 +25,7 @@ app.get('/api/github/repos', () => githubReposProxy.get())
 // OG card image — fetched by social crawlers on every link unfurl
 app.get('/og-image.png', async (c) => {
   try {
-    const fileBuffer = await readFile('./dist/og-image.png')
+    const fileBuffer = await readFile('./dist/client/og-image.png')
     c.header('Content-Type', 'image/png')
     c.header('Cache-Control', 'public, max-age=86400')
     c.header('Content-Length', fileBuffer.length.toString())
@@ -51,14 +51,27 @@ app.use('/data/*', async (c, next) => {
 // API routes must never fall through to the SPA HTML shell.
 app.all('/api/*', (c) => c.json({ error: 'not_found' }, 404))
 
-// Static file serving for dist directory
-app.use('/*', serveStatic({ root: './dist' }))
+// ページ遷移時に React Router が取りにいくデータ。text として返し、CDN で圧縮されるようにする
+app.use('/*', async (c, next) => {
+  await next()
+  if (c.res.ok && c.req.path.endsWith('.data')) {
+    c.header('Content-Type', 'text/x-script; charset=utf-8')
+  }
+})
 
-// SPA fallback
-const CLIENT_ROUTES = new Set(['/', '/infrastructure'])
+// Static file serving for the client build
+app.use('/*', serveStatic({ root: './dist/client' }))
+
+// ビルド時に生成したページ（react-router.config.ts の prerender と揃える）
+const PAGES = new Map([
+  ['/', './dist/client/index.html'],
+  ['/infrastructure', './dist/client/infrastructure/index.html'],
+  ['/en', './dist/client/en/index.html'],
+  ['/en/infrastructure', './dist/client/en/infrastructure/index.html'],
+])
 
 // A missing page (no file extension, outside /assets and /data) still gets the
-// SPA shell so the client can render its 404 page — but with a real 404 status.
+// SPA fallback so the client can render its 404 page — but with a real 404 status.
 const isPageLikePath = (path: string): boolean =>
   !path.startsWith('/assets/') &&
   !path.startsWith('/data/') &&
@@ -67,12 +80,12 @@ const isPageLikePath = (path: string): boolean =>
 app.notFound(async (c) => {
   const path = c.req.path.length > 1 ? c.req.path.replace(/\/$/, '') : c.req.path
   const isRead = c.req.method === 'GET' || c.req.method === 'HEAD'
-  if (isRead && CLIENT_ROUTES.has(path)) {
-    const html = await readFile('./dist/index.html', 'utf-8')
-    return c.html(html)
+  const page = PAGES.get(path)
+  if (isRead && page) {
+    return c.html(await readFile(page, 'utf-8'))
   }
   if (isRead && isPageLikePath(path)) {
-    const html = await readFile('./dist/index.html', 'utf-8')
+    const html = await readFile('./dist/client/__spa-fallback.html', 'utf-8')
     return c.html(html, 404)
   }
   return c.text('Not Found', 404)

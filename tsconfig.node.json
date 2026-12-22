@@ -24,6 +24,7 @@
   },
   "include": [
     "vite.config.ts",
+    "react-router.config.ts",
     "server.ts",
     "server.test.ts",
     "githubReposProxy.ts",

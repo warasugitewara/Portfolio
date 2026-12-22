@@ -31,3 +31,6 @@ AGENTS.md
 
 # dist
 dist/*
+
+# React Router generated types
+.react-router/

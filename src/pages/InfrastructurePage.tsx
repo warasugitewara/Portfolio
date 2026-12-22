@@ -1,4 +1,3 @@
-import { useEffect, useState } from "react";
 import type {
   I18n,
   InfrastructureData,
@@ -8,18 +7,19 @@ import type {
   InfraWorkloadStatus,
   Language,
 } from "../types";
-import { getDataUrl } from "../utils/path";
 import { pickLang } from "../utils/pickLang";
 import { formatHardware } from "../utils/infraHardware";
 import { iconFor } from "../utils/infraIcons";
 import { DGM_LAYOUT, computeDgmGeometry } from "../utils/dgmGeometry";
 import type { DgmGeometry } from "../utils/dgmGeometry";
+import { PageMeta } from "../components/PageMeta";
 import { CollapsibleSection } from "../components/CollapsibleSection";
 import "../styles/infrastructure.css";
 
 interface InfrastructurePageProps {
-  i18n: I18n | null;
+  i18n: Pick<I18n, "infrastructure">;
   lang: Language;
+  infra: InfrastructureData;
 }
 
 /* ── Architecture-diagram rows ──────────────────────────────────────────
@@ -39,7 +39,7 @@ type DgmRow = {
   /** Short caption shown under the workload name. */
   caption: string;
   /** English variant of `caption`; used when `lang === "en"`. */
-  caption_en: string;
+  caption_en?: string;
   variant?: DgmVariant;
   status: InfraWorkloadStatus;
 };
@@ -107,32 +107,13 @@ const renderNodeRows = (colX: number, rows: DgmRow[], lang: Language, geo: DgmGe
           {row.id}
         </text>
         <text x={colX + 22} y={y + 33} className="dgm-row-note">
-          {pickLang(lang, row.caption_en, row.caption)}
+          {pickLang(lang, row.caption_en ?? row.caption, row.caption)}
         </text>
       </g>
     );
   });
 
-export const InfrastructurePage = ({ i18n, lang }: InfrastructurePageProps) => {
-  const [infra, setInfra] = useState<InfrastructureData | null>(null);
-
-  useEffect(() => {
-    const loadInfrastructure = async () => {
-      try {
-        const response = await fetch(getDataUrl("infrastructure.json"));
-        if (!response.ok) throw new Error(`Failed to load infrastructure: ${response.status}`);
-        const data: InfrastructureData = await response.json();
-        setInfra(data);
-      } catch (error) {
-        console.error("Failed to load infrastructure:", error);
-      }
-    };
-
-    void loadInfrastructure();
-  }, []);
-
-  if (!i18n || !infra) return null;
-
+export const InfrastructurePage = ({ i18n, lang, infra }: InfrastructurePageProps) => {
   const data = infra.infrastructure;
   const labels = i18n.infrastructure;
 
@@ -187,8 +168,12 @@ export const InfrastructurePage = ({ i18n, lang }: InfrastructurePageProps) => {
 
   return (
     <div className="infra-page">
-      <title>{t("metaTitle")}</title>
-      <meta name="description" content={t("metaDescription")} />
+      <PageMeta
+        title={t("metaTitle")}
+        description={t("metaDescription")}
+        path="/infrastructure"
+        lang={lang}
+      />
       <div className="section-container">
         {/* Title */}
         <h1 className="infra-title"> {pickLang(lang, data.title_en ?? data.title, data.title)}</h1>
@@ -425,7 +410,7 @@ export const InfrastructurePage = ({ i18n, lang }: InfrastructurePageProps) => {
                 {legendRows.map((row, i) => (
                   <text key={row.text_en} x="35" y={geo.legendRowY(i)} className="dgm-legend-text">
                     <tspan className="dgm-legend-icon">{row.icon}</tspan>{" "}
-                    {pickLang(lang, row.text_en, row.text)}
+                    {pickLang(lang, row.text_en ?? row.text, row.text)}
                   </text>
                 ))}
               </svg>

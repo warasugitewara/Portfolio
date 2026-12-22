@@ -1,13 +1,13 @@
-import type { Profile, I18n, InfrastructureData, Language } from "../types";
+import type { ClusterSummary, I18n, Language, Profile } from "../types";
 import { pickLang } from "../utils/pickLang";
 import { resolveStats } from "../utils/infraStats";
 import { ClusterBoard } from "./ClusterBoard";
 
 interface HeroProps {
-  i18n: I18n | null;
-  profile: Profile | null;
+  i18n: Pick<I18n, "hero"> | null;
+  profile: Pick<Profile, "avatar" | "location" | "stats" | "credentials"> | null;
   /** Live cluster data; the countable stats are derived from it. */
-  infra: InfrastructureData | null;
+  infra: ClusterSummary | null;
   lang: Language;
 }
 

@@ -1,31 +1,14 @@
-import { useEffect, useState } from "react";
-import type { I18n, Language, SetupData } from "../types";
-import { getDataUrl } from "../utils/path";
+import type { I18n, Language, SetupGroup } from "../types";
 import { pickLang } from "../utils/pickLang";
 
 interface SetupProps {
-  i18n: I18n;
+  i18n: Pick<I18n, "setup">;
+  groups: SetupGroup[];
   lang: Language;
 }
 
 /** The tools behind the "CLI-focused" claim, named rather than asserted. */
-export const Setup = ({ i18n, lang }: SetupProps) => {
-  const [data, setData] = useState<SetupData | null>(null);
-
-  useEffect(() => {
-    const load = async () => {
-      try {
-        const response = await fetch(getDataUrl("setup.json"));
-        if (!response.ok) throw new Error(`Failed to load setup: ${response.status}`);
-        setData((await response.json()) as SetupData);
-      } catch (error) {
-        console.error("Failed to load setup:", error);
-      }
-    };
-    void load();
-  }, []);
-
-  const groups = data?.setup.groups ?? [];
+export const Setup = ({ i18n, groups, lang }: SetupProps) => {
   if (!groups.length) return null;
 
   return (

@@ -1,31 +1,11 @@
-import { useEffect, useState } from "react";
 import type { I18n, Skill } from "../types";
-import { getDataUrl } from "../utils/path";
 
 interface SkillsProps {
-  i18n: I18n | null;
+  i18n: Pick<I18n, "skills">;
+  skills: Skill[];
 }
 
-export const Skills = ({ i18n }: SkillsProps) => {
-  const [skills, setSkills] = useState<Skill[]>([]);
-
-  useEffect(() => {
-    const loadSkills = async () => {
-      try {
-        const response = await fetch(getDataUrl("skills.json"));
-        if (!response.ok) throw new Error(`Failed to load skills: ${response.status}`);
-        const data = await response.json();
-        setSkills(data.skills);
-      } catch (error) {
-        console.error("Failed to load skills:", error);
-      }
-    };
-
-    void loadSkills();
-  }, []);
-
-  if (!i18n) return null;
-
+export const Skills = ({ i18n, skills }: SkillsProps) => {
   return (
     <section id="skills" className="section skills">
       <div className="section-container">
