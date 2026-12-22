@@ -655,13 +655,13 @@
       "backup_strategy": [
         "Google Drive クラウドバックアップ",
         "USB ストレージ コールドバックアップ",
-        "restic — CT は毎晩、VM は週 1 回、重複を除いて世代保存",
+        "restic — CT は毎晩、VM は週 1 回、世代を残して保存",
         "snapper + btrbk — W-dev-pc の SSD を HDD へ日次で複製"
       ],
       "backup_strategy_en": [
         "Google Drive cloud backup",
         "USB storage cold backup",
-        "restic — deduplicated, versioned backups: CTs nightly, VMs weekly",
+        "restic — versioned backups: CTs nightly, VMs weekly",
         "snapper + btrbk — W-dev-pc's SSD replicated to its HDD daily"
       ],
       "authentication": {
