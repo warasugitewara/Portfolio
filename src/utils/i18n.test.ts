@@ -1,4 +1,4 @@
-import { describe, expect, it, vi } from "vitest";
+import { describe, expect, it, vi } from "vite-plus/test";
 import { loadI18nWithFallback, resolveStoredLanguage } from "./i18n";
 
 const minimalI18n = {

@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "vite-plus/test";
 import { DGM_LAYOUT, computeDgmGeometry } from "./dgmGeometry";
 import type { DgmGeometry } from "./dgmGeometry";
 

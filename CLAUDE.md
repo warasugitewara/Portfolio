@@ -15,7 +15,7 @@ bun run type-check   # tsc --noEmit
 bun run start        # 本番サーバー (bun run server.ts, dist/ を配信)
 ```
 
-- **ビルドツールは素の Vite ではなく `vite-plus`（`vp` コマンド）**。`package.json` の `overrides` で `vite` / `vitest` を `@voidzero-dev/vite-plus-*`（Vite 8 + Rolldown + Oxc）に差し替えている。CLI は `vp` を使う。
+- **ビルドツールは素の Vite ではなく `vite-plus`（`vp` コマンド）**。`package.json` の `overrides` で `vite` を `@voidzero-dev/vite-plus-core`（Vite 8 + Rolldown + Oxc）に差し替えている。更新時は `vite-plus` と `vite-plus-core` の版をそろえる（`latest` 指定にしない）。vitest は `vite-plus` に同梱されるので依存に足さず、テストでは `vite-plus/test` から import する。CLI は `vp` を使う。
 - **Lint は ESLint ではなく oxlint ベース**。ルールは `vite.config.ts` の `lint` セクションにインラインで定義（`.eslintrc` は無い）。ステージ時 `src/**/*.{ts,tsx,js,jsx}` に `vp check --fix` が走る。
 - **パッケージマネージャは Bun**（`bun.lock` のみ。`package-lock.json` は廃止）。本番には Node.js を入れないので、Node 前提のスクリプトは `bun run --bun` で動くこと。テストは vitest（`bun run test` = `vp test`）。純関数は `src/utils/*.test.ts` にソースと併置する。
 
