@@ -1,7 +1,7 @@
 import { useLayoutEffect } from "react";
-import { useLocation } from "react-router";
+import { Link, useLocation } from "react-router";
 import errorText from "../error-text.json";
-import { langFromPath } from "../utils/langPath";
+import { langFromPath, localizePath } from "../utils/langPath";
 import { RecoveryLinks } from "./RecoveryLinks";
 import "../styles/room.css";
 
@@ -15,28 +15,41 @@ export const ErrorPage = () => {
 
   // Switching to the error page mounts <html> again, which resets the theme.
   useLayoutEffect(() => {
-    if (localStorage.getItem("theme") === "light") {
-      document.documentElement.dataset.theme = "light";
+    try {
+      if (localStorage.getItem("theme") === "light") {
+        document.documentElement.dataset.theme = "light";
+      }
+    } catch {
+      // Storage is blocked: stay with the default theme.
     }
   }, []);
 
   return (
-    <main className="not-found" role="alert">
+    <>
       <title>{`${t.title} - warasugi`}</title>
-      <div className="cat-scene cat-scene--unplugged">
-        <div className="cat-scene__picture" />
-        <p className="cat-scene__speech">{t.cat}</p>
-      </div>
-      <h1 className="not-found__title">{t.title}</h1>
-      <p className="not-found__hint">{t.hint}</p>
-      <button
-        type="button"
-        className="recovery-button recovery-button--retry"
-        onClick={() => window.location.reload()}
-      >
-        {t.retry}
-      </button>
-      <RecoveryLinks lang={lang} text={t} reloadDocument />
-    </main>
+      <header className="header">
+        <div className="header-wrapper">
+          <Link to={localizePath("/", lang)} reloadDocument className="header-title">
+            {t.siteName}
+          </Link>
+        </div>
+      </header>
+      <main className="not-found" role="alert">
+        <div className="cat-scene cat-scene--unplugged">
+          <div className="cat-scene__picture" />
+          <p className="cat-scene__speech">{t.cat}</p>
+        </div>
+        <h1 className="not-found__title">{t.title}</h1>
+        <p className="not-found__hint">{t.hint}</p>
+        <button
+          type="button"
+          className="recovery-button recovery-button--retry"
+          onClick={() => window.location.reload()}
+        >
+          {t.retry}
+        </button>
+        <RecoveryLinks lang={lang} text={t} reloadDocument />
+      </main>
+    </>
   );
 };

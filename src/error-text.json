@@ -1,7 +1,8 @@
 {
   "ja": {
+    "siteName": "warasugi のポートフォリオ",
     "title": "読み込めませんでした",
-    "cat": "ごめん、線を抜いちゃったかも。",
+    "cat": "ごめん、warasugi のサーバーの線を抜いちゃったかも。",
     "hint": "通信が途切れたか、サイトを更新した直後かもしれません。少し待ってから再試行してください。",
     "retry": "再試行",
     "linksLabel": "移動先",
@@ -10,8 +11,9 @@
     "llms": "AI 向けの要約（llms.txt）"
   },
   "en": {
+    "siteName": "warasugi's portfolio",
     "title": "This page didn't load",
-    "cat": "Sorry, I may have pulled a cable.",
+    "cat": "Sorry, I may have unplugged warasugi's server.",
     "hint": "The connection may have dropped, or the site was just updated. Wait a moment and try again.",
     "retry": "Try again",
     "linksLabel": "Where to go",

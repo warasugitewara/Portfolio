@@ -281,7 +281,9 @@ a:hover {
 .header-title {
   flex-shrink: 0;
   color: var(--color-text);
+  font-family: var(--font-pixel);
   font-size: 1.4rem;
+  text-decoration: none;
 }
 
 .header-nav {

@@ -1,5 +1,6 @@
 {
   "nav": {
+    "siteName": "warasugi のポートフォリオ",
     "about": "プロフィール",
     "skills": "スキル",
     "infrastructure": "自作鯖構成",
@@ -68,7 +69,7 @@
     "fortuneNextLabel": "もうひとつ表示"
   },
   "notFound": {
-    "cat": "そのページは、この部屋には置いてないみたい。",
+    "cat": "ここは warasugi の部屋。そのページは置いてないみたい。",
     "catPoke1": "にゃ？起こした？",
     "catPoke2": "トップなら、下のボタンから帰れるよ。",
     "catPoke3": "AI に読ませるなら llms.txt がおすすめ。",

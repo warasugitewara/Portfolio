@@ -1,5 +1,6 @@
 {
   "nav": {
+    "siteName": "warasugi's portfolio",
     "about": "About",
     "skills": "Skills",
     "infrastructure": "Self-Hosted Infrastructure",
@@ -68,7 +69,7 @@
     "fortuneNextLabel": "Show another"
   },
   "notFound": {
-    "cat": "That page isn't anywhere in this room.",
+    "cat": "This is warasugi's room, and that page isn't in it.",
     "catPoke1": "Mrow? Did you wake me?",
     "catPoke2": "The button below takes you home.",
     "catPoke3": "Asking an AI? Give it llms.txt.",

@@ -25,7 +25,7 @@ export const Header = ({ lang, i18n, socials }: HeaderProps) => {
     <header className="header">
       <div className="header-wrapper">
         <Link to={to("/")} style={{ textDecoration: "none", color: "inherit" }}>
-          <h1 className="header-title">warasugi</h1>
+          <h1 className="header-title">{i18n.nav.siteName}</h1>
         </Link>
         <nav className="header-nav">
           <Link to={to("/#about")} className="nav-link">
@@ -106,7 +106,11 @@ interface FooterProps {
 export const Footer = ({ i18n, fortunes }: FooterProps) => {
   const [index, setIndex] = useState(() => pickFortune(fortunes.length, null));
   // The line is random, so it cannot be part of the prerendered HTML.
-  const hydrated = useSyncExternalStore(subscribeNever, () => true, () => false);
+  const hydrated = useSyncExternalStore(
+    subscribeNever,
+    () => true,
+    () => false,
+  );
 
   const fortune = !hydrated || index === null ? undefined : fortunes[index];
   const showNext = () => setIndex((previous) => pickFortune(fortunes.length, previous));
