@@ -1,21 +1,14 @@
 import { useState } from "react";
-import type { CSSProperties, ReactNode } from "react";
+import type { ReactNode } from "react";
 import { Link } from "react-router";
-import dayImage from "../assets/room/room-day.png";
-import nightImage from "../assets/room/room-night.png";
 import { useTheme } from "../hooks/useTheme";
 import type { ClusterSummary, I18n, Language, RoomBox, RoomData, RoomObject } from "../types";
 import { fillTemplate } from "../utils/fillTemplate";
 import { pickFortune } from "../utils/fortune";
 import { localizePath } from "../utils/langPath";
 import { pickLang } from "../utils/pickLang";
-import "../styles/room.css";
-
-/** Size of the drawing (scripts/draw-room.py) that every `box` refers to. */
-const SCENE_W = 480;
-const SCENE_H = 256;
-
-const LEDS_PER_ROW = 5;
+import { place } from "../utils/roomPlace";
+import { RoomScene, ServerLights } from "./RoomScene";
 
 /** Where each cable of the drawing leaves the shelf, and where it ends. */
 const CABLES = [
@@ -31,13 +24,6 @@ const SNOWFLAKES = Array.from({ length: 34 }, (_, i) => ({
   delay: -((i * 11) % 20),
   opacity: [1, 0.8, 0.55][i % 3],
 }));
-
-const place = ([x, y, w, h]: RoomBox): CSSProperties => ({
-  left: `${(x / SCENE_W) * 100}%`,
-  top: `${(y / SCENE_H) * 100}%`,
-  width: `${(w / SCENE_W) * 100}%`,
-  height: `${(h / SCENE_H) * 100}%`,
-});
 
 /** Leaves a pixel of air around an object so its outline does not touch it. */
 const placeAround = ([x, y, w, h]: RoomBox) => place([x - 1, y - 1, w + 3, h + 2]);
@@ -139,10 +125,7 @@ export const Room = ({ i18n, room, infra, fortunes, lang }: RoomProps) => {
   return (
     <section className="room" aria-labelledby="room-title">
       <div className="room-view">
-        <div className="room-scene">
-          <img className="room-scene__night" src={nightImage} alt={t.altNight} width={1920} height={1024} />
-          <img className="room-scene__day" src={dayImage} alt={t.altDay} width={1920} height={1024} />
-
+        <RoomScene altNight={t.altNight} altDay={t.altDay}>
           <div className="room-snow" aria-hidden="true">
             {SNOWFLAKES.map((flake, i) => (
               <i
@@ -168,24 +151,8 @@ export const Room = ({ i18n, room, infra, fortunes, lang }: RoomProps) => {
                 style={place([x, 52, 1, end - 52])}
               />
             ))}
-            {room.objects.flatMap((object) => {
-              const node = nodeOf(object);
-              if (!node) return [];
-              const [x, y] = object.box;
-              return guestsOf(node).map((wl, i) => (
-                <span
-                  key={wl.vmid}
-                  className={`room-led room-led--${wl.status} room-led--beat${i % 4}`}
-                  style={place([
-                    x + 6 + (i % LEDS_PER_ROW) * 5,
-                    y + 22 + Math.floor(i / LEDS_PER_ROW) * 6,
-                    3,
-                    3,
-                  ])}
-                />
-              ));
-            })}
           </div>
+          <ServerLights servers={room.objects} nodes={nodes} />
 
           {room.objects.map((object) => (
             <button
@@ -224,7 +191,7 @@ export const Room = ({ i18n, room, infra, fortunes, lang }: RoomProps) => {
           <p className="room-speech" aria-live="polite" hidden={fortuneIndex === null}>
             {fortuneIndex === null ? "" : fortunes[fortuneIndex]}
           </p>
-        </div>
+        </RoomScene>
       </div>
 
       <div className="room-below">

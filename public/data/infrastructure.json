@@ -590,6 +590,7 @@
         {
           "icon": "",
           "name": "中継機 (Aterm)",
+          "name_en": "Wi-Fi extender (Aterm)",
           "role": "ゲーム機用の中継",
           "role_en": "Repeater for game consoles",
           "note": "PS5 / Nintendo Switch 2 / Android TV を収容する。",
@@ -598,6 +599,7 @@
         {
           "icon": "",
           "name": "VPN ルーター",
+          "name_en": "VPN router",
           "role": "拠点間 VPN",
           "role_en": "Site-to-site VPN",
           "note": "Uptime Kuma で相互監視している別拠点と IPsec でつなぐ。",
@@ -803,6 +805,22 @@
       "WireGuard の端末別アクセス制御",
       "トンネル経由のゲーム鯖公開と、経路のパケットロスの切り分け（外側を IPv6 に切り替えて解消）"
     ],
+    "learning_outcomes_en": [
+      "Firewalling, routing and network segmentation with OPNsense",
+      "DNS filtering with AdGuard Home, and making it redundant",
+      "Designing zero-trust access with Twingate (redundant across two segments)",
+      "Building and running a Proxmox VE cluster (3-node waras-nw)",
+      "Moving SSH to key authentication only",
+      "Infrastructure monitoring with Zabbix",
+      "Publishing through Cloudflare Tunnel + Anubis, with no reverse proxy in between",
+      "Managing Linux VMs and LXC containers",
+      "Designing a site-to-site IPsec VPN and WireGuard remote access (tracked down asymmetric routing that broke only TCP)",
+      "UPS monitoring and power-cut shutdown with NUT",
+      "A self-built dashboard extension on SNMP and various APIs (Bun + Hono)",
+      "A headless remote dev environment on Arch Linux + Hyprland (Sunshine NVENC, Wake-on-LAN, BIOS updates)",
+      "Per-device access control with WireGuard",
+      "Publishing a game server through a tunnel, and isolating packet loss on the path (fixed by switching the outer layer to IPv6)"
+    ],
     "operational_practices": [
       {
         "topic": "監視",
@@ -833,18 +851,27 @@
       "monitoring": {
         "tool": "Zabbix",
         "server": "CT400（Dell ノード）",
+        "server_en": "CT400 (Dell node)",
         "coverage": "全ノード・全 CT/VM を監視対象。CPU・メモリ・ディスク使用率・プロセス死活・ネットワーク帯域をリアルタイム計測",
-        "alerting": "Zabbix のアラートに加え、Discord-Pin-Service (CT104) が各種通知の webhook 処理を引き受けている"
+        "coverage_en": "Watches every node and every CT/VM: CPU, memory, disk usage, process health and network bandwidth in real time",
+        "alerting": "Zabbix のアラートに加え、Discord-Pin-Service (CT104) が各種通知の webhook 処理を引き受けている",
+        "alerting_en": "Besides Zabbix alerts, Discord-Pin-Service (CT104) handles webhooks for various notifications"
       },
       "access_management": {
         "internal": "Proxmox WebUI・SSH へは Twingate か VPN 経由でのみアクセス可能",
+        "internal_en": "Proxmox WebUI and SSH are reachable only through Twingate or the VPN",
         "remote_desktop": "リモートアクセスは Twingate ゼロトラスト経由。予備として WireGuard",
-        "authentication": "SSH 鍵認証 + Proxmox の二要素認証"
+        "remote_desktop_en": "Remote access goes through Twingate zero-trust, with WireGuard as a fallback",
+        "authentication": "SSH 鍵認証 + Proxmox の二要素認証",
+        "authentication_en": "SSH keys + Proxmox two-factor authentication"
       },
       "reliability": {
         "uptime_target": "ホームラボとして合理的な稼働率を維持",
+        "uptime_target_en": "Keep an uptime that makes sense for a homelab",
         "restart_policy": "Proxmox の自動起動設定で CT/VM はホスト再起動後に自動復旧。停電時は UPS + NUT で Dell / HP-2 を停止する",
-        "backup": "restic で CT を毎晩、VM を週 1 回保存"
+        "restart_policy_en": "Proxmox autostart brings CTs/VMs back after a host reboot. On a power cut, UPS + NUT shut down Dell and HP-2",
+        "backup": "restic で CT を毎晩、VM を週 1 回保存",
+        "backup_en": "restic backs up CTs nightly and VMs once a week"
       }
     },
     "architecture_notes": [

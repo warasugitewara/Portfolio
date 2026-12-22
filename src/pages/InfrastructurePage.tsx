@@ -6,6 +6,7 @@ import type {
   InfraWorkload,
   InfraWorkloadStatus,
   Language,
+  RoomObject,
 } from "../types";
 import { pickLang } from "../utils/pickLang";
 import { formatHardware } from "../utils/infraHardware";
@@ -13,6 +14,7 @@ import { iconFor } from "../utils/infraIcons";
 import { DGM_LAYOUT, computeDgmGeometry } from "../utils/dgmGeometry";
 import type { DgmGeometry } from "../utils/dgmGeometry";
 import { PageMeta } from "../components/PageMeta";
+import { RoomScene, ServerLights } from "../components/RoomScene";
 import { CollapsibleSection } from "../components/CollapsibleSection";
 import "../styles/infrastructure.css";
 
@@ -20,6 +22,8 @@ interface InfrastructurePageProps {
   i18n: Pick<I18n, "infrastructure">;
   lang: Language;
   infra: InfrastructureData;
+  /** The machines in the room drawing and where they stand. */
+  servers: Pick<RoomObject, "node" | "box">[];
 }
 
 /* ── Architecture-diagram rows ──────────────────────────────────────────
@@ -113,7 +117,7 @@ const renderNodeRows = (colX: number, rows: DgmRow[], lang: Language, geo: DgmGe
     );
   });
 
-export const InfrastructurePage = ({ i18n, lang, infra }: InfrastructurePageProps) => {
+export const InfrastructurePage = ({ i18n, lang, infra, servers }: InfrastructurePageProps) => {
   const data = infra.infrastructure;
   const labels = i18n.infrastructure;
 
@@ -174,6 +178,11 @@ export const InfrastructurePage = ({ i18n, lang, infra }: InfrastructurePageProp
         path="/infrastructure"
         lang={lang}
       />
+      <div className="room-strip" aria-hidden="true">
+        <RoomScene>
+          <ServerLights servers={servers} nodes={data.nodes} />
+        </RoomScene>
+      </div>
       <div className="section-container">
         {/* Title */}
         <h1 className="infra-title"> {pickLang(lang, data.title_en ?? data.title, data.title)}</h1>
@@ -741,7 +750,7 @@ export const InfrastructurePage = ({ i18n, lang, infra }: InfrastructurePageProp
                   <span className="infra-device__icon" aria-hidden="true">
                     {device.icon}
                   </span>
-                  <strong>{device.name}</strong>
+                  <strong>{pickLang(lang, device.name_en ?? device.name, device.name)}</strong>
                   <span>{pickLang(lang, device.role_en ?? device.role, device.role)}</span>
                   <p className="infra-muted">
                     {pickLang(lang, device.note_en ?? device.note, device.note)}

@@ -216,6 +216,7 @@ export interface InfraHardware {
 export interface InfraEdgeDevice {
   icon: string;
   name: string;
+  name_en?: string;
   role: string;
   role_en?: string;
   note: string;

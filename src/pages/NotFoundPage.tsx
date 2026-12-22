@@ -1,4 +1,5 @@
 import { Link, useLocation } from "react-router";
+import { RoomScene } from "../components/RoomScene";
 import type { I18n, Language } from "../types";
 import { localizePath } from "../utils/langPath";
 import { missingCommand } from "../utils/missingCommand";
@@ -17,6 +18,10 @@ export const NotFoundPage = ({ i18n, lang }: NotFoundPageProps) => {
   return (
     <section className="not-found" aria-labelledby="not-found-title">
       <title>404 - warasugi</title>
+      <div className="room-cat">
+        <RoomScene />
+        <p className="room-cat__speech">{t?.cat}</p>
+      </div>
       <h2 id="not-found-title" className="not-found__title">
         404 — {t?.title ?? "Not Found"}
       </h2>
