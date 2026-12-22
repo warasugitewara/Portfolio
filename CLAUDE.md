@@ -7,12 +7,12 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## コマンド
 
 ```bash
-bun run dev          # 開発サーバー (vp dev, port 3000)
-bun run build        # tsc + vp build → dist/
-bun run preview      # ビルド成果物のプレビュー (vp preview)
+bun run dev          # 開発サーバー (react-router dev, port 3000)
+bun run build        # tsc + react-router build → dist/client/
+bun run preview      # ビルド成果物の確認 (本番と同じ server.ts)
 bun run lint         # Lint (vp lint .)
 bun run type-check   # tsc --noEmit
-bun run start        # 本番サーバー (bun run server.ts, dist/ を配信)
+bun run start        # 本番サーバー (bun run server.ts, dist/client/ を配信)
 ```
 
 - **ビルドツールは素の Vite ではなく `vite-plus`（`vp` コマンド）**。`package.json` の `overrides` で `vite` を `@voidzero-dev/vite-plus-core`（Vite 8 + Rolldown + Oxc）に差し替えている。更新時は `vite-plus` と `vite-plus-core` の版をそろえる（`latest` 指定にしない）。vitest は `vite-plus` に同梱されるので依存に足さず、テストでは `vite-plus/test` から import する。CLI は `vp` を使う。
@@ -21,21 +21,21 @@ bun run start        # 本番サーバー (bun run server.ts, dist/ を配信)
 
 ## アーキテクチャ
 
-React 19 SPA を、**開発時は `vp dev`、本番時は Bun + Hono (`server.ts`) で配信**する構成。ビルド／実行時のサーバーが異なる点に注意。
+React 19 + React Router v8（フレームワークモード、`ssr: false` + `prerender`）。**開発時は `react-router dev`、本番時はビルド時に生成した HTML を Bun + Hono (`server.ts`) で静的配信**する。リクエスト時の SSR はしない。
 
 ### フロントエンド
-- **ルーティング** (`src/App.tsx`): `BrowserRouter`。ルートは `/`（`HomePage`）と `/infrastructure`（`InfrastructurePage`）の 2 つ。
-- **状態の持ち方**: i18n・テーマの状態は `App.tsx` で `useI18n` / `useTheme` フックが持ち、`Layout` と各ページへ props で流す（グローバルストア無し）。`Layout` が全ページ共通の Header / Footer をラップ。
-- **データ駆動**: 静的コンテンツは全て `public/data/*.json` から `fetch`（`profile.json`, `skills.json`, `philosophy.json`, `infrastructure.json`, `i18n-{ja,en}.json`）。GitHub リポジトリ一覧のみ `api.github.com` から直接取得（`Projects.tsx`）。共有型は `src/types/index.ts` に集約。
-- **i18n**: `useI18n` が `public/data/i18n-{lang}.json` を fetch、`localStorage` の `language` で保持。対応は `ja` / `en`。**UI 文言はハードコードせず、必ず両言語の JSON に追加する。**
-- **テーマ**: `useTheme` が `<html>` の `data-theme` を切り替え、CSS カスタムプロパティ（`--color-*`）で表現。スタイルは `src/styles/main.css` に集約（CSS-in-JS / フレームワーク無し）。
+- **ルーティング** (`src/routes.ts`, `src/routes/*`): `/`・`/infrastructure` と英語版 `/en`・`/en/infrastructure`。日英で同じモジュールを使う。**ページを増やすときは `src/routes.ts`・`react-router.config.ts` の `prerender`・`server.ts` の `PAGES`・`public/sitemap.xml` の 4 か所を揃える。**
+- **状態の持ち方**: 言語は URL から決める（`src/utils/langPath.ts`、内部リンクは `localizePath()` を通す）。テーマは `<html data-theme>` が正で `useTheme` が購読する。グローバルストア無し。
+- **データ駆動**: 静的コンテンツは全て `public/data/*.json`。`src/data.server.ts` がビルド時に読み、各ルートの `loader` 経由で props として渡す。**loader の戻り値は HTML にそのまま埋め込まれる**ので、そのページで表示する項目だけを返す（メールアドレス等を混ぜない）。例外は、実行時に `/api/github/repos` を取る `Projects.tsx` と、URL が事前に決まらず `clientLoader` で fetch する 404 ページ。共有型は `src/types/index.ts` に集約。
+- **i18n**: `public/data/i18n-{ja,en}.json`。**UI 文言はハードコードせず、必ず両言語の JSON に追加する。**
+- **テーマ**: `<html>` の `data-theme` を切り替え、CSS カスタムプロパティ（`--color-*`）で表現。初回描画前の適用は `src/root.tsx` のインラインスクリプト。プリレンダーされる JSX に `window` / `localStorage` / 乱数 / 現在時刻を直接使うと hydration がずれる。スタイルは `src/styles/main.css` に集約（CSS-in-JS / フレームワーク無し）。
 
 ### バックエンド（本番配信）
-`server.ts` は Bun ランタイムの Hono サーバー（port 3000）。`dist/` の静的配信と SPA フォールバック（`notFound` → `dist/index.html`）を担当。既知のクライアントルート（`CLIENT_ROUTES`）は 200、拡張子のないそれ以外のパスは `dist/index.html` を **404 ステータス**で返し、クライアントの `NotFoundPage`（ターミナル風 404）が表示する。`/assets/`・`/data/`・拡張子付きのパスはプレーンテキストの 404。OG 画像は個別ルートでキャッシュヘッダーを設定している。
+`server.ts` は Bun ランタイムの Hono サーバー（port 3000）。`dist/client/` の静的配信、生成済みページ（`PAGES`）、知らない URL への 404（`__spa-fallback.html`）を担当。OG 画像は個別ルートでキャッシュヘッダーを設定している。
 
 ## 規約・注意点
 
-- **`public/data/` へのアクセスは必ず `getDataUrl()`（`src/utils/path.ts`）経由**。`BASE_URL` を前置してパスを解決するため、直書きしない。
+- **ブラウザから `public/data/` を fetch するときは必ず `getDataUrl()`（`src/utils/path.ts`）経由**。`BASE_URL` を前置してパスを解決するため、直書きしない。
 - **コンポーネントは名前付きエクスポートの関数コンポーネント**。Props は各ファイルで interface / type 定義。
 - TypeScript strict（`noUnusedLocals` / `noUnusedParameters` 有効）。CLAUDE 全体規約どおり `any` / `@ts-ignore` は使わない（リポジトリ全体で `any` は 0 件。oxlint が `no-explicit-any` をエラーにしている）。
 

@@ -1,54 +1,46 @@
-import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
-import type { FortuneData, I18n, Language, Profile } from "../types";
+import { useEffect, useState, useSyncExternalStore } from "react";
+import { Link, useLocation } from "react-router";
+import { useTheme } from "../hooks/useTheme";
+import type { I18n, Language, Profile } from "../types";
 import { pickFortune } from "../utils/fortune";
-import { getDataUrl } from "../utils/path";
+import { localizePath } from "../utils/langPath";
+
+const LANGUAGES: { code: Language; label: string }[] = [
+  { code: "ja", label: "日本語" },
+  { code: "en", label: "English" },
+];
 
 interface HeaderProps {
   lang: Language;
-  i18n: I18n;
-  onLanguageSwitch: (lang: Language) => void;
-  onThemeToggle: () => void;
-  theme: string;
+  i18n: Pick<I18n, "nav">;
+  socials: Profile["socials"] | null;
 }
 
-export const Header = ({ lang, i18n, onLanguageSwitch, onThemeToggle, theme }: HeaderProps) => {
-  const [socials, setSocials] = useState<Profile["socials"] | null>(null);
-
-  useEffect(() => {
-    const load = async () => {
-      try {
-        const response = await fetch(getDataUrl("profile.json"));
-        if (!response.ok) throw new Error(`Failed to load profile: ${response.status}`);
-        const profile = (await response.json()) as Profile;
-        setSocials(profile.socials);
-      } catch (error) {
-        console.error("Failed to load profile:", error);
-      }
-    };
-    void load();
-  }, []);
+export const Header = ({ lang, i18n, socials }: HeaderProps) => {
+  const { pathname, hash } = useLocation();
+  const { theme, toggleTheme } = useTheme();
+  const to = (path: string) => localizePath(path, lang);
 
   return (
     <header className="header">
       <div className="header-wrapper">
-        <Link to="/" style={{ textDecoration: "none", color: "inherit" }}>
+        <Link to={to("/")} style={{ textDecoration: "none", color: "inherit" }}>
           <h1 className="header-title">warasugi</h1>
         </Link>
         <nav className="header-nav">
-          <Link to="/#about" className="nav-link">
+          <Link to={to("/#about")} className="nav-link">
             {i18n.nav.about}
           </Link>
-          <Link to="/#skills" className="nav-link">
+          <Link to={to("/#skills")} className="nav-link">
             {i18n.nav.skills}
           </Link>
-          <Link to="/infrastructure" className="nav-link">
+          <Link to={to("/infrastructure")} className="nav-link">
             {i18n.nav.infrastructure}
           </Link>
-          <Link to="/#projects" className="nav-link">
+          <Link to={to("/#projects")} className="nav-link">
             {i18n.nav.projects}
           </Link>
-          <Link to="/#contact" className="nav-link">
+          <Link to={to("/#contact")} className="nav-link">
             {i18n.nav.contact}
           </Link>
           <div className="lang-switcher">
@@ -76,21 +68,22 @@ export const Header = ({ lang, i18n, onLanguageSwitch, onThemeToggle, theme }: H
                 X
               </a>
             )}
-            <button
-              className={`lang-btn ${lang === "ja" ? "active" : ""}`}
-              onClick={() => onLanguageSwitch("ja")}
-            >
-              日本語
-            </button>
-            <button
-              className={`lang-btn ${lang === "en" ? "active" : ""}`}
-              onClick={() => onLanguageSwitch("en")}
-            >
-              English
-            </button>
+            {LANGUAGES.map(({ code, label }) => (
+              <Link
+                key={code}
+                to={localizePath(`${pathname}${hash}`, code)}
+                className={`lang-btn ${lang === code ? "active" : ""}`}
+                hrefLang={code}
+                lang={code}
+                aria-current={lang === code ? "true" : undefined}
+                preventScrollReset
+              >
+                {label}
+              </Link>
+            ))}
             <button
               className="theme-btn"
-              onClick={onThemeToggle}
+              onClick={toggleTheme}
               title={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
               aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
             >
@@ -103,32 +96,19 @@ export const Header = ({ lang, i18n, onLanguageSwitch, onThemeToggle, theme }: H
   );
 };
 
+const subscribeNever = () => () => {};
+
 interface FooterProps {
-  lang: Language;
-  i18n: I18n;
+  i18n: Pick<I18n, "footer">;
+  fortunes: string[];
 }
 
-export const Footer = ({ lang, i18n }: FooterProps) => {
-  const [fortunes, setFortunes] = useState<FortuneData["fortunes"]>([]);
-  const [index, setIndex] = useState<number | null>(null);
+export const Footer = ({ i18n, fortunes }: FooterProps) => {
+  const [index, setIndex] = useState(() => pickFortune(fortunes.length, null));
+  // The line is random, so it cannot be part of the prerendered HTML.
+  const hydrated = useSyncExternalStore(subscribeNever, () => true, () => false);
 
-  useEffect(() => {
-    const load = async () => {
-      try {
-        const response = await fetch(getDataUrl("fortunes.json"));
-        if (!response.ok) throw new Error(`Failed to load fortunes: ${response.status}`);
-        const data = (await response.json()) as FortuneData;
-        const list = Array.isArray(data.fortunes) ? data.fortunes : [];
-        setFortunes(list);
-        setIndex(pickFortune(list.length, null));
-      } catch (error) {
-        console.error("Failed to load fortunes:", error);
-      }
-    };
-    void load();
-  }, []);
-
-  const fortune = index === null ? undefined : fortunes[index];
+  const fortune = !hydrated || index === null ? undefined : fortunes[index];
   const showNext = () => setIndex((previous) => pickFortune(fortunes.length, previous));
 
   return (
@@ -139,7 +119,7 @@ export const Footer = ({ lang, i18n }: FooterProps) => {
             $ fortune
           </span>
           <span className="footer__fortune-text" aria-live="polite">
-            {lang === "ja" ? fortune.ja : fortune.en}
+            {fortune}
           </span>
           {fortunes.length > 1 && (
             <button
@@ -161,35 +141,21 @@ export const Footer = ({ lang, i18n }: FooterProps) => {
 interface LayoutProps {
   children: React.ReactNode;
   lang: Language;
-  i18n: I18n;
-  onLanguageSwitch: (lang: Language) => void;
-  onThemeToggle: () => void;
-  theme: string;
+  i18n: Pick<I18n, "nav" | "footer">;
+  socials: Profile["socials"] | null;
+  fortunes: string[];
 }
 
-export const Layout = ({
-  children,
-  lang,
-  i18n,
-  onLanguageSwitch,
-  onThemeToggle,
-  theme,
-}: LayoutProps) => {
+export const Layout = ({ children, lang, i18n, socials, fortunes }: LayoutProps) => {
   useEffect(() => {
     document.documentElement.lang = lang;
   }, [lang]);
 
   return (
     <div className="app">
-      <Header
-        lang={lang}
-        i18n={i18n}
-        onLanguageSwitch={onLanguageSwitch}
-        onThemeToggle={onThemeToggle}
-        theme={theme}
-      />
+      <Header lang={lang} i18n={i18n} socials={socials} />
       <main className="main">{children}</main>
-      <Footer lang={lang} i18n={i18n} />
+      <Footer i18n={i18n} fortunes={fortunes} />
     </div>
   );
 };

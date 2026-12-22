@@ -1,32 +1,16 @@
-import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link } from "react-router";
 import type { FeaturedProject, I18n, Language } from "../types";
-import { getDataUrl } from "../utils/path";
+import { localizePath } from "../utils/langPath";
 import { pickLang } from "../utils/pickLang";
 
 interface FeaturedProjectsProps {
-  i18n: I18n | null;
+  i18n: Pick<I18n, "projects">;
+  projects: FeaturedProject[];
   lang: Language;
 }
 
-export const FeaturedProjects = ({ i18n, lang }: FeaturedProjectsProps) => {
-  const [projects, setProjects] = useState<FeaturedProject[]>([]);
-
-  useEffect(() => {
-    const loadFeatured = async () => {
-      try {
-        const response = await fetch(getDataUrl("featured.json"));
-        if (!response.ok) throw new Error(`Failed to load featured: ${response.status}`);
-        const data = await response.json();
-        setProjects(data.featured ?? []);
-      } catch (error) {
-        console.error("Failed to load featured projects:", error);
-      }
-    };
-    void loadFeatured();
-  }, []);
-
-  if (!i18n || projects.length === 0) return null;
+export const FeaturedProjects = ({ i18n, projects, lang }: FeaturedProjectsProps) => {
+  if (projects.length === 0) return null;
 
   const ja = lang === "ja";
 
@@ -79,7 +63,7 @@ export const FeaturedProjects = ({ i18n, lang }: FeaturedProjectsProps) => {
                   )}
                   {project.link &&
                     (project.link_internal ? (
-                      <Link to={project.link} className="featured-link">
+                      <Link to={localizePath(project.link, lang)} className="featured-link">
                         {linkLabel}
                       </Link>
                     ) : (

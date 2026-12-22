@@ -1,5 +1,6 @@
+import { env } from 'node:process'
 import { defineConfig } from 'vite-plus'
-import react from '@vitejs/plugin-react'
+import { reactRouter } from '@react-router/dev/vite'
 
 export default defineConfig({
   staged: {
@@ -20,6 +21,7 @@ export default defineConfig({
       "builtin": true
     },
     "ignorePatterns": [
+      ".react-router",
       "dist"
     ],
     "overrides": [
@@ -122,6 +124,19 @@ export default defineConfig({
           "es2020": true,
           "browser": true
         }
+      },
+      // ルートモジュールはコンポーネントと一緒に loader などを export する決まり
+      {
+        "files": ["src/root.tsx", "src/routes/**/*.tsx"],
+        "rules": {
+          "react/only-export-components": [
+            "error",
+            {
+              "allowConstantExport": true,
+              "allowExportNames": ["loader", "clientLoader"]
+            }
+          ]
+        }
       }
     ],
     "options": {
@@ -129,23 +144,14 @@ export default defineConfig({
       "typeCheck": true
     }
   },
-  plugins: [react()],
+  // ルートのビルド用プラグインは vitest では動かないので外す
+  plugins: [env.VITEST ? [] : reactRouter()],
   base: '/',
   build: {
-    outDir: 'dist',
     sourcemap: false,
     minify: 'oxc',
     cssCodeSplit: true,
     cssMinify: true,
-    rollupOptions: {
-      output: {
-        manualChunks(id) {
-          if (['react', 'react-dom', 'react-router-dom'].some(pkg => id.includes(`/node_modules/${pkg}/`))) {
-            return 'vendor';
-          }
-        },
-      },
-    },
   },
   server: {
     port: 3000,

@@ -68,6 +68,13 @@ export interface Skill {
   items: string[];
 }
 
+export interface Principle {
+  title: string;
+  title_ja?: string;
+  description: string;
+  description_ja?: string;
+}
+
 export interface FeaturedProject {
   id: string;
   title: string;
@@ -136,7 +143,8 @@ interface InfraWorkloadBase {
   variant?: InfraWorkloadVariant;
   /** Short caption shown inside the architecture diagram. */
   caption: string;
-  caption_en: string;
+  /** Absent on prerendered Japanese pages, like every other `*_en` field. */
+  caption_en?: string;
   os?: string;
   purpose?: string;
   purpose_en?: string;
@@ -196,6 +204,16 @@ export interface InfraNode {
   workloads: InfraWorkload[];
 }
 
+/** The part of the inventory the hero board and stats need. */
+export interface ClusterSummary {
+  infrastructure: {
+    nodes: (Pick<InfraNode, "id" | "kind" | "name"> & {
+      hardware: Pick<InfraHardware, "cores" | "memGiB">;
+      workloads: Pick<InfraWorkload, "kind" | "vmid" | "name" | "status">[];
+    })[];
+  };
+}
+
 export interface InfraRoadmapPhase {
   status: string;
   status_en?: string;
@@ -250,7 +268,7 @@ export interface InfraDiagramLegendRow {
   /** Glyph shown at the start of the row; resolved by the icon font. */
   icon: string;
   text: string;
-  text_en: string;
+  text_en?: string;
 }
 
 export interface InfrastructureData {

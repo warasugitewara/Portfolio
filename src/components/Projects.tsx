@@ -3,7 +3,7 @@ import type { I18n, GitHubRepo, Language } from "../types";
 import { fetchGitHubRepos, type GitHubRepoRaw } from "../utils/githubRepos";
 
 interface ProjectsProps {
-  i18n: I18n | null;
+  i18n: Pick<I18n, "projects"> | null;
   lang: Language;
 }
 

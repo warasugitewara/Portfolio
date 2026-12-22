@@ -1,19 +1,22 @@
-import { Link, useLocation } from "react-router-dom";
-import type { I18n } from "../types";
+import { Link, useLocation } from "react-router";
+import type { I18n, Language } from "../types";
+import { localizePath } from "../utils/langPath";
 import { missingCommand } from "../utils/missingCommand";
 
 interface NotFoundPageProps {
-  i18n: I18n;
+  i18n: Pick<I18n, "notFound">;
+  lang: Language;
 }
 
 /** 404 page: the missing path, read back as a shell command that doesn't exist. */
-export const NotFoundPage = ({ i18n }: NotFoundPageProps) => {
+export const NotFoundPage = ({ i18n, lang }: NotFoundPageProps) => {
   const { pathname } = useLocation();
   const command = missingCommand(pathname);
   const t = i18n.notFound;
 
   return (
     <section className="not-found" aria-labelledby="not-found-title">
+      <title>404 - warasugi</title>
       <h2 id="not-found-title" className="not-found__title">
         404 — {t?.title ?? "Not Found"}
       </h2>
@@ -33,10 +36,10 @@ export const NotFoundPage = ({ i18n }: NotFoundPageProps) => {
       </div>
       <p className="not-found__hint">{t?.hint}</p>
       <nav className="not-found__links" aria-label={t?.linksLabel}>
-        <Link to="/" className="not-found__link">
+        <Link to={localizePath("/", lang)} className="not-found__link">
           cd ~ <span className="not-found__link-note"># {t?.home}</span>
         </Link>
-        <Link to="/infrastructure" className="not-found__link">
+        <Link to={localizePath("/infrastructure", lang)} className="not-found__link">
           cd ~/infrastructure <span className="not-found__link-note"># {t?.infrastructure}</span>
         </Link>
       </nav>

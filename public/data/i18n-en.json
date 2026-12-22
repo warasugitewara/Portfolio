@@ -122,7 +122,7 @@
     "dgmBackup": " Backup",
     "dgmBackup1": "• Google Drive cloud",
     "dgmBackup2": "• USB cold backup",
-    "dgmBackup3": "• Proxmox VM backup",
+    "dgmBackup3": "• Scheduled restic backups",
     "dgmBackup4": "• W-dev-pc: snapper + btrbk",
     "dgmSecurity": " Security",
     "dgmSecurity1": "• OPNsense FW + segmentation",

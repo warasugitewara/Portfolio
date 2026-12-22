@@ -27,9 +27,6 @@ const isRecord = (value: unknown): value is Record<string, unknown> =>
 const isI18n = (value: unknown): value is I18n =>
   isRecord(value) && REQUIRED_SECTIONS.every((section) => isRecord(value[section]));
 
-export const resolveStoredLanguage = (value: string | null, fallback: Language): Language =>
-  value === "ja" || value === "en" ? value : fallback;
-
 const fetchI18n = async (
   lang: Language,
   basePath: string,

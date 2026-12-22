@@ -4,9 +4,9 @@
   "version": "2.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vp dev",
-    "build": "tsc -b && vp build",
-    "preview": "vp preview",
+    "dev": "react-router dev",
+    "build": "tsc -b && react-router build",
+    "preview": "bun run server.ts",
     "lint": "vp lint .",
     "test": "vp test",
     "type-check": "tsc -b --noEmit",
@@ -17,14 +17,14 @@
     "hono": "^5.0.4",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "react-router-dom": "^7.18.8",
+    "react-router": "^8.5.5",
     "@hono/bun": "^1.0.2"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
-    "@vitejs/plugin-react": "^6.3.1",
+    "@react-router/dev": "^8.5.5",
     "typescript": "~7.1.2",
     "vite": "npm:@voidzero-dev/vite-plus-core@8.4.4001",
     "vite-plus": "1.11.1"

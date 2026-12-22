@@ -1,8 +1,8 @@
 import type { I18n, Profile } from '../types';
 
 interface AboutProps {
-  i18n: I18n | null;
-  profile: Profile | null;
+  i18n: Pick<I18n, 'about'> | null;
+  profile: Pick<Profile, 'school' | 'credentials' | 'github'> | null;
 }
 
 export const About = ({ i18n, profile }: AboutProps) => {

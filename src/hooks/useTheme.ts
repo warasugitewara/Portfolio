@@ -1,32 +1,28 @@
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 
-type Theme = "light" | "dark";
+export type Theme = "light" | "dark";
 
-export const useTheme = (
-  defaultTheme?: Theme,
-): { theme: Theme; switchTheme: (newTheme: Theme) => void; toggleTheme: () => void } => {
-  const [theme, setTheme] = useState<Theme>(() => {
-    // The blocking script in index.html already applied the persisted theme to
-    // <html data-theme>. Read it back so initial state matches first paint.
-    const applied = document.documentElement.dataset.theme;
-    if (applied === "light" || applied === "dark") return applied;
-    const saved = localStorage.getItem("theme");
-    if (saved === "light" || saved === "dark") return saved;
-    return defaultTheme ?? "dark";
-  });
+// <html data-theme> is the source of truth: the boot script in root.tsx sets it
+// before React starts, so the prerendered markup must not decide it.
+const subscribe = (onChange: () => void) => {
+  const observer = new MutationObserver(onChange);
+  observer.observe(document.documentElement, { attributeFilter: ["data-theme"] });
+  return () => observer.disconnect();
+};
 
-  useEffect(() => {
-    document.documentElement.setAttribute("data-theme", theme);
-  }, [theme]);
+const getTheme = (): Theme =>
+  document.documentElement.dataset.theme === "light" ? "light" : "dark";
 
-  const switchTheme = (newTheme: Theme) => {
-    setTheme(newTheme);
-    localStorage.setItem("theme", newTheme);
-  };
+const getServerTheme = (): Theme => "dark";
+
+export const useTheme = (): { theme: Theme; toggleTheme: () => void } => {
+  const theme = useSyncExternalStore(subscribe, getTheme, getServerTheme);
 
   const toggleTheme = () => {
-    switchTheme(theme === "dark" ? "light" : "dark");
+    const next: Theme = theme === "dark" ? "light" : "dark";
+    document.documentElement.dataset.theme = next;
+    localStorage.setItem("theme", next);
   };
 
-  return { theme, switchTheme, toggleTheme };
+  return { theme, toggleTheme };
 };

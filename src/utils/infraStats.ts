@@ -1,4 +1,4 @@
-import type { InfrastructureData, Profile, ProfileStat } from "../types";
+import type { ClusterSummary, Profile, ProfileStat } from "../types";
 
 export interface InfraStats {
   /** Nodes that form the Proxmox cluster (bare-metal machines excluded). */
@@ -10,7 +10,7 @@ export interface InfraStats {
   vm: number;
 }
 
-export const deriveInfraStats = (infra: InfrastructureData | null): InfraStats | null => {
+export const deriveInfraStats = (infra: ClusterSummary | null): InfraStats | null => {
   const nodes = infra?.infrastructure?.nodes;
   if (!nodes) return null;
   const guests = nodes
@@ -33,8 +33,8 @@ export const deriveInfraStats = (infra: InfrastructureData | null): InfraStats |
  * numbers never flash or disappear.
  */
 export const resolveStats = (
-  profile: Profile | null,
-  infra: InfrastructureData | null,
+  profile: Pick<Profile, "stats" | "credentials"> | null,
+  infra: ClusterSummary | null,
 ): (ProfileStat & { value: string })[] => {
   const stats = deriveInfraStats(infra);
   return (profile?.stats ?? []).map((stat) => {
