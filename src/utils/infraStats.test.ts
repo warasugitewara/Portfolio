@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "vite-plus/test";
 import { deriveInfraStats, resolveStats } from "./infraStats";
 import infraJson from "../../public/data/infrastructure.json";
 import profileJson from "../../public/data/profile.json";

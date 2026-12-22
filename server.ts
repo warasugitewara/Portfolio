@@ -1,5 +1,5 @@
 import { Hono } from 'hono'
-import { serveStatic } from 'hono/bun'
+import { serveStatic } from '@hono/bun'
 import { secureHeaders } from 'hono/secure-headers'
 import { readFile } from 'node:fs/promises'
 import { createGitHubReposProxy } from './githubReposProxy'

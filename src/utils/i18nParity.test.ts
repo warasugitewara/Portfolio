@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "vite-plus/test";
 import ja from "../../public/data/i18n-ja.json";
 import en from "../../public/data/i18n-en.json";
 import infraPageSource from "../pages/InfrastructurePage.tsx?raw";
