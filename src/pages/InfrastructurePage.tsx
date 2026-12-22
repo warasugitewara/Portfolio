@@ -417,7 +417,7 @@ export const InfrastructurePage = ({ i18n, lang, infra, servers }: Infrastructur
                   {t("dgmLegendTitle")}
                 </text>
                 {legendRows.map((row, i) => (
-                  <text key={row.text_en} x="35" y={geo.legendRowY(i)} className="dgm-legend-text">
+                  <text key={row.text} x="35" y={geo.legendRowY(i)} className="dgm-legend-text">
                     <tspan className="dgm-legend-icon">{row.icon}</tspan>{" "}
                     {pickLang(lang, row.text_en ?? row.text, row.text)}
                   </text>
@@ -586,7 +586,14 @@ export const InfrastructurePage = ({ i18n, lang, infra, servers }: Infrastructur
                 </text>
 
                 {/* ── Isolated side ── */}
-                <rect x="520" y="352" width="450" height="108" rx="5" className="net-seg-rect--iso" />
+                <rect
+                  x="520"
+                  y="352"
+                  width="450"
+                  height="108"
+                  rx="5"
+                  className="net-seg-rect--iso"
+                />
                 <text x="745" y="374" textAnchor="middle" className="net-seg-head--iso">
                   {t("netSeg1Head")}
                 </text>
