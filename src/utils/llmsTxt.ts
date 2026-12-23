@@ -10,7 +10,6 @@ const LABELS = {
     home: "Portfolio",
     infrastructure: "Homelab in detail",
     about: "About",
-    location: "Location",
     credentials: "Certifications (Japanese names)",
     accounts: "Accounts",
     projects: "Projects",
@@ -25,7 +24,6 @@ const LABELS = {
     home: "ポートフォリオ",
     infrastructure: "自作鯖構成の詳細",
     about: "プロフィール",
-    location: "住んでいるところ",
     credentials: "資格",
     accounts: "アカウント",
     projects: "プロジェクト",
@@ -39,7 +37,7 @@ const LABELS = {
 
 export interface LlmsTxtData {
   /** Only what the home page shows as well. */
-  profile: Pick<Profile, "name" | "location" | "credentials" | "socials">;
+  profile: Pick<Profile, "name" | "credentials" | "socials">;
   about: Record<Language, I18n["about"]>;
   featured: FeaturedProject[];
   skills: Skill[];
@@ -62,7 +60,6 @@ const section = (data: LlmsTxtData, lang: Language): string[] => {
     "",
     about.description,
     "",
-    `- ${t.location}: ${profile.location}`,
     `- ${t.credentials}: ${(profile.credentials ?? []).join(", ")}`,
     `- ${t.accounts}: [GitHub](${profile.socials.github}), [X](${profile.socials.twitter}), [Discord](${profile.socials.discord})`,
     "",

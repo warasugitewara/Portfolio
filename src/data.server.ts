@@ -51,18 +51,7 @@ export const loadHome = async (lang: Language) => {
       readData<{ room: RoomData }>("room.json"),
       readData<FortuneData>("fortunes.json"),
     ]);
-  const {
-    avatar,
-    location,
-    location_en,
-    school,
-    school_en,
-    github,
-    credentials,
-    credentials_en,
-    stats,
-    socials,
-  } = profile;
+  const { avatar, github, credentials, credentials_en, stats, socials } = profile;
 
   return {
     lang,
@@ -80,10 +69,6 @@ export const loadHome = async (lang: Language) => {
       {
         profile: {
           avatar,
-          location,
-          location_en,
-          school,
-          school_en,
           github,
           credentials,
           credentials_en,
@@ -135,7 +120,7 @@ export const loadInfrastructure = async (lang: Language) => {
 };
 
 export const loadLlmsTxt = async (): Promise<string> => {
-  const [ja, en, { name, location, credentials, socials }, { featured }, { skills }, infra] =
+  const [ja, en, { name, credentials, socials }, { featured }, { skills }, infra] =
     await Promise.all([
       readI18n("ja"),
       readI18n("en"),
@@ -145,7 +130,7 @@ export const loadLlmsTxt = async (): Promise<string> => {
       readData<InfrastructureData>("infrastructure.json"),
     ]);
   return buildLlmsTxt({
-    profile: { name, location, credentials, socials },
+    profile: { name, credentials, socials },
     about: { ja: ja.about, en: en.about },
     featured,
     skills,

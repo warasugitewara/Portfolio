@@ -29,10 +29,8 @@
   },
   "about": {
     "title": "About",
-    "description": "Based in Hokkaido, and headed for a computing-related degree. Focused on lightweight, high-performance systems and CLI tools.",
+    "description": "Focused on lightweight, high-performance systems and CLI tools.",
     "hobby": "Lately I've been learning by playing with my self-hosted server.",
-    "location": "Based in",
-    "school": "Education",
     "credentials": "Certifications"
   },
   "skills": {

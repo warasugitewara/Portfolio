@@ -51,11 +51,7 @@ export interface Profile {
   fullName: string;
   avatar: string;
   bio: string;
-  location: string;
-  location_en?: string;
   github: string;
-  school: string;
-  school_en?: string;
   credentials?: string[];
   credentials_en?: string[];
   stats?: ProfileStat[];

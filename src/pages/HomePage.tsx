@@ -31,16 +31,7 @@ interface HomePageProps {
   lang: Language;
   profile: Pick<
     Profile,
-    | "avatar"
-    | "location"
-    | "location_en"
-    | "school"
-    | "school_en"
-    | "github"
-    | "credentials"
-    | "credentials_en"
-    | "stats"
-    | "socials"
+    "avatar" | "github" | "credentials" | "credentials_en" | "stats" | "socials"
   >;
   infra: ClusterSummary;
   room: RoomData;
