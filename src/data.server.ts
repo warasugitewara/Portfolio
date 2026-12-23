@@ -39,18 +39,30 @@ export const loadSite = async (lang: Language) => {
 };
 
 export const loadHome = async (lang: Language) => {
-  const [i18n, profile, infra, setup, skills, philosophy, featured, room, fortunes] = await Promise.all([
-    readI18n(lang),
-    readData<Profile>("profile.json"),
-    readData<InfrastructureData>("infrastructure.json"),
-    readData<SetupData>("setup.json"),
-    readData<{ skills: Skill[] }>("skills.json"),
-    readData<{ philosophy: { principles: Principle[] } }>("philosophy.json"),
-    readData<{ featured: FeaturedProject[] }>("featured.json"),
-    readData<{ room: RoomData }>("room.json"),
-    readData<FortuneData>("fortunes.json"),
-  ]);
-  const { avatar, location, school, github, credentials, stats, socials } = profile;
+  const [i18n, profile, infra, setup, skills, philosophy, featured, room, fortunes] =
+    await Promise.all([
+      readI18n(lang),
+      readData<Profile>("profile.json"),
+      readData<InfrastructureData>("infrastructure.json"),
+      readData<SetupData>("setup.json"),
+      readData<{ skills: Skill[] }>("skills.json"),
+      readData<{ philosophy: { principles: Principle[] } }>("philosophy.json"),
+      readData<{ featured: FeaturedProject[] }>("featured.json"),
+      readData<{ room: RoomData }>("room.json"),
+      readData<FortuneData>("fortunes.json"),
+    ]);
+  const {
+    avatar,
+    location,
+    location_en,
+    school,
+    school_en,
+    github,
+    credentials,
+    credentials_en,
+    stats,
+    socials,
+  } = profile;
 
   return {
     lang,
@@ -66,7 +78,18 @@ export const loadHome = async (lang: Language) => {
     },
     ...localize(
       {
-        profile: { avatar, location, school, github, credentials, stats, socials },
+        profile: {
+          avatar,
+          location,
+          location_en,
+          school,
+          school_en,
+          github,
+          credentials,
+          credentials_en,
+          stats,
+          socials,
+        },
         setup: setup.setup.groups,
         skills: skills.skills,
         principles: philosophy.philosophy.principles,

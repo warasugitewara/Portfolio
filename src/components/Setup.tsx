@@ -21,7 +21,7 @@ export const Setup = ({ i18n, groups, lang }: SetupProps) => {
               {pickLang(lang, group.label_en ?? group.label, group.label)}
             </dt>
             <dd className="setup__items">
-              {group.items.map((item) => (
+              {(lang === "en" ? (group.items_en ?? group.items) : group.items).map((item) => (
                 <span key={item} className="setup__item">
                   {item}
                 </span>

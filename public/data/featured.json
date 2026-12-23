@@ -294,7 +294,7 @@
       ],
       "tech": [
         "Python",
-        "discord.py",
+        "disnake",
         "Uptime Kuma"
       ],
       "link": "https://github.com/warasugitewara/JP-MuseHeart-MusicBot",

@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import type { I18n, GitHubRepo, Language } from "../types";
-import { fetchGitHubRepos, type GitHubRepoRaw } from "../utils/githubRepos";
+import { fetchGitHubRepos, lastActivityAt, type GitHubRepoRaw } from "../utils/githubRepos";
+import { hasJapanese } from "../utils/japaneseText";
 
 interface ProjectsProps {
   i18n: Pick<I18n, "projects"> | null;
@@ -44,11 +45,13 @@ export const Projects = ({ i18n, lang }: ProjectsProps) => {
     const locale = lang === "ja" ? "ja-JP" : "en-US";
     return rawRepos.map((repo) => ({
       name: repo.name,
-      description: repo.description ?? "",
+      // GitHub descriptions are written in Japanese; the English page leaves those out.
+      description:
+        lang === "en" && hasJapanese(repo.description ?? "") ? "" : (repo.description ?? ""),
       url: repo.html_url,
       language: repo.language ?? "",
       stars: repo.stargazers_count,
-      updated: new Date(repo.updated_at).toLocaleDateString(locale),
+      updated: new Date(lastActivityAt(repo)).toLocaleDateString(locale),
       pinned: false,
     }));
   }, [rawRepos, lang]);

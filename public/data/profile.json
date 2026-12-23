@@ -4,14 +4,23 @@
   "avatar": "https://avatars.githubusercontent.com/warasugitewara?v=4",
   "bio": "CLI-focused engineer | Paper plugins · Discord bots · Android apps | Homelab & infrastructure enthusiast",
   "location": "北海道 (Hokkaido)",
+  "location_en": "Hokkaido, Japan",
   "github": "https://github.com/warasugitewara",
   "school": "情報系の大学に進学決定（2027年春から）",
+  "school_en": "Admitted to a university to study information science (starting spring 2027)",
   "credentials": [
     "第二種電気工事士",
     "丙種危険物取扱者",
     "ガス溶接技能講習 修了",
     "文章能力検定３級",
     "計算技術検定３級"
+  ],
+  "credentials_en": [
+    "Second-Class Electrician",
+    "Hazardous Materials Handler (Class Hei)",
+    "Gas Welding Skills Course (completed)",
+    "Japanese Writing Skills Test, Grade 3",
+    "Calculation Skills Test, Grade 3"
   ],
   "stats": [
     {

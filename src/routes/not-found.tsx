@@ -2,41 +2,38 @@ import { useLoaderData } from "react-router";
 import type { ClientLoaderFunctionArgs } from "react-router";
 import { Layout } from "../components/Layout";
 import { NotFoundPage } from "../pages/NotFoundPage";
-import type { FortuneData, Profile } from "../types";
-import { loadI18nWithFallback } from "../utils/i18n";
+import type { I18n, Language } from "../types";
 import { langFromPath } from "../utils/langPath";
-import { getDataUrl } from "../utils/path";
+// Bundled into this route's chunk at build time, so the 404 page needs no extra
+// requests after its script has loaded. Only the parts this page shows are used.
+import {
+  nav as navJa,
+  footer as footerJa,
+  notFound as notFoundJa,
+} from "../../public/data/i18n-ja.json";
+import {
+  nav as navEn,
+  footer as footerEn,
+  notFound as notFoundEn,
+} from "../../public/data/i18n-en.json";
+import { socials } from "../../public/data/profile.json";
+import { fortunes } from "../../public/data/fortunes.json";
 
-/** Header links and footer lines are extras: the 404 page still works without them. */
-const fetchOptional = async <T,>(file: string, signal: AbortSignal): Promise<T | null> => {
-  try {
-    const response = await fetch(getDataUrl(file), { signal });
-    if (!response.ok) throw new Error(`Failed to load ${file}: ${response.status}`);
-    return (await response.json()) as T;
-  } catch (error) {
-    console.error(`Failed to load ${file}:`, error);
-    return null;
-  }
+type NotFoundText = Pick<I18n, "nav" | "footer" | "notFound">;
+
+const TEXT: Record<Language, NotFoundText> = {
+  ja: { nav: navJa, footer: footerJa, notFound: notFoundJa },
+  en: { nav: navEn, footer: footerEn, notFound: notFoundEn },
 };
 
-// Unknown URLs cannot be prerendered, so this page alone loads its data in the browser.
-export const clientLoader = async ({ request, url }: ClientLoaderFunctionArgs) => {
-  const { signal } = request;
-  const [{ i18n, lang }, profile, fortunes] = await Promise.all([
-    loadI18nWithFallback({
-      requestedLang: langFromPath(url.pathname),
-      defaultLang: "ja",
-      basePath: import.meta.env.BASE_URL,
-      signal,
-    }),
-    fetchOptional<Profile>("profile.json", signal),
-    fetchOptional<FortuneData>("fortunes.json", signal),
-  ]);
+// Unknown URLs cannot be prerendered, so the language comes from the URL in the browser.
+export const clientLoader = ({ url }: ClientLoaderFunctionArgs) => {
+  const lang = langFromPath(url.pathname);
   return {
     lang,
-    i18n,
-    socials: profile?.socials ?? null,
-    fortunes: (fortunes?.fortunes ?? []).map((fortune) => fortune[lang]),
+    i18n: TEXT[lang],
+    socials,
+    fortunes: fortunes.map((fortune) => fortune[lang]),
   };
 };
 
