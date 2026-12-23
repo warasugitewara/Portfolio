@@ -30,6 +30,8 @@
     "githubReposProxy.ts",
     "githubReposProxy.test.ts",
     "liveStatus.ts",
-    "liveStatus.test.ts"
+    "liveStatus.test.ts",
+    "sky.ts",
+    "sky.test.ts"
   ]
 }

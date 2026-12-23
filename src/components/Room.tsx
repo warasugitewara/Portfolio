@@ -65,7 +65,7 @@ export const Room = ({ i18n, room, infra, fortunes, lang }: RoomProps) => {
   const nodeOf = (object: RoomObject) => nodes.find((node) => node.id === object.node);
   const labelOf = (object: RoomObject) =>
     pickLang(lang, object.label_en ?? object.label, object.label);
-  const lampLabel = theme === "dark" ? t.toDay : t.toNight;
+  const lampLabel = theme === "dark" ? t.toLight : t.toDark;
 
   const open = (id: string) => {
     setOpenId((current) => (current === id ? null : id));

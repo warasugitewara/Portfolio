@@ -47,26 +47,23 @@ export const createLiveStatus = ({ read, listed, now = Date.now }: LiveStatusOpt
     }
   };
 
-  const get = async (): Promise<Response> => {
+  /** The current state, or null when there is none. */
+  const get = async (): Promise<LiveStatus | null> => {
     if (now() - checkedAt >= RECHECK_MS) {
       checkedAt = now();
       checking = check();
     }
     await checking;
 
-    const headers = { "Cache-Control": "no-store" };
-    if (!latest || Math.abs(now() / 1000 - latest.at) > MAX_AGE_S) {
-      return new Response(null, { status: 204, headers });
-    }
+    if (!latest || Math.abs(now() / 1000 - latest.at) > MAX_AGE_S) return null;
     const { guests, host } = latest;
     const { cpu, days, temp, ups } = host;
     // Field by field: whatever else the file may hold stays here.
-    const body: LiveStatus = {
+    return {
       guests: Object.fromEntries(ids.flatMap((id) => (guests[id] ? [[id, guests[id]]] : []))),
       busy,
       host: { cpu, days, temp, ups },
     };
-    return Response.json(body, { headers });
   };
 
   return { get };

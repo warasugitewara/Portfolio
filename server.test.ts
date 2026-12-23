@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vite-plus/test";
+import { afterEach, describe, expect, it, vi } from "vite-plus/test";
 
 Reflect.set(globalThis, "Bun", {
   write: async () => 0,
@@ -20,11 +20,30 @@ describe("API fallback", () => {
 });
 
 describe("live status", () => {
-  it("answers without a body while the host has not handed over a state", async () => {
+  const NOON = new Date("2026-12-24T12:00:00+09:00");
+  const MIDNIGHT = new Date("2026-12-24T00:00:00+09:00");
+
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
+  it("knows the sky even while the host has not handed over a state", async () => {
+    vi.useFakeTimers({ now: NOON, toFake: ["Date"] });
     const response = await app.request("/api/live");
 
-    expect(response.status).toBe(204);
     expect(response.headers.get("cache-control")).toBe("no-store");
+    await expect(response.json()).resolves.toEqual({ sky: "day", machines: null });
+  });
+
+  it.each([
+    [NOON, "day"],
+    [MIDNIGHT, "night"],
+  ])("writes the sky of %s into every page", async (now, sky) => {
+    vi.useFakeTimers({ now, toFake: ["Date"] });
+    for (const path of ["/", "/en", "/infrastructure", "/en/infrastructure", "/does-not-exist"]) {
+      const html = await (await app.request(path)).text();
+      expect(html.match(/data-sky="\w+"/g), path).toEqual([`data-sky="${sky}"`]);
+    }
   });
 });
 

@@ -2,6 +2,7 @@ import { useLayoutEffect } from "react";
 import { Link, useLocation } from "react-router";
 import errorText from "../error-text.json";
 import { langFromPath, localizePath } from "../utils/langPath";
+import { restoreSky } from "../utils/sky";
 import { RecoveryLinks } from "./RecoveryLinks";
 import "../styles/room.css";
 
@@ -13,8 +14,9 @@ export const ErrorPage = () => {
   const lang = langFromPath(useLocation().pathname);
   const t = errorText[lang];
 
-  // Switching to the error page mounts <html> again, which resets the theme.
+  // Switching to the error page mounts <html> again, which resets the theme and the sky.
   useLayoutEffect(() => {
+    restoreSky();
     try {
       if (localStorage.getItem("theme") === "light") {
         document.documentElement.dataset.theme = "light";

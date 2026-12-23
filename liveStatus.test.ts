@@ -34,11 +34,8 @@ describe("live status", () => {
         node: "secret",
       }),
     );
-    const response = await live.get();
 
-    expect(response.status).toBe(200);
-    expect(response.headers.get("cache-control")).toBe("no-store");
-    await expect(response.json()).resolves.toEqual({
+    await expect(live.get()).resolves.toEqual({
       guests: { "101": "stopped", "103": "running" },
       busy: false,
       host: { cpu: 12, days: 38 },
@@ -47,34 +44,28 @@ describe("live status", () => {
 
   it("reads the file once for a burst of visitors", async () => {
     const { read, live } = setup(snapshot());
-    const responses = await Promise.all([live.get(), live.get(), live.get()]);
+    const answers = await Promise.all([live.get(), live.get(), live.get()]);
 
     expect(read).toHaveBeenCalledTimes(1);
-    expect(responses.map(({ status }) => status)).toEqual([200, 200, 200]);
+    expect(answers.map((answer) => answer?.host.cpu)).toEqual([12, 12, 12]);
   });
 
   it("wakes the cat at 60% and lets it sleep below 45%", async () => {
     const { live, next } = setup(snapshot({ busiest: 59 }));
-    const busy = [await (await live.get()).json()];
+    const busy = [(await live.get())?.busy];
     for (const [i, busiest] of [60, 50, 44, 50].entries()) {
-      busy.push(await (await next(snapshot({ at: AT + 60 * (i + 1), busiest }))).json());
+      busy.push((await next(snapshot({ at: AT + 60 * (i + 1), busiest })))?.busy);
     }
-    expect(busy.map((body) => (body as { busy: boolean }).busy)).toEqual([
-      false,
-      true,
-      true,
-      false,
-      false,
-    ]);
+    expect(busy).toEqual([false, true, true, false, false]);
   });
 
   it("keeps the last state through a broken file, but not for long", async () => {
     const { clock, live, next } = setup(snapshot());
     await live.get();
 
-    expect((await next('{"at": 17')).status).toBe(200);
+    expect(await next('{"at": 17')).not.toBeNull();
     clock.value = (AT + 181) * 1000;
-    expect((await live.get()).status).toBe(204);
+    expect(await live.get()).toBeNull();
   });
 
   it.each([
@@ -84,9 +75,7 @@ describe("live status", () => {
     ["an impossible number", async () => snapshot({ host: { cpu: 1200, days: 1 } })],
   ])("has nothing to tell with %s", async (_label, read) => {
     const live = createLiveStatus({ read, listed: [101], now: () => AT * 1000 });
-    const response = await live.get();
 
-    expect(response.status).toBe(204);
-    await expect(response.text()).resolves.toBe("");
+    expect(await live.get()).toBeNull();
   });
 });

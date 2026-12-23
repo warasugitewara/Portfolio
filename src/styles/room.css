@@ -6,7 +6,11 @@
 
 .room-view {
   overflow: hidden;
-  background: var(--room-wall);
+  background: #2a2350;
+}
+
+[data-sky="day"] .room-view {
+  background: #eec6a8;
 }
 
 .room-scene {
@@ -15,6 +19,14 @@
   max-width: 1920px;
   margin: 0 auto;
   aspect-ratio: 480 / 256;
+  /* Labels and frames lie on the picture, so they follow it and not the theme. */
+  --color-accent: #ffd86b;
+  --color-on-accent: #2a2350;
+}
+
+[data-sky="day"] .room-scene {
+  --color-accent: #a8321f;
+  --color-on-accent: #fff;
 }
 
 .room-scene > img {
@@ -26,11 +38,11 @@
 }
 
 .room-scene__day,
-[data-theme="light"] .room-scene__night {
+[data-sky="day"] .room-scene__night {
   display: none;
 }
 
-[data-theme="light"] .room-scene__day {
+[data-sky="day"] .room-scene__day {
   display: block;
 }
 
@@ -183,7 +195,7 @@
   height: 2.4%;
 }
 
-[data-theme="light"] :is(.room-snow__mullion, .room-snow__rail) {
+[data-sky="day"] :is(.room-snow__mullion, .room-snow__rail) {
   background: #8a5a48;
 }
 
@@ -380,7 +392,7 @@
   animation: cat-asleep 9s steps(1) infinite;
 }
 
-[data-theme="light"] .cat-scene__picture {
+[data-sky="day"] .cat-scene__picture {
   background-image: url("../assets/room/cat-day.png");
 }
 
@@ -480,7 +492,7 @@
   animation: cat-unplugged 1.1s steps(1) infinite;
 }
 
-[data-theme="light"] .cat-scene--unplugged .cat-scene__picture {
+[data-sky="day"] .cat-scene--unplugged .cat-scene__picture {
   background-image: url("../assets/room/unplugged-day.png");
 }
 

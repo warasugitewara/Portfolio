@@ -1,10 +1,11 @@
 import { useSyncExternalStore } from "react";
 import type { LiveStatus } from "../utils/liveStatus";
 import { createLiveStore } from "../utils/liveStore";
+import { showSky } from "../utils/sky";
 
 const POLL_MS = 60 * 1000;
 
-const store = createLiveStore({ fetchFn: (url) => fetch(url) });
+const store = createLiveStore({ fetchFn: (url) => fetch(url), onSky: showSky });
 
 const refreshIfVisible = () => {
   if (!document.hidden) void store.refresh();

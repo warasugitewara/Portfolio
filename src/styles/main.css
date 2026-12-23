@@ -51,7 +51,6 @@
   --color-text-secondary: #cdc2e4;
   --color-alert: #ff9d8f;
   --color-on-accent: #2a2350;
-  --room-wall: #2a2350;
 
   /* Derived surfaces & borders */
   --color-surface-elev: #211b47;
@@ -87,7 +86,6 @@
   --color-text-secondary: #694b5f;
   --color-alert: #a8321f;
   --color-on-accent: #fff;
-  --room-wall: #eec6a8;
 
   /* Derived surfaces & borders */
   --color-surface-elev: #fffaf4;

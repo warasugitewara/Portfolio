@@ -34,7 +34,7 @@ systemctl daemon-reload
 systemctl enable --now portfolio-live.timer
 ```
 
-CT の中で `curl -s http://127.0.0.1:3000/api/live` が JSON を返せば動いている。
+CT の中で `curl -s http://127.0.0.1:3000/api/live` の `machines` が `null` でなければ動いている。
 
 - ポートフォリオの CT が 103 でないときは、`systemctl edit portfolio-live.service` で
   `[Service]` に `Environment=PORTFOLIO_CT=番号` を足す。
@@ -46,8 +46,21 @@ CT の中で `curl -s http://127.0.0.1:3000/api/live` が JSON を返せば動�
 systemctl disable --now portfolio-live.timer
 ```
 
-ファイルが 3 分更新されないと `/api/live` は空（204）を返し、ページは `infrastructure.json` に
+ファイルが 3 分更新されないと `/api/live` の `machines` は `null` になり、ページは `infrastructure.json` に
 書いてある状態に戻る。ホストが答えないときも同じ。
+
+## 部屋の昼と夜
+
+絵の昼夜は、サイトのサーバーが日の出と日の入りを計算して決める。Dell の設定が無くても動く。
+場所を変えるときは、CT の中で次のように置く（`緯度,経度`、整数に丸めて使う）。無ければ東京。
+
+```bash
+mkdir -p /etc/systemd/system/portfolio.service.d
+printf '[Service]\nEnvironment=PORTFOLIO_SKY=36,140\n' > /etc/systemd/system/portfolio.service.d/sky.conf
+systemctl daemon-reload && systemctl restart portfolio.service
+```
+
+昼夜が変わる時刻からおおよその場所は計算できるので、値は粗いままにする。
 
 ## 決まりごと
 
