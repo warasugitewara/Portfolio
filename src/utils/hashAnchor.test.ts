@@ -4,8 +4,9 @@ import { keepSectionInView, sectionIdFromHash } from "./hashAnchor";
 const fakeEnv = () => {
   let height = 1000;
   let resize: (() => void) | null = null;
+  let settled: (() => void) | null = null;
   const listeners = new Map<string, () => void>();
-  let timer: (() => void) | null = null;
+  const timers = new Map<number, () => void>();
   const scrollIntoView = vi.fn();
   const env = {
     getElementById: vi.fn((id: string) => (id === "contact" ? { scrollIntoView } : null)),
@@ -20,11 +21,15 @@ const fakeEnv = () => {
       listeners.set(type, listener);
       return () => listeners.delete(type);
     },
-    setTimer: (callback: () => void) => {
-      timer = callback;
+    onSettled: (callback: () => void) => {
+      settled = callback;
       return () => {
-        timer = null;
+        settled = null;
       };
+    },
+    setTimer: (callback: () => void, ms: number) => {
+      timers.set(ms, callback);
+      return () => timers.delete(ms);
     },
   };
   return {
@@ -35,7 +40,10 @@ const fakeEnv = () => {
       resize?.();
     },
     fire: (type: string) => listeners.get(type)?.(),
-    timeout: () => timer?.(),
+    settle: () => settled?.(),
+    /** Runs the timer set for `ms`, if it is still pending. */
+    elapse: (ms: number) => timers.get(ms)?.(),
+    pendingTimers: () => [...timers.keys()].sort((a, b) => a - b),
     listenerCount: () => listeners.size,
   };
 };
@@ -67,6 +75,30 @@ describe("keepSectionInView", () => {
     expect(page.scrollIntoView).toHaveBeenCalledWith({ block: "start", behavior: "instant" });
   });
 
+  it("keeps watching past the GitHub list's 10-second timeout until it settles", () => {
+    const page = fakeEnv();
+    keepSectionInView("#contact", page.env);
+
+    // Nothing stops it before the last-resort limit, which is longer than 10 s.
+    expect(page.pendingTimers()).toEqual([15_000]);
+    page.grow(800);
+    expect(page.scrollIntoView).toHaveBeenCalledTimes(1);
+  });
+
+  it("stops shortly after the list above has settled", () => {
+    const page = fakeEnv();
+    keepSectionInView("#contact", page.env);
+
+    page.settle();
+    page.grow(300); // the list's own layout, right after it settles
+    expect(page.scrollIntoView).toHaveBeenCalledTimes(1);
+
+    page.elapse(500);
+    page.grow(800);
+    expect(page.scrollIntoView).toHaveBeenCalledTimes(1);
+    expect(page.listenerCount()).toBe(0);
+  });
+
   it("stops once the reader scrolls on their own", () => {
     const page = fakeEnv();
     keepSectionInView("#contact", page.env);
@@ -78,11 +110,11 @@ describe("keepSectionInView", () => {
     expect(page.listenerCount()).toBe(0);
   });
 
-  it("stops after the time limit", () => {
+  it("stops at the last-resort limit", () => {
     const page = fakeEnv();
     keepSectionInView("#contact", page.env);
 
-    page.timeout();
+    page.elapse(15_000);
     page.grow(800);
 
     expect(page.scrollIntoView).not.toHaveBeenCalled();

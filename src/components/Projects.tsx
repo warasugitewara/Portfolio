@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import type { I18n, GitHubRepo, Language } from "../types";
 import { fetchGitHubRepos, lastActivityAt, type GitHubRepoRaw } from "../utils/githubRepos";
 import { hasJapanese } from "../utils/japaneseText";
+import { PROJECTS_SETTLED_EVENT } from "../utils/hashAnchor";
 
 interface ProjectsProps {
   i18n: Pick<I18n, "projects"> | null;
@@ -40,6 +41,11 @@ export const Projects = ({ i18n, lang }: ProjectsProps) => {
       controller.abort();
     };
   }, [retryKey]);
+
+  // Tell a page opened at /#section that the list above it has stopped growing.
+  useEffect(() => {
+    if (status !== "loading") window.dispatchEvent(new Event(PROJECTS_SETTLED_EVENT));
+  }, [status]);
 
   const repos = useMemo<GitHubRepo[]>(() => {
     const locale = lang === "ja" ? "ja-JP" : "en-US";

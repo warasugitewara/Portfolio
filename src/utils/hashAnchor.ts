@@ -5,10 +5,19 @@
  * would otherwise be left wherever the section used to be.
  *
  * It re-aligns only when the page's height changes, and stops at the first sign
- * that the reader is scrolling on their own, or after `maxMs`.
+ * that the reader is scrolling on their own, shortly after the content above has
+ * settled (see PROJECTS_SETTLED_EVENT), or after `maxMs` as a last resort.
  */
 
+/** Fired on window once the GitHub list has loaded, come back empty or failed. */
+export const PROJECTS_SETTLED_EVENT = "portfolio:projects-settled";
+
 const READER_EVENTS = ["wheel", "touchstart", "keydown", "pointerdown"] as const;
+
+/** Longer than the GitHub list's own 10-second timeout. */
+const MAX_MS = 15_000;
+/** Time for the layout to finish after the list has settled. */
+const SETTLE_GRACE_MS = 500;
 
 interface HashAnchorEnv {
   getElementById: (
@@ -17,6 +26,7 @@ interface HashAnchorEnv {
   pageHeight: () => number;
   observeResize: (callback: () => void) => () => void;
   addReaderListener: (type: string, listener: () => void) => () => void;
+  onSettled: (callback: () => void) => () => void;
   setTimer: (callback: () => void, ms: number) => () => void;
 }
 
@@ -29,7 +39,11 @@ export const sectionIdFromHash = (hash: string): string | null => {
   }
 };
 
-export const keepSectionInView = (hash: string, env: HashAnchorEnv, maxMs = 5000): (() => void) => {
+export const keepSectionInView = (
+  hash: string,
+  env: HashAnchorEnv,
+  maxMs = MAX_MS,
+): (() => void) => {
   const id = sectionIdFromHash(hash);
   if (!id) return () => {};
 
@@ -41,6 +55,7 @@ export const keepSectionInView = (hash: string, env: HashAnchorEnv, maxMs = 5000
     stopped = true;
     for (const cleanup of cleanups) cleanup();
   };
+  let settling = false;
 
   cleanups.push(
     env.observeResize(() => {
@@ -51,6 +66,13 @@ export const keepSectionInView = (hash: string, env: HashAnchorEnv, maxMs = 5000
     }),
   );
   for (const type of READER_EVENTS) cleanups.push(env.addReaderListener(type, stop));
+  cleanups.push(
+    env.onSettled(() => {
+      if (settling) return;
+      settling = true;
+      cleanups.push(env.setTimer(stop, SETTLE_GRACE_MS));
+    }),
+  );
   cleanups.push(env.setTimer(stop, maxMs));
 
   return stop;
@@ -68,6 +90,10 @@ export const browserHashAnchorEnv = (): HashAnchorEnv => ({
   addReaderListener: (type, listener) => {
     window.addEventListener(type, listener, { passive: true });
     return () => window.removeEventListener(type, listener);
+  },
+  onSettled: (callback) => {
+    window.addEventListener(PROJECTS_SETTLED_EVENT, callback);
+    return () => window.removeEventListener(PROJECTS_SETTLED_EVENT, callback);
   },
   setTimer: (callback, ms) => {
     const id = window.setTimeout(callback, ms);
