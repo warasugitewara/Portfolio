@@ -512,10 +512,41 @@ a:hover {
 /* =========================================================================
    Philosophy
    ========================================================================= */
+/*
+ * Three per row on wide screens, two in the middle, one on phones. A last row
+ * that is not full shares its width instead of leaving an empty slot.
+ */
 .principles-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: var(--space-5) var(--space-7);
+}
+
+.principle-card {
+  grid-column: span 2;
+}
+
+.principle-card:nth-child(3n + 1):nth-last-child(2),
+.principle-card:nth-child(3n + 2):last-child {
+  grid-column: span 3;
+}
+
+.principle-card:nth-child(3n + 1):last-child {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 983px) {
+  .principles-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .principles-grid > .principle-card:nth-child(n):nth-last-child(n) {
+    grid-column: auto;
+  }
+
+  .principles-grid > .principle-card:nth-child(2n + 1):last-child {
+    grid-column: 1 / -1;
+  }
 }
 
 .principle-title {
