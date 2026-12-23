@@ -4,7 +4,7 @@ import { pickLang } from "../utils/pickLang";
 
 interface AboutProps {
   i18n: Pick<I18n, "about">;
-  profile: Pick<Profile, "avatar" | "location" | "school" | "credentials" | "github" | "stats">;
+  profile: Pick<Profile, "avatar" | "credentials" | "credentials_en" | "github" | "stats">;
   /** Live cluster data; the countable stats are derived from it. */
   infra: ClusterSummary;
   lang: Language;
@@ -30,16 +30,12 @@ export const About = ({ i18n, profile, infra, lang }: AboutProps) => {
           <p>{t.hobby}</p>
           <dl className="about-facts">
             <div>
-              <dt>{t.location}</dt>
-              <dd>{profile.location}</dd>
-            </div>
-            <div>
-              <dt>{t.school}</dt>
-              <dd>{profile.school}</dd>
-            </div>
-            <div>
               <dt>{t.credentials}</dt>
-              <dd>{(profile.credentials ?? []).join(lang === "ja" ? "、" : ", ")}</dd>
+              <dd>
+                {lang === "ja"
+                  ? (profile.credentials ?? []).join("、")
+                  : (profile.credentials_en ?? profile.credentials ?? []).join(", ")}
+              </dd>
             </div>
             <div>
               <dt>GitHub</dt>

@@ -13,7 +13,7 @@
     "subtitle": "CLI志向エンジニア | Paper Plugin・Discord Bot・Android | ホームラボ"
   },
   "room": {
-    "title": "北海道の部屋で、\n{nodes}台がずっと起きています。",
+    "title": "この部屋で、\n{nodes}台がずっと起きています。",
     "intro": "warasugi の部屋です。緑のランプ1つが、動いているサービス1つ。気になるものを押すと、何をしているのか、何を作ったのかが分かります。",
     "serverLead": "{role}。動いているサービスは {running} 個、休んでいるのは {stopped} 個。",
     "more": "構成をくわしく見る",
@@ -29,10 +29,8 @@
   },
   "about": {
     "title": "プロフィール",
-    "description": "北海道在住。2027年春から情報系の大学に進みます。軽量で高速なシステムとCLIツール開発に関心があります。",
+    "description": "軽量で高速なシステムとCLIツール開発に関心があります。",
     "hobby": "最近は自作鯖で遊びながら学んでいます。",
-    "location": "住んでいるところ",
-    "school": "学歴",
     "credentials": "資格"
   },
   "skills": {

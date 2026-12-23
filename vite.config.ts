@@ -162,7 +162,7 @@ export default defineConfig({
       '/api/github/repos': {
         target: 'https://api.github.com',
         changeOrigin: true,
-        rewrite: () => '/users/warasugitewara/repos?sort=updated&per_page=12&type=owner',
+        rewrite: () => '/users/warasugitewara/repos?sort=pushed&per_page=12&type=owner',
         headers: {
           'User-Agent': 'warasugi-portfolio',
           Accept: 'application/vnd.github+json',

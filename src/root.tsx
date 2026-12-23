@@ -49,8 +49,22 @@ export const Layout = ({ children }: { children: ReactNode }) => {
   );
 };
 
-/** Shown by the SPA fallback (unknown URLs) until the 404 page has loaded. */
-export const HydrateFallback = () => <div className="loading">Loading...</div>;
+/**
+ * Shown by the SPA fallback (unknown URLs) until the 404 page's script has loaded.
+ * It is the 404 page's own first line, so the swap reads as the terminal starting.
+ */
+export const HydrateFallback = () => (
+  <main className="main">
+    <section className="not-found" aria-busy="true">
+      <div className="not-found__terminal">
+        <p>
+          <span className="not-found__prompt">warasugi@portfolio:~$</span>{" "}
+          <span className="not-found__cursor" aria-hidden="true" />
+        </p>
+      </div>
+    </section>
+  </main>
+);
 
 export const ErrorBoundary = () => <ErrorPage />;
 

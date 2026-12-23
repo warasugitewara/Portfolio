@@ -1,7 +1,7 @@
 import { isGitHubRepoArray } from "./src/utils/githubRepos";
 
 const DEFAULT_URL =
-  "https://api.github.com/users/warasugitewara/repos?sort=updated&per_page=12&type=owner";
+  "https://api.github.com/users/warasugitewara/repos?sort=pushed&per_page=12&type=owner";
 const DEFAULT_TTL_MS = 5 * 60 * 1000;
 const DEFAULT_STALE_TTL_MS = 60 * 60 * 1000;
 

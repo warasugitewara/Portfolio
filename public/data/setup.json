@@ -14,12 +14,14 @@
       {
         "label": "書く・記録する",
         "label_en": "Writing & notes",
-        "items": ["ZenNotes", "Obsidian 形式の Markdown vault", "chezmoi (dotfiles)"]
+        "items": ["ZenNotes", "Obsidian 形式の Markdown vault", "chezmoi (dotfiles)"],
+        "items_en": ["ZenNotes", "Markdown vault (Obsidian format)", "chezmoi (dotfiles)"]
       },
       {
         "label": "AI",
         "label_en": "AI",
-        "items": ["Claude Pro", "Claude Code", "Google AI Plus", "MCP サーバー自作"]
+        "items": ["Claude Pro", "Claude Code", "Google AI Plus", "MCP サーバー自作"],
+        "items_en": ["Claude Pro", "Claude Code", "Google AI Plus", "Self-built MCP servers"]
       },
       {
         "label": "キーボード・3D プリンタ",
@@ -29,7 +31,8 @@
       {
         "label": "音楽制作",
         "label_en": "Music production",
-        "items": ["FL Studio 2026", "Synthesizer V Studio 2 Pro", "MCP で作曲支援 (fLMCP など)"]
+        "items": ["FL Studio 2026", "Synthesizer V Studio 2 Pro", "MCP で作曲支援 (fLMCP など)"],
+        "items_en": ["FL Studio 2026", "Synthesizer V Studio 2 Pro", "Composing with MCP (fLMCP, etc.)"]
       },
       {
         "label": "音・VR",

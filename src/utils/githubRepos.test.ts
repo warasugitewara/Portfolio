@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vite-plus/test";
-import { fetchGitHubRepos, parseGitHubReposResponse } from "./githubRepos";
+import { fetchGitHubRepos, lastActivityAt, parseGitHubReposResponse } from "./githubRepos";
 
 describe("parseGitHubReposResponse", () => {
   it("accepts a successful JSON array response", async () => {
@@ -121,5 +121,42 @@ describe("fetchGitHubRepos", () => {
 
     await expect(fetchGitHubRepos({ signal: controller.signal, fetchFn })).rejects.toThrow();
     expect(fetchFn).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe("lastActivityAt", () => {
+  it("uses the last push, not the last settings change", () => {
+    expect(
+      lastActivityAt({ updated_at: "2026-10-26T18:48:04Z", pushed_at: "2026-12-22T13:23:45Z" }),
+    ).toBe("2026-12-22T13:23:45Z");
+  });
+
+  it("falls back to updated_at for an empty repository", () => {
+    expect(lastActivityAt({ updated_at: "2026-10-26T18:48:04Z", pushed_at: null })).toBe(
+      "2026-10-26T18:48:04Z",
+    );
+    expect(lastActivityAt({ updated_at: "2026-10-26T18:48:04Z" })).toBe("2026-10-26T18:48:04Z");
+  });
+});
+
+describe("parseGitHubReposResponse with pushed_at", () => {
+  it("rejects a pushed_at that is not a string or null", async () => {
+    const response = new Response(
+      JSON.stringify([
+        {
+          fork: false,
+          description: "Portfolio",
+          name: "Portfolio",
+          html_url: "https://github.com/warasugitewara/Portfolio",
+          language: "TypeScript",
+          stargazers_count: 1,
+          updated_at: "2026-07-30T00:00:00Z",
+          pushed_at: 123,
+        },
+      ]),
+      { headers: { "Content-Type": "application/json" } },
+    );
+
+    await expect(parseGitHubReposResponse(response)).rejects.toThrow();
   });
 });

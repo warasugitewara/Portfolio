@@ -6,6 +6,8 @@ export interface GitHubRepoRaw {
   language: string | null;
   stargazers_count: number;
   updated_at: string;
+  /** Last push. Missing on some fixtures and null for an empty repository. */
+  pushed_at?: string | null;
 }
 
 type FetchFn = (input: string, init?: RequestInit) => Promise<Response>;
@@ -14,7 +16,7 @@ type FetchFn = (input: string, init?: RequestInit) => Promise<Response>;
 const PROXY_URL = "/api/github/repos";
 /** Public GitHub API fallback used when the proxy is unavailable or returns non-JSON. */
 const GITHUB_API_FALLBACK =
-  "https://api.github.com/users/warasugitewara/repos?sort=updated&per_page=12&type=owner";
+  "https://api.github.com/users/warasugitewara/repos?sort=pushed&per_page=12&type=owner";
 
 export const isGitHubRepoRaw = (value: unknown): value is GitHubRepoRaw => {
   if (typeof value !== "object" || value === null) return false;
@@ -27,9 +29,17 @@ export const isGitHubRepoRaw = (value: unknown): value is GitHubRepoRaw => {
     typeof repo.html_url === "string" &&
     (typeof repo.language === "string" || repo.language === null) &&
     typeof repo.stargazers_count === "number" &&
-    typeof repo.updated_at === "string"
+    typeof repo.updated_at === "string" &&
+    (repo.pushed_at === undefined || repo.pushed_at === null || typeof repo.pushed_at === "string")
   );
 };
+
+/**
+ * When the code last changed. GitHub's updated_at only moves when the repository's
+ * own settings or description change, so a busy repository can show an old date.
+ */
+export const lastActivityAt = (repo: Pick<GitHubRepoRaw, "updated_at" | "pushed_at">): string =>
+  repo.pushed_at ?? repo.updated_at;
 
 export const isGitHubRepoArray = (value: unknown): value is GitHubRepoRaw[] =>
   Array.isArray(value) && value.every(isGitHubRepoRaw);

@@ -21,6 +21,15 @@
         "Folia",
         "NeoForge MOD (Kotlin)",
         "Modrinth / CurseForge 自動公開"
+      ],
+      "items_en": [
+        "Paper / Bukkit API",
+        "Javalin WebUI",
+        "SQLite",
+        "OpenAPI",
+        "Folia",
+        "NeoForge MOD (Kotlin)",
+        "Auto-publishing to Modrinth / CurseForge"
       ]
     },
     {
@@ -54,6 +63,11 @@
         "MCP (Model Context Protocol)",
         "LLM 連携",
         "自動化スクリプト"
+      ],
+      "items_en": [
+        "MCP (Model Context Protocol)",
+        "LLM integration",
+        "Automation scripts"
       ]
     },
     {
@@ -85,6 +99,13 @@
         "KiCad",
         "OpenSCAD",
         "ZMK"
+      ],
+      "items_en": [
+        "Arduino",
+        "Electronics",
+        "KiCad",
+        "OpenSCAD",
+        "ZMK"
       ]
     },
     {
@@ -95,6 +116,13 @@
         "ガス溶接技能講習 修了",
         "文章能力検定３級",
         "計算技術検定３級"
+      ],
+      "items_en": [
+        "Second-Class Electrician",
+        "Hazardous Materials Handler (Class Hei)",
+        "Gas Welding Skills Course (completed)",
+        "Japanese Writing Skills Test, Grade 3",
+        "Calculation Skills Test, Grade 3"
       ]
     }
   ]

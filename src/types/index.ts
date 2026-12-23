@@ -51,10 +51,9 @@ export interface Profile {
   fullName: string;
   avatar: string;
   bio: string;
-  location: string;
   github: string;
-  school: string;
   credentials?: string[];
+  credentials_en?: string[];
   stats?: ProfileStat[];
   socials: {
     github: string;
@@ -66,6 +65,8 @@ export interface Profile {
 export interface Skill {
   category: string;
   items: string[];
+  /** Same order as items. Only where an item is written in Japanese. */
+  items_en?: string[];
 }
 
 export interface Principle {
@@ -120,6 +121,8 @@ export interface SetupGroup {
   label: string;
   label_en?: string;
   items: string[];
+  /** Same order as items. Only where an item is written in Japanese. */
+  items_en?: string[];
 }
 
 export interface SetupData {
