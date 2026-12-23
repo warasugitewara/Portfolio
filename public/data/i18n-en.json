@@ -13,7 +13,7 @@
     "subtitle": "CLI-focused engineer | Paper plugins · Discord bots · Android | Homelab"
   },
   "room": {
-    "title": "In a room in Hokkaido,\n{nodes} machines never sleep.",
+    "title": "In this room,\n{nodes} machines never sleep.",
     "intro": "This is warasugi's room. Each green light is one running service. Press anything that catches your eye to see what it does, or what I made with it.",
     "serverLead": "{role}. Services running: {running}. Resting: {stopped}.",
     "more": "See the full setup",

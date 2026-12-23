@@ -13,7 +13,7 @@
     "subtitle": "CLI志向エンジニア | Paper Plugin・Discord Bot・Android | ホームラボ"
   },
   "room": {
-    "title": "北海道の部屋で、\n{nodes}台がずっと起きています。",
+    "title": "この部屋で、\n{nodes}台がずっと起きています。",
     "intro": "warasugi の部屋です。緑のランプ1つが、動いているサービス1つ。気になるものを押すと、何をしているのか、何を作ったのかが分かります。",
     "serverLead": "{role}。動いているサービスは {running} 個、休んでいるのは {stopped} 個。",
     "more": "構成をくわしく見る",
