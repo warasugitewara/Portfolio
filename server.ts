@@ -2,6 +2,7 @@ import { Hono } from 'hono'
 import { serveStatic } from '@hono/bun'
 import { secureHeaders } from 'hono/secure-headers'
 import { readFile } from 'node:fs/promises'
+import { env } from 'node:process'
 import { createGitHubReposProxy } from './githubReposProxy'
 import { createLiveStatus } from './liveStatus'
 import { infrastructure } from './public/data/infrastructure.json'
@@ -27,7 +28,7 @@ app.get('/api/github/repos', () => githubReposProxy.get())
 // 鯖の今の状態。Proxmox VE には問い合わせず、ホスト側が 1 分ごとに置くファイルを読むだけ
 // (deploy/README.md)。ファイルが無い・古いときは 204 を返し、ページは JSON の記載どおりに表示する。
 const liveStatus = createLiveStatus({
-  read: () => readFile(process.env.PORTFOLIO_LIVE_FILE ?? '/run/portfolio-live.json', 'utf-8'),
+  read: () => readFile(env.PORTFOLIO_LIVE_FILE ?? '/run/portfolio-live.json', 'utf-8'),
   listed: infrastructure.nodes.flatMap(({ workloads }) =>
     workloads.flatMap((wl) => ('vmid' in wl ? [wl.vmid] : [])),
   ),
