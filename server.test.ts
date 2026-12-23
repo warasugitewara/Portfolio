@@ -19,6 +19,15 @@ describe("API fallback", () => {
   });
 });
 
+describe("live status", () => {
+  it("answers without a body while the host has not handed over a state", async () => {
+    const response = await app.request("/api/live");
+
+    expect(response.status).toBe(204);
+    expect(response.headers.get("cache-control")).toBe("no-store");
+  });
+});
+
 describe("prerendered pages", () => {
   it.each([
     ["/", "ja", "https://portfolio.warasugi.com/"],

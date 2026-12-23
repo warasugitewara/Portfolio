@@ -193,6 +193,12 @@
   }
 }
 
+/* The cat awake, laid over the sleeping one of the picture while a machine is busy */
+.room-cat {
+  position: absolute;
+  pointer-events: none;
+}
+
 /* What the cat says */
 .room-speech {
   position: absolute;
@@ -311,6 +317,16 @@
 .room-service--stopped strong::before {
   background: none;
   box-shadow: inset 0 0 0 2px var(--color-stopped);
+}
+
+/* Sits in the gap above the buttons, so nothing moves when it appears. */
+.room-live {
+  height: 36px;
+  margin: 0 12px -36px;
+  overflow: hidden;
+  color: var(--color-text-secondary);
+  font-size: var(--fs-meta);
+  line-height: 48px;
 }
 
 .room-picks {

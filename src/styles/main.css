@@ -782,8 +782,9 @@ a:hover {
   font-size: 0.85rem;
 }
 
-/* A small "$ fortune" line: one true homelab anecdote per visit. */
-.footer__fortune {
+/* Prompt lines: "$ uptime", how the serving machine is doing right now, and
+   "$ fortune", one true homelab anecdote per visit. */
+.footer__line {
   max-width: 46rem;
   margin: 0 auto var(--space-3);
   font-family: var(--font-mono);
@@ -796,6 +797,10 @@ a:hover {
   color: var(--color-accent);
   margin-right: 0.75ch;
   white-space: nowrap;
+}
+
+.footer__values {
+  color: var(--color-text);
 }
 
 .footer__fortune-next {

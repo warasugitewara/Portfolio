@@ -9,12 +9,14 @@ import type {
   RoomObject,
 } from "../types";
 import { pickLang } from "../utils/pickLang";
+import { withLiveStatus } from "../utils/liveStatus";
 import { formatHardware } from "../utils/infraHardware";
 import { iconFor } from "../utils/infraIcons";
 import { DGM_LAYOUT, computeDgmGeometry } from "../utils/dgmGeometry";
 import type { DgmGeometry } from "../utils/dgmGeometry";
 import { PageMeta } from "../components/PageMeta";
 import { RoomScene, ServerLights } from "../components/RoomScene";
+import { useLiveStatus } from "../hooks/useLiveStatus";
 import { CollapsibleSection } from "../components/CollapsibleSection";
 import "../styles/infrastructure.css";
 
@@ -118,7 +120,11 @@ const renderNodeRows = (colX: number, rows: DgmRow[], lang: Language, geo: DgmGe
   });
 
 export const InfrastructurePage = ({ i18n, lang, infra, servers }: InfrastructurePageProps) => {
-  const data = infra.infrastructure;
+  const live = useLiveStatus();
+  const data = {
+    ...infra.infrastructure,
+    nodes: withLiveStatus(infra.infrastructure.nodes, live),
+  };
   const labels = i18n.infrastructure;
 
   // Diagram rows derived from the JSON node inventory (single source of truth).

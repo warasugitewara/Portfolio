@@ -3,6 +3,8 @@ import { serveStatic } from '@hono/bun'
 import { secureHeaders } from 'hono/secure-headers'
 import { readFile } from 'node:fs/promises'
 import { createGitHubReposProxy } from './githubReposProxy'
+import { createLiveStatus } from './liveStatus'
+import { infrastructure } from './public/data/infrastructure.json'
 
 export const app = new Hono()
 
@@ -21,6 +23,16 @@ app.use(
 // GitHub repos proxy — validated, single-flight, bounded stale cache.
 const githubReposProxy = createGitHubReposProxy()
 app.get('/api/github/repos', () => githubReposProxy.get())
+
+// 鯖の今の状態。Proxmox VE には問い合わせず、ホスト側が 1 分ごとに置くファイルを読むだけ
+// (deploy/README.md)。ファイルが無い・古いときは 204 を返し、ページは JSON の記載どおりに表示する。
+const liveStatus = createLiveStatus({
+  read: () => readFile(process.env.PORTFOLIO_LIVE_FILE ?? '/run/portfolio-live.json', 'utf-8'),
+  listed: infrastructure.nodes.flatMap(({ workloads }) =>
+    workloads.flatMap((wl) => ('vmid' in wl ? [wl.vmid] : [])),
+  ),
+})
+app.get('/api/live', () => liveStatus.get())
 
 // OG card image — fetched by social crawlers on every link unfurl
 app.get('/og-image.png', async (c) => {

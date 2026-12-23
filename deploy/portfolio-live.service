@@ -1,0 +1,13 @@
+[Unit]
+Description=Hand the current state of the cluster to the portfolio container
+After=pve-cluster.service pvestatd.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/portfolio-live.py
+TimeoutStartSec=50
+Nice=10
+# One line a minute from systemd would bury everything else in the journal.
+# What the script itself prints is an error, so that part is kept.
+SyslogLevel=warning
+LogLevelMax=notice

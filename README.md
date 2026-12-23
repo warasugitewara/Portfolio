@@ -17,6 +17,7 @@
 ## ✨ 特徴
 
 - **部屋になっているトップ** — 置いてある物を押すと、その話が出る。3台のランプとサービス一覧は `infrastructure.json` の実データから組み立てる
+- **本物の鯖と連動** — ランプは CT / VM の今の稼働状態で光り、鯖に負荷がかかると猫が起きる。フッターには、そのページを返した Dell の CPU・温度・稼働日数・UPS の負荷が出る。仕組みは [`deploy/README.md`](deploy/README.md)
 - **自前ホストの書体** — 見出しは DotGothic16、数字とアイコンは HackGen Console NF（別名 `Waras Console`）、本文は IBM Plex Sans。どれもサブセットで外部 CDN 無し。日本語の本文はシステムフォント
 - **夜 / 昼のテーマ** ＆ **日本語 / 英語**（英語版は `/en`、テーマは `localStorage` で保持）
 - **モバイルファースト** — スマホ〜PC まで破綻しないレスポンシブ
@@ -71,6 +72,7 @@ bun run dev      # 開発開始
 - **公開経路**: Cloudflare Tunnel → Anubis（port 3001）→ Hono（port 3000）。リバースプロキシは挟まない
   - TLS は Cloudflare 側で終端。Anubis は `CF-Connecting-IP` を接続元 IP として読む
 - **反映手順**: `git pull` → `bun install --frozen-lockfile` → `bun run --bun build` → `systemctl restart portfolio.service`（本番に Node.js は入れない）
+- **鯖の今の状態**: Dell の `portfolio-live.timer` が 1 分ごとに CT へファイルを渡し、`/api/live` が読む。入れ方と止め方は [`deploy/README.md`](deploy/README.md)
 - **Snake SVG**: contribution snake はプロフィールリポジトリ（warasugitewara/warasugitewara）で生成された SVG の raw URL を直接表示（本リポジトリでの生成は廃止）。
 
 ## 📝 コンテンツ更新
@@ -100,6 +102,7 @@ bun run dev      # 開発開始
 
 ## 🗒 変更履歴
 
+- **2026-12-24**: トップの部屋を本物の鯖と連動 — ランプを CT / VM の今の稼働状態で光らせ、負荷が高いと猫が起きるように。フッターに、ページを返した Dell の様子を `$ uptime` として追加。Dell 側の `portfolio-live.timer` を入れるまで、または鯖が答えないときは、これまでどおり JSON の記載を表示（`server.ts` を変更したので反映時は再起動が必要）
 - **2026-12-23**: 見直しで見つかった点を修正 — `/#contact` などを直接開いたとき、上の GitHub 一覧が読み込まれて位置がずれても目的の節に合わせ直すように。英語版の資格・スキル・使っているものを英訳し、GitHub の説明が日本語のリポジトリは英語版では説明を出さないように。JP-MuseHeart-MusicBot の技術名を disnake に訂正。プロジェクト一覧の更新日を最後の push の日（`pushed_at`）に変更。404 は文言をビルド時に取り込んで追加の読み込みをなくし、待ち時間の「Loading...」をターミナルの 1 行目に置き換え。プロフィールの学歴・所在地の欄を外し、トップの見出しから地名を外した。開発の考え方から「エッジ対応」の項目と「CLI志向」の標語めいた一文を外し、残り 5 項目で最後の行に空きが出ないよう並べ方を調整
 - **2026-12-22**: 見た目を全面刷新 — トップを、押して読むドット絵の部屋に変更。テーマは夜と昼に。スイッチを押すと、このページが届く道とネットワークの考え方が見える。構成ページと 404 も同じ部屋の絵に揃え、構成ページの英語版に残っていた日本語を翻訳。AI アシスタント向けの `/llms.txt` を追加
 - **2026-12-22**: React Router v8 のフレームワークモードへ移行し、全ページをビルド時にプリレンダー。英語版に独立した URL（`/en`）を用意し、canonical / hreflang / OGP とサイトマップをページごとに設定。言語は URL で決まるようになり、前回選んだ言語の記憶は廃止

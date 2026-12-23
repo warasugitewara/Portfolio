@@ -24,8 +24,12 @@
     "toNight": "夜にする",
     "running": "稼働中",
     "stopped": "休止中",
-    "altNight": "雪の降る夜の部屋。長い机でパソコンが3台動いていて、敷物の上で猫が寝ている",
-    "altDay": "雪の積もった昼の部屋。長い机でパソコンが3台動いていて、敷物の上で猫が寝ている"
+    "altNight": "雪の降る夜の部屋。長い机でパソコンが3台動いていて、敷物の上で猫が{cat}",
+    "altDay": "雪の積もった昼の部屋。長い机でパソコンが3台動いていて、敷物の上で猫が{cat}",
+    "catAsleep": "寝ている",
+    "catAwake": "起きている",
+    "live": "ランプは今の稼働状態です。1分ごとに更新。",
+    "liveBusy": "鯖に負荷がかかり、猫も起きています。"
   },
   "about": {
     "title": "プロフィール",
@@ -64,7 +68,12 @@
   "footer": {
     "copyright": "© 2026 warasugi. All rights reserved.",
     "fortuneNext": "もうひとつ",
-    "fortuneNextLabel": "もうひとつ表示"
+    "fortuneNextLabel": "もうひとつ表示",
+    "host": "このページを返した Dell",
+    "hostCpu": "CPU {cpu}%",
+    "hostTemp": "{temp}°C",
+    "hostDays": "連続稼働 {days}日",
+    "hostUps": "UPS 負荷 {ups}%"
   },
   "notFound": {
     "cat": "ここは warasugi の部屋。そのページは置いてないみたい。",

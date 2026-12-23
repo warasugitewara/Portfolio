@@ -1,11 +1,13 @@
 import { useState } from "react";
 import type { ReactNode } from "react";
 import { Link } from "react-router";
+import { useLiveStatus } from "../hooks/useLiveStatus";
 import { useTheme } from "../hooks/useTheme";
 import type { ClusterSummary, I18n, Language, RoomBox, RoomData, RoomObject } from "../types";
 import { fillTemplate } from "../utils/fillTemplate";
 import { pickFortune } from "../utils/fortune";
 import { localizePath } from "../utils/langPath";
+import { withLiveStatus } from "../utils/liveStatus";
 import { pickLang } from "../utils/pickLang";
 import { place } from "../utils/roomPlace";
 import { RoomScene, ServerLights } from "./RoomScene";
@@ -16,6 +18,9 @@ const CABLES = [
   { x: 255, end: 67 },
   { x: 301, end: 79 },
 ];
+
+/** What the frames of cat-*.png show (CAT_BOX in scripts/draw-room.py). */
+const CAT_PICTURE: RoomBox = [172, 192, 190, 64];
 
 const SNOWFLAKES = Array.from({ length: 34 }, (_, i) => ({
   left: (i * 37) % 97,
@@ -48,10 +53,15 @@ interface RoomProps {
 export const Room = ({ i18n, room, infra, fortunes, lang }: RoomProps) => {
   const t = i18n.room;
   const { theme, toggleTheme } = useTheme();
+  const live = useLiveStatus();
   const [openId, setOpenId] = useState<string | null>(null);
   const [fortuneIndex, setFortuneIndex] = useState<number | null>(null);
 
-  const nodes = infra.infrastructure.nodes.filter((node) => node.kind === "pve");
+  const nodes = withLiveStatus(
+    infra.infrastructure.nodes.filter((node) => node.kind === "pve"),
+    live,
+  );
+  const cat = live?.busy ? t.catAwake : t.catAsleep;
   const nodeOf = (object: RoomObject) => nodes.find((node) => node.id === object.node);
   const labelOf = (object: RoomObject) =>
     pickLang(lang, object.label_en ?? object.label, object.label);
@@ -125,7 +135,10 @@ export const Room = ({ i18n, room, infra, fortunes, lang }: RoomProps) => {
   return (
     <section className="room" aria-labelledby="room-title">
       <div className="room-view">
-        <RoomScene altNight={t.altNight} altDay={t.altDay}>
+        <RoomScene
+          altNight={fillTemplate(t.altNight, { cat })}
+          altDay={fillTemplate(t.altDay, { cat })}
+        >
           <div className="room-snow" aria-hidden="true">
             {SNOWFLAKES.map((flake, i) => (
               <i
@@ -153,6 +166,13 @@ export const Room = ({ i18n, room, infra, fortunes, lang }: RoomProps) => {
             ))}
           </div>
           <ServerLights servers={room.objects} nodes={nodes} />
+          {live?.busy && (
+            <div
+              className="room-cat cat-scene__picture cat-scene__picture--awake"
+              style={place(CAT_PICTURE)}
+              aria-hidden="true"
+            />
+          )}
 
           {room.objects.map((object) => (
             <button
@@ -209,6 +229,8 @@ export const Room = ({ i18n, room, infra, fortunes, lang }: RoomProps) => {
             );
           })}
         </div>
+
+        {live && <p className="room-live">{live.busy ? t.liveBusy : t.live}</p>}
 
         <div className="room-picks" role="group" aria-label={t.pick}>
           {room.objects.map((object) => (
