@@ -1,9 +1,12 @@
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { Link, useLocation } from "react-router";
+import { useLiveStatus } from "../hooks/useLiveStatus";
 import { useTheme } from "../hooks/useTheme";
 import type { I18n, Language, Profile } from "../types";
+import { fillTemplate } from "../utils/fillTemplate";
 import { pickFortune } from "../utils/fortune";
 import { localizePath } from "../utils/langPath";
+import type { LiveHost } from "../utils/liveStatus";
 
 const LANGUAGES: { code: Language; label: string }[] = [
   { code: "ja", label: "日本語" },
@@ -96,6 +99,29 @@ export const Header = ({ lang, i18n, socials }: HeaderProps) => {
   );
 };
 
+interface HostLineProps {
+  t: I18n["footer"];
+  host: LiveHost;
+}
+
+/** How the machine that returned this page is doing right now. */
+const HostLine = ({ t, host: { cpu, temp, days, ups } }: HostLineProps) => (
+  <p className="footer__line">
+    <span className="footer__prompt" aria-hidden="true">
+      $ uptime
+    </span>
+    {t.host}{" "}
+    <span className="footer__values">
+      {[
+        fillTemplate(t.hostCpu, { cpu }),
+        ...(temp === undefined ? [] : [fillTemplate(t.hostTemp, { temp })]),
+        fillTemplate(t.hostDays, { days }),
+        ...(ups === undefined ? [] : [fillTemplate(t.hostUps, { ups })]),
+      ].join(" · ")}
+    </span>
+  </p>
+);
+
 const subscribeNever = () => () => {};
 
 interface FooterProps {
@@ -112,13 +138,16 @@ export const Footer = ({ i18n, fortunes }: FooterProps) => {
     () => false,
   );
 
+  const live = useLiveStatus();
+
   const fortune = !hydrated || index === null ? undefined : fortunes[index];
   const showNext = () => setIndex((previous) => pickFortune(fortunes.length, previous));
 
   return (
     <footer className="footer">
+      {live && <HostLine t={i18n.footer} host={live.host} />}
       {fortune && (
-        <p className="footer__fortune">
+        <p className="footer__line">
           <span className="footer__prompt" aria-hidden="true">
             $ fortune
           </span>

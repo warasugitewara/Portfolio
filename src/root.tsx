@@ -15,8 +15,9 @@ export const Layout = ({ children }: { children: ReactNode }) => {
   const lang = langFromPath(useLocation().pathname);
 
   return (
-    // THEME_BOOT may change data-theme before React hydrates.
-    <html lang={lang} data-theme="dark" suppressHydrationWarning>
+    // THEME_BOOT may change data-theme before React hydrates, and server.ts
+    // replaces data-sky with the real one on the way out.
+    <html lang={lang} data-theme="dark" data-sky="night" suppressHydrationWarning>
       <head>
         <meta charSet="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />

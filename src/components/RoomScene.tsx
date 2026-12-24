@@ -16,7 +16,7 @@ interface RoomSceneProps {
   children?: ReactNode;
 }
 
-/** The room at night or by day, following the theme. */
+/** The room at night or by day, following the real sky (<html data-sky>). */
 export const RoomScene = ({ altNight = "", altDay = "", children }: RoomSceneProps) => (
   <div className="room-scene">
     <img className="room-scene__night" src={nightImage} alt={altNight} width={1920} height={1024} />
