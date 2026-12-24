@@ -32,6 +32,20 @@ def run(*command, text=None):
     ).stdout
 
 
+# upsc says this on every call when no certificates are set up. Nothing is wrong then.
+UPSC_NOISE = "Init SSL without certificate database"
+
+
+def upsc(*arguments):
+    """Runs upsc and passes on what it complains about, except for the line above."""
+    result = subprocess.run(("upsc", *arguments), capture_output=True, text=True, timeout=20)
+    for line in result.stderr.splitlines():
+        if line.strip() != UPSC_NOISE:
+            print(line, file=sys.stderr)
+    result.check_returncode()
+    return result.stdout
+
+
 def percent(fraction):
     return max(0, min(100, round(fraction * 100)))
 
@@ -68,8 +82,8 @@ def package_temperature(root="/sys/class/hwmon"):
 def ups_load():
     """Load of the first UPS that NUT knows on this machine in percent, or None."""
     try:
-        names = run("upsc", "-l").split()
-        return max(0, round(float(run("upsc", names[0], "ups.load")))) if names else None
+        names = upsc("-l").split()
+        return max(0, round(float(upsc(names[0], "ups.load")))) if names else None
     except (OSError, ValueError, subprocess.SubprocessError):
         return None
 
